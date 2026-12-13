@@ -1,0 +1,60 @@
+# ==============================================================================
+#  大炎·藏钱木盒 —— scripted_gui（生成器产物）
+#  控件名必须与 interface/_ARF_Gui/YAN_Tongbao.gui 完全一致
+# ==============================================================================
+
+scripted_gui = {
+
+	YAN_Tongbao_GUI = {
+		context_type = player_context
+		window_name = "YAN_Tongbao_Window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = YAN_tb_open
+		}
+
+		effects = {
+			YAN_TB_Close_click = { clr_country_flag = YAN_tb_open }
+			YAN_TB_Tab_0_click = { YAN_Tb_Tab_0 = yes }
+			YAN_TB_Tab_1_click = { YAN_Tb_Tab_1 = yes }
+			YAN_TB_Tab_2_click = { YAN_Tb_Tab_2 = yes }
+			YAN_TB_Prev_click = { YAN_Tb_Prev = yes }
+			YAN_TB_Next_click = { YAN_Tb_Next = yes }
+			YAN_TB_Toss_click = {
+				if = {
+					limit = { YAN_tb_ready = yes }
+					YAN_Tb_Toss = yes
+				}
+			}
+		}
+
+		triggers = {
+			YAN_TB_Tab_0_Sel_visible = { check_variable = { YAN_tb_tab = 0 } }
+			YAN_TB_Tab_1_Sel_visible = { check_variable = { YAN_tb_tab = 1 } }
+			YAN_TB_Tab_2_Sel_visible = { check_variable = { YAN_tb_tab = 2 } }
+			YAN_TB_Toss_click_enabled = { YAN_tb_ready = yes }
+			YAN_TB_TossCd_visible = { check_variable = { YAN_tb_cd > 0 } }
+			YAN_TB_Slot_1_Icon_visible = { check_variable = { YAN_tb_d1 > 0 } }
+			YAN_TB_Slot_2_Icon_visible = { check_variable = { YAN_tb_d2 > 0 } }
+			YAN_TB_Slot_3_Icon_visible = { check_variable = { YAN_tb_d3 > 0 } }
+			YAN_TB_Slot_4_Icon_visible = { check_variable = { YAN_tb_d4 > 0 } }
+			YAN_TB_SlotStamp_1_Icon_visible = { check_variable = { YAN_tb_q1 > 0 } }
+			YAN_TB_SlotStamp_2_Icon_visible = { check_variable = { YAN_tb_q2 > 0 } }
+			YAN_TB_SlotStamp_3_Icon_visible = { check_variable = { YAN_tb_q3 > 0 } }
+			YAN_TB_SlotStamp_4_Icon_visible = { check_variable = { YAN_tb_q4 > 0 } }
+		}
+
+		properties = {
+			YAN_TB_Card_Icon = { image = "[YAN_Tb_Icon]" }
+			YAN_TB_Slot_1_Icon = { image = "[YAN_Tb_SlotIcon_1]" }
+			YAN_TB_SlotStamp_1_Icon = { image = "[YAN_Tb_SlotStampIcon_1]" }
+			YAN_TB_Slot_2_Icon = { image = "[YAN_Tb_SlotIcon_2]" }
+			YAN_TB_SlotStamp_2_Icon = { image = "[YAN_Tb_SlotStampIcon_2]" }
+			YAN_TB_Slot_3_Icon = { image = "[YAN_Tb_SlotIcon_3]" }
+			YAN_TB_SlotStamp_3_Icon = { image = "[YAN_Tb_SlotStampIcon_3]" }
+			YAN_TB_Slot_4_Icon = { image = "[YAN_Tb_SlotIcon_4]" }
+			YAN_TB_SlotStamp_4_Icon = { image = "[YAN_Tb_SlotStampIcon_4]" }
+		}
+	}
+}

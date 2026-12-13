@@ -1,0 +1,753 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马 —— 党团管理 / 平台法案 / 反对派整肃
+# --------------------------------------------------------------
+#  移植自《潜龙腾渊》3504418504 SOV_duma_category 的四段：
+#    D 党团管理  ← SOV_incorporate_new_russia_into_our_system /
+#                  SOV_expunge_red_russia / SOV_expunge_national_russia /
+#                  SOV_expand_party_platform / SOV_reinforce_our_democratic_platform
+#    E 平台法案  ← SOV_transparent_government_project / SOV_pension_reform_project /
+#                  SOV_new_tax_bill / SOV_monopolies_laws_reform /
+#                  SOV_implement_peoples_programme / SOV_support_young_families /
+#                  SOV_supervising_national_projects
+#    F 反对派整肃 ← SOV_destroy_far_left_dissent / SOV_destroy_far_right_dissent /
+#                  SOV_destroy_liberal_dissent / SOV_crush_far_left_extremists /
+#                  SOV_crush_right_extremists / SOV_suppress_liberal_dissent /
+#                  SOV_infiltrate_left_opposition / SOV_infiltrate_right_opposition /
+#                  SOV_discredit_nationalists / SOV_make_way_young
+#    G 合并收编  ← SOV_integrate_libertarians / SOV_integrate_nonsystem_left /
+#                  SOV_integrate_national_democrats / SOV_integrate_national_bolsheviks /
+#                  SOV_reform_ideas_ur / SOV_political_experience_young_politicians
+#
+#  【改造说明】
+#  TFR 这些决议大量依赖它自己的 SOF 体系（set_party_name / add_ruling_party_wing /
+#  add_to_coalition / SOV_pluralist_integration 动态修正）。本模组没有这些前置，
+#  所以一律改写成「直接作用在 6 个党团 + add_popularity + 变量」，
+#  效果量按既有口径（数值偏慷慨，但单项累计 <= 25%）重新定。
+# ==============================================================
+
+URS_duma_category = {
+
+	# ==================== D 组 · 党团管理 ====================
+
+	URS_duma_empower_orthodox = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_oct_orthodox }
+
+		remove_effect = {
+			add_popularity = { ideology = conservatism popularity = 0.03 }
+			add_to_variable = { URS_duma_unity = 3 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_empower_humanity = {
+		icon = GFX_decision_generic_welfare
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_oct_humanity }
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.03 }
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_empower_progressive = {
+		icon = GFX_decision_generic_research
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_oct_progressive }
+
+		remove_effect = {
+			add_popularity = { ideology = liberalism popularity = 0.03 }
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_empower_mild = {
+		icon = GFX_decision_generic_monarchy
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_irs_mild }
+
+		remove_effect = {
+			add_popularity = { ideology = authoritarianism popularity = 0.03 }
+			add_to_variable = { URS_duma_unity = 2 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_empower_iron = {
+		icon = GFX_decision_generic_police_action
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_irs_iron }
+
+		remove_effect = {
+			add_popularity = { ideology = despotism popularity = 0.03 }
+			add_stability = 0.02
+			add_to_variable = { URS_duma_legitimacy = -3 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_empower_revival = {
+		icon = GFX_decision_generic_nationalism
+		cost = 60
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { has_idea = URS_duma_irs_revival }
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = 0.03 }
+			add_war_support = 0.03
+			add_to_variable = { URS_duma_legitimacy = -4 }
+			custom_effect_tooltip = URS_duma_empower_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	# 把某个党团直接踢出杜马（摘 idea + 支持度重挫）
+	URS_duma_expel_orthodox = {
+		icon = GFX_decision_generic_arrest
+		cost = 100
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { has_idea = URS_duma_oct_orthodox }
+
+		remove_effect = {
+			URS_duma_outlaw_oct_orthodox = yes
+			country_event = { id = urs_duma.6 }
+			add_to_variable = { URS_duma_unity = -12 }
+			add_to_variable = { URS_duma_legitimacy = -8 }
+			add_stability = -0.04
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	URS_duma_expel_revival = {
+		icon = GFX_decision_generic_arrest
+		cost = 100
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { has_idea = URS_duma_irs_revival }
+
+		remove_effect = {
+			URS_duma_outlaw_irs_revival = yes
+			country_event = { id = urs_duma.6 }
+			add_to_variable = { URS_duma_unity = -8 }
+			add_to_variable = { URS_duma_legitimacy = 6 }
+			add_stability = 0.03
+		}
+
+		ai_will_do = { base = 40 }
+	}
+
+	# 组成联合多数（两派合计过半即可）
+	URS_duma_form_coalition = {
+		icon = GFX_decision_generic_form_nation
+		cost = 80
+		days_remove = 45
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		available = {
+			OR = {
+				check_variable = { var = URS_duma_seats_orthodox value = 20 compare = greater_than_or_equals }
+				check_variable = { var = URS_duma_seats_mild value = 20 compare = greater_than_or_equals }
+			}
+		}
+
+		modifier = {
+			political_power_gain = 0.04
+			stability_factor = 0.02
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_form_coalition_tt
+			add_to_variable = { URS_duma_unity = 8 }
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			set_country_flag = URS_duma_coalition_formed
+			country_event = { id = urs_duma.9 }
+		}
+
+
+		ai_will_do = { base = 90 }
+	}
+
+	# ==================== E 组 · 平台与法案 ====================
+
+	URS_duma_bill_transparency = {
+		icon = GFX_decision_generic_political_address
+		cost = 75
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 8 }
+			add_stability = 0.03
+			add_popularity = { ideology = progressivism popularity = 0.02 }
+			set_country_flag = URS_duma_bill_transparency_passed
+			country_event = { id = urs_duma.7 }
+			custom_effect_tooltip = URS_duma_bill_transparency_tt
+		}
+
+		ai_will_do = { base = 90 }
+	}
+
+	URS_duma_bill_pension = {
+		icon = GFX_decision_generic_welfare
+		cost = 75
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			consumer_goods_factor = 0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 6 }
+			add_to_variable = { URS_duma_unity = 4 }
+			add_popularity = { ideology = progressivism popularity = 0.025 }
+			add_popularity = { ideology = conservatism popularity = -0.01 }
+			set_country_flag = URS_duma_bill_pension_passed
+			custom_effect_tooltip = URS_duma_bill_pension_tt
+		}
+
+		ai_will_do = { base = 80 }
+	}
+
+	URS_duma_bill_tax = {
+		icon = GFX_decision_generic_factory
+		cost = 75
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = -4 }
+			add_to_variable = { URS_duma_unity = -3 }
+			add_popularity = { ideology = conservatism popularity = 0.03 }
+			add_popularity = { ideology = progressivism popularity = -0.02 }
+			add_stability = 0.02
+			set_country_flag = URS_duma_bill_tax_passed
+			custom_effect_tooltip = URS_duma_bill_tax_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_bill_monopoly = {
+		icon = GFX_decision_generic_industry
+		cost = 80
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			industrial_capacity_factory = 0.05
+			consumer_goods_factor = 0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = authoritarianism popularity = 0.03 }
+			add_popularity = { ideology = liberalism popularity = -0.03 }
+			add_to_variable = { URS_duma_legitimacy = -5 }
+			set_country_flag = URS_duma_bill_monopoly_passed
+			custom_effect_tooltip = URS_duma_bill_monopoly_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	URS_duma_bill_peoples_programme = {
+		icon = GFX_decision_generic_speech
+		cost = 60
+		days_remove = 90
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			political_power_gain = -0.05
+			weekly_manpower = 300
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			add_popularity = { ideology = conservatism popularity = 0.015 }
+			custom_effect_tooltip = URS_duma_bill_peoples_programme_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_bill_young_families = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		days_remove = 90
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			weekly_manpower = 400
+			consumer_goods_factor = 0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			custom_effect_tooltip = URS_duma_bill_young_families_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_bill_national_projects = {
+		icon = GFX_decision_generic_construction
+		cost = 60
+		days_remove = 120
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			production_speed_buildings_factor = 0.05
+			political_power_gain = -0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			custom_effect_tooltip = URS_duma_bill_national_projects_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_bill_anti_corruption = {
+		icon = GFX_decision_generic_police_action
+		cost = 70
+		days_remove = 120
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			political_power_gain = -0.06
+			stability_factor = 0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 4 }
+			add_popularity = { ideology = progressivism popularity = 0.02 }
+			add_popularity = { ideology = despotism popularity = -0.02 }
+			custom_effect_tooltip = URS_duma_bill_anti_corruption_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	# ==================== F 组 · 反对派整肃 ====================
+
+	URS_duma_crush_far_left = {
+		icon = GFX_decision_generic_arrest
+		cost = 100
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = {
+			check_variable = { var = URS_duma_seats_progressive value = 5 compare = greater_than_or_equals }
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = liberalism popularity = -0.04 }
+			add_popularity = { ideology = progressivism popularity = -0.02 }
+			add_to_variable = { URS_duma_unity = -6 }
+			add_to_variable = { URS_duma_legitimacy = -8 }
+			add_stability = -0.03
+			set_country_flag = URS_duma_crushed_far_left
+			custom_effect_tooltip = URS_duma_crush_tt
+		}
+
+		ai_will_do = { base = 30 }
+	}
+
+	URS_duma_crush_far_right = {
+		icon = GFX_decision_generic_arrest
+		cost = 100
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = {
+			check_variable = { var = URS_duma_seats_revival value = 5 compare = greater_than_or_equals }
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = -0.05 }
+			add_to_variable = { URS_duma_unity = -4 }
+			add_to_variable = { URS_duma_legitimacy = 6 }
+			add_stability = 0.03
+			set_country_flag = URS_duma_crushed_far_right
+			custom_effect_tooltip = URS_duma_crush_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	URS_duma_suppress_liberals = {
+		icon = GFX_decision_generic_brainwash
+		cost = 90
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = {
+			check_variable = { var = URS_duma_seats_progressive value = 5 compare = greater_than_or_equals }
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = liberalism popularity = -0.05 }
+			add_to_variable = { URS_duma_legitimacy = -7 }
+			add_to_variable = { URS_duma_unity = -5 }
+			set_country_flag = URS_duma_liberals_suppressed
+			custom_effect_tooltip = URS_duma_crush_tt
+		}
+
+		ai_will_do = { base = 40 }
+	}
+
+	URS_duma_infiltrate_left = {
+		icon = GFX_decision_generic_intelligence_operation
+		cost = 150
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = {
+			check_variable = { var = URS_duma_seats_humanity value = 5 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			political_power_factor = -0.15
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.03 }
+			add_to_variable = { URS_duma_unity = 5 }
+			set_country_flag = URS_duma_left_infiltrated
+			custom_effect_tooltip = URS_duma_infiltrate_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_infiltrate_right = {
+		icon = GFX_decision_generic_intelligence_operation
+		cost = 150
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = {
+			check_variable = { var = URS_duma_seats_iron value = 5 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			political_power_factor = -0.15
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = despotism popularity = 0.03 }
+			add_to_variable = { URS_duma_unity = 5 }
+			set_country_flag = URS_duma_right_infiltrated
+			custom_effect_tooltip = URS_duma_infiltrate_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_discredit_nationalists = {
+		icon = GFX_decision_generic_speech
+		cost = 70
+		days_remove = 90
+		days_re_enable = 120
+
+		visible = {
+			check_variable = { var = URS_duma_seats_revival value = 3 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			stability_weekly = 0.001
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = -0.03 }
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			custom_effect_tooltip = URS_duma_discredit_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	URS_duma_make_way_young = {
+		icon = GFX_decision_generic_political_rally
+		cost = 60
+		days_remove = 75
+		days_re_enable = 100
+
+		visible = { always = yes }
+
+		modifier = {
+			political_power_gain = 0.03
+			stability_factor = -0.02
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_unity = 5 }
+			add_to_variable = { URS_duma_legitimacy = 4 }
+			add_popularity = { ideology = progressivism popularity = 0.02 }
+			add_popularity = { ideology = conservatism popularity = -0.02 }
+			custom_effect_tooltip = URS_duma_make_way_young_tt
+		}
+
+		ai_will_do = { base = 45 }
+	}
+
+	URS_duma_young_cadres = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			add_popularity = { ideology = liberalism popularity = 0.02 }
+			add_popularity = { ideology = progressivism popularity = 0.02 }
+			set_country_flag = URS_duma_young_cadres
+			custom_effect_tooltip = URS_duma_young_cadres_tt
+		}
+
+		ai_will_do = { base = 55 }
+	}
+
+	# ==================== G 组 · 合并与收编 ====================
+
+	URS_duma_integrate_liberals = {
+		icon = GFX_decision_generic_political_rally
+		cost = 60
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = { var = URS_duma_seats_progressive value = 8 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			political_power_cost = 0.05
+			stability_factor = -0.04
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = liberalism popularity = 0.04 }
+			add_popularity = { ideology = conservatism popularity = -0.02 }
+			add_to_variable = { URS_duma_unity = 6 }
+			set_country_flag = URS_duma_liberals_integrated
+			custom_effect_tooltip = URS_duma_integrate_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_integrate_nonsystem_left = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = { var = URS_duma_seats_humanity value = 8 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			political_power_cost = 0.05
+			consumer_goods_factor = 0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.04 }
+			add_popularity = { ideology = despotism popularity = -0.02 }
+			add_to_variable = { URS_duma_unity = 6 }
+			set_country_flag = URS_duma_nonsystem_left_integrated
+			custom_effect_tooltip = URS_duma_integrate_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_integrate_national_democrats = {
+		icon = GFX_decision_generic_form_nation
+		cost = 60
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = { var = URS_duma_seats_mild value = 8 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			army_org_factor = 0.03
+			stability_factor = -0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = authoritarianism popularity = 0.04 }
+			add_to_variable = { URS_duma_unity = 5 }
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			set_country_flag = URS_duma_nat_democrats_integrated
+			custom_effect_tooltip = URS_duma_integrate_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_integrate_national_bolsheviks = {
+		icon = GFX_decision_generic_nationalism
+		cost = 60
+		fire_only_once = yes
+		days_remove = 45
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = { var = URS_duma_seats_revival value = 8 compare = greater_than_or_equals }
+		}
+
+		modifier = {
+			war_support_factor = 0.05
+			stability_factor = -0.05
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = 0.04 }
+			add_popularity = { ideology = progressivism popularity = -0.03 }
+			add_to_variable = { URS_duma_legitimacy = -6 }
+			set_country_flag = URS_duma_nazbol_integrated
+			custom_effect_tooltip = URS_duma_integrate_tt
+		}
+
+		ai_will_do = { base = 40 }
+	}
+
+	URS_duma_reform_octobrist_platform = {
+		icon = GFX_decision_generic_political_address
+		cost = 70
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = {
+			has_idea = URS_duma_oct_orthodox
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = conservatism popularity = 0.03 }
+			add_popularity = { ideology = authoritarianism popularity = 0.02 }
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			add_to_variable = { URS_duma_unity = 4 }
+			set_country_flag = URS_duma_octobrist_platform_reformed
+			custom_effect_tooltip = URS_duma_reform_platform_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_merge_two_octobrist_wings = {
+		icon = GFX_decision_generic_form_nation
+		cost = 120
+		fire_only_once = yes
+		days_remove = 60
+
+		visible = {
+			has_idea = URS_duma_oct_humanity
+			has_idea = URS_duma_oct_progressive
+		}
+
+		available = {
+			check_variable = { var = URS_duma_unity value = 60 compare = greater_than_or_equals }
+		}
+
+		remove_effect = {
+			URS_duma_outlaw_oct_progressive = yes
+			add_popularity = { ideology = progressivism popularity = 0.03 }
+			add_to_variable = { URS_duma_unity = 10 }
+			add_to_variable = { URS_duma_legitimacy = -5 }
+			set_country_flag = URS_duma_octobrist_merged
+			custom_effect_tooltip = URS_duma_merge_tt
+		}
+
+		ai_will_do = { base = 35 }
+	}
+
+	URS_duma_purge_walkout_ringleaders = {
+		icon = GFX_decision_generic_assassination
+		cost = 90
+		fire_only_once = yes
+		days_remove = 40
+
+		visible = {
+			has_country_flag = URS_duma_walkout_crushed
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_unity = 10 }
+			add_to_variable = { URS_duma_legitimacy = -12 }
+			add_stability = 0.04
+			add_popularity = { ideology = progressivism popularity = -0.02 }
+			add_popularity = { ideology = liberalism popularity = -0.02 }
+			set_country_flag = URS_duma_walkout_purged
+			custom_effect_tooltip = URS_duma_purge_tt
+		}
+
+		ai_will_do = { base = 20 }
+	}
+}

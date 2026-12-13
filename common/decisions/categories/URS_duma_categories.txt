@@ -1,0 +1,49 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+# --------------------------------------------------------------
+#  分类本体。可见条件读变量 URS_duma_active（由 URS_duma_setup 置 1）。
+#  面板：scripted_gui = URS_duma_panel（定义在
+#  common/scripted_guis/URS_duma_gui.txt，布局在 interface/_ARF_Gui/URS_duma.gui）。
+#
+#  【与 TFR 的差异】TFR 的 SOV_duma_category 用 has_completed_focus 门槛，
+#  本模组的杜马由「初升的曙光」置旗标 URS_council_decisions_unlocked 后
+#  由决议自行召开，所以分类只看杜马是否已开院。
+# ==============================================================
+
+URS_duma_category = {
+	icon = GFX_decision_category_generic_political_actions
+	visible_when_empty = yes
+	scripted_gui = URS_duma_panel
+	allowed = {
+		original_tag = URS
+	}
+	priority = 10
+	visible = {
+		check_variable = {
+			var = URS_duma_active
+			value = 1
+			compare = equals
+		}
+	}
+}
+
+# 召开前的入口分类：对 URS 恒可见，开局即可开院
+# （上一版挂 has_completed_focus = URS_rt_constitutional，那是阶段二改革树 y=4 的
+#   中层节点，开局点不到 → 两个分类同时不可见，表现为「决议里没有杜马」。）
+URS_duma_convocation_category = {
+	icon = GFX_decision_category_power_struggle
+	visible_when_empty = yes
+	allowed = {
+		original_tag = URS
+	}
+	priority = 9
+	visible = {
+		NOT = {
+			check_variable = {
+				var = URS_duma_active
+				value = 1
+				compare = equals
+			}
+		}
+	}
+}

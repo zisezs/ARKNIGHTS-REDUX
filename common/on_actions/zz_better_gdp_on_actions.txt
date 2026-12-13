@@ -1,0 +1,38 @@
+##########################################################################
+#  Better GDP Panel —— 刷新调度（移植自 3834684507）
+#
+#  同名 on_action 跨文件是合并的，这里只是往 on_startup / on_monthly 里追加，
+#  不会顶掉本模组其它文件的 on_monthly 块。
+#
+#  on_monthly fires once PER COUNTRY, so a naive "every_country" here would
+#  run the whole refresh ~100 times a month.  global.GDP_tick is a shared
+#  countdown: every country decrements it, and the one that pushes it below
+#  1 performs the single refresh of the month, then reloads the countdown
+#  with the current country count.
+#
+#  This works with or without a human player, so observer games and AI-only
+#  games keep refreshing too.
+##########################################################################
+
+on_actions = {
+
+	# on_startup is NOT run per country, so this is a single pass.
+	on_startup = {
+		effect = {
+			refresh_GDP = yes
+			set_variable = { global.GDP_tick = 0 }
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			subtract_from_variable = { global.GDP_tick = 1 }
+
+			if = {
+				limit = { check_variable = { global.GDP_tick < 1 } }
+				refresh_GDP = yes
+				set_variable = { global.GDP_tick = global.GDP_item_count }
+			}
+		}
+	}
+}

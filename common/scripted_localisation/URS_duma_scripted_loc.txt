@@ -1,0 +1,119 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+# --------------------------------------------------------------
+#  【职责】只决定「哪张面板 / 哪条提示在当前状态下显示什么文本」。
+#  与 TFR 的对应关系：
+#    TFR SOV_duma_gui          → 本文件 URS_duma_gui（议长七选一）
+#    TFR SOV_ur_head_gui 等 11 条派系头目文本
+#                              → 本文件 URS_duma_faction_gui（议会多数归属）
+#
+#  【硬规矩】defined_text 取第一条命中的条目，所以
+#  「没有 trigger 的兜底项必须放在整段最后」——放前面会把后面全部截断。
+#
+#  【语法】check_variable 一律 `var = <名> value = <数> compare = <比较>`
+#  （原版 964 处全是显式 var=，没有裸键写法）。
+# ==============================================================
+
+defined_text = {
+	name = URS_duma_gui
+
+	# ---- 议长：7 选 1 ----
+	text = {
+		trigger = { has_idea = URS_duma_chair_vitte }
+		localization_key = URS_duma_chair_text_vitte
+	}
+	text = {
+		trigger = { has_idea = URS_duma_chair_martov }
+		localization_key = URS_duma_chair_text_martov
+	}
+	text = {
+		trigger = { has_idea = URS_duma_chair_klinsky }
+		localization_key = URS_duma_chair_text_klinsky
+	}
+	text = {
+		trigger = { has_idea = URS_duma_chair_kadlov }
+		localization_key = URS_duma_chair_text_kadlov
+	}
+	text = {
+		trigger = { has_idea = URS_duma_chair_stolypin }
+		localization_key = URS_duma_chair_text_stolypin
+	}
+	text = {
+		trigger = { has_idea = URS_duma_chair_anastasia }
+		localization_key = URS_duma_chair_text_anastasia
+	}
+	# 兜底（空缺）—— 必须最后
+	text = {
+		localization_key = URS_duma_chair_text_vacant
+	}
+}
+
+defined_text = {
+	name = URS_duma_faction_gui
+
+	# ---- 议会多数归属（60 席过半 = 31）----
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_orthodox
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_orthodox
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_humanity
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_humanity
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_progressive
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_progressive
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_mild
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_mild
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_iron
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_iron
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = URS_duma_seats_revival
+				value = 31
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = URS_duma_majority_revival
+	}
+	# 兜底（无多数）—— 必须最后
+	text = {
+		localization_key = URS_duma_majority_none
+	}
+}

@@ -1,0 +1,27 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+# --------------------------------------------------------------
+#  只挂一个月度钩子：杜马开会中（URS_duma_active = 1）才跑
+#  URS_duma_monthly_tick（团结度/合法性漂移 + 议席重算）。
+#
+#  on_monthly_URS 是引擎原生支持的按国家钩子（本模组里
+#  URS_reform_on_actions.txt / URS_Kazimierz_War_on_actions.txt 已有先例），
+#  作用域就是该国，不需要再套 every_country。
+# ==============================================================
+on_actions = {
+
+	on_monthly_URS = {
+		effect = {
+			if = {
+				limit = {
+					check_variable = {
+						var = URS_duma_active
+						value = 1
+						compare = equals
+					}
+				}
+				URS_duma_monthly_tick = yes
+			}
+		}
+	}
+}

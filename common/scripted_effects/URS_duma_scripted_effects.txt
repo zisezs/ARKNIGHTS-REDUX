@@ -1,0 +1,293 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+# --------------------------------------------------------------
+#  【变量表】
+#    URS_duma_active            1 = 杜马已召开（分类可见）
+#    URS_duma_chair_var         当前议长的序号 1..7（面板读它选文案）
+#    URS_duma_unity             杜马团结度 0..100
+#    URS_duma_legitimacy        杜马合法性 0..100
+#    URS_duma_seats_<派系>      该党团议席
+#    URS_duma_seats_total       总席位（60，恒定）
+#    URS_duma_pool              折算用分母
+#
+#  【语法铁律（2026-11-13 按 error.log 修正）】
+#    1. HOI4 不支持 $PARAM$ 参数化 scripted_effect（那是 EU4 语法）。
+#       写了会刷 "invalid database object for effect/trigger: $IDEOLOGY$"，
+#       整条效果静默失效。所以换议长 / 整肃派系一律展开成独立 effect，
+#       不用 URS_duma_swap_chairman = { CHAIR = ... } 这种带参调用。
+#    2. check_variable 必须写全 `var = <名> value = <数> compare = <比较>`，
+#       裸键 `check_variable = { X value = 1 ... }` 会让解析器在下一个 = 处崩掉。
+#    3. common/**/*.txt 与 events/*.txt 不能带 UTF-8 BOM（只有 localisation 要 BOM）。
+#
+#  【调用点】
+#    URS_duma_convene 决议        → URS_duma_setup
+#    改选 / 月度维护             → URS_duma_recount_seats
+#    on_monthly_URS（杜马开会中）  → URS_duma_monthly_tick
+#    URS_duma_dissolve 决议       → URS_duma_disable
+# ==============================================================
+
+# --------------------------------------------------------------
+# 一键挂上杜马：状态 idea + 六个党团 idea + 初始变量
+# --------------------------------------------------------------
+URS_duma_setup = {
+	set_variable = { URS_duma_active = 1 }
+	set_variable = { URS_duma_seats_total = 60 }
+	set_variable = { URS_duma_chair_var = 1 }
+	set_variable = { URS_duma_unity = 50 }
+	set_variable = { URS_duma_legitimacy = 40 }
+
+	# 六个党团全部进入杜马（后续整肃/合并会 remove_ideas）
+	add_ideas = {
+		URS_duma_oct_orthodox
+		URS_duma_oct_humanity
+		URS_duma_oct_progressive
+		URS_duma_irs_mild
+		URS_duma_irs_iron
+		URS_duma_irs_revival
+	}
+
+	# 议长：默认由皇帝指派一位看守议长（空缺）
+	add_ideas = URS_duma_chair_vacant
+	remove_ideas = URS_duma_dissolved_idea
+	add_ideas = URS_duma_convened_idea
+
+	URS_duma_recount_seats = yes
+}
+
+# --------------------------------------------------------------
+# 撤掉杜马：把杜马相关的 idea 全部摘干净
+# --------------------------------------------------------------
+URS_duma_disable = {
+	set_variable = { URS_duma_active = 0 }
+
+	remove_ideas = {
+		URS_duma_oct_orthodox
+		URS_duma_oct_humanity
+		URS_duma_oct_progressive
+		URS_duma_irs_mild
+		URS_duma_irs_iron
+		URS_duma_irs_revival
+
+		URS_duma_chair_vacant
+		URS_duma_chair_vitte
+		URS_duma_chair_martov
+		URS_duma_chair_klinsky
+		URS_duma_chair_kadlov
+		URS_duma_chair_stolypin
+		URS_duma_chair_anastasia
+
+		URS_duma_convened_idea
+	}
+}
+
+# --------------------------------------------------------------
+# 折算议席：60 席按六个意识形态的支持度按比例分
+# （分母用六者之和，避免小党吃不到席位；分母下限 1% 防除零）
+# --------------------------------------------------------------
+URS_duma_recount_seats = {
+	# 分母
+	set_variable = { URS_duma_pool = party_popularity@conservatism }
+	add_to_variable = { URS_duma_pool = party_popularity@progressivism }
+	add_to_variable = { URS_duma_pool = party_popularity@liberalism }
+	add_to_variable = { URS_duma_pool = party_popularity@authoritarianism }
+	add_to_variable = { URS_duma_pool = party_popularity@despotism }
+	add_to_variable = { URS_duma_pool = party_popularity@fascism }
+	clamp_variable = {
+		var = URS_duma_pool
+		min = 0.01
+		max = 1
+	}
+
+	# 十月党 · 正统派（conservatism）
+	set_variable = { URS_duma_seats_orthodox = party_popularity@conservatism }
+	multiply_variable = { URS_duma_seats_orthodox = 60 }
+	divide_variable = { URS_duma_seats_orthodox = URS_duma_pool }
+	round_variable = URS_duma_seats_orthodox
+	clamp_variable = {
+		var = URS_duma_seats_orthodox
+		min = 0
+		max = 60
+	}
+
+	# 十月党 · 人文派（progressivism）
+	set_variable = { URS_duma_seats_humanity = party_popularity@progressivism }
+	multiply_variable = { URS_duma_seats_humanity = 60 }
+	divide_variable = { URS_duma_seats_humanity = URS_duma_pool }
+	round_variable = URS_duma_seats_humanity
+	clamp_variable = {
+		var = URS_duma_seats_humanity
+		min = 0
+		max = 60
+	}
+
+	# 十月党 · 进步派（liberalism）
+	set_variable = { URS_duma_seats_progressive = party_popularity@liberalism }
+	multiply_variable = { URS_duma_seats_progressive = 60 }
+	divide_variable = { URS_duma_seats_progressive = URS_duma_pool }
+	round_variable = URS_duma_seats_progressive
+	clamp_variable = {
+		var = URS_duma_seats_progressive
+		min = 0
+		max = 60
+	}
+
+	# 帝国主权同盟 · 温和派（authoritarianism）
+	set_variable = { URS_duma_seats_mild = party_popularity@authoritarianism }
+	multiply_variable = { URS_duma_seats_mild = 60 }
+	divide_variable = { URS_duma_seats_mild = URS_duma_pool }
+	round_variable = URS_duma_seats_mild
+	clamp_variable = {
+		var = URS_duma_seats_mild
+		min = 0
+		max = 60
+	}
+
+	# 帝国主权同盟 · 铁腕派（despotism）
+	set_variable = { URS_duma_seats_iron = party_popularity@despotism }
+	multiply_variable = { URS_duma_seats_iron = 60 }
+	divide_variable = { URS_duma_seats_iron = URS_duma_pool }
+	round_variable = URS_duma_seats_iron
+	clamp_variable = {
+		var = URS_duma_seats_iron
+		min = 0
+		max = 60
+	}
+
+	# 帝国主权同盟 · 复兴派（fascism）
+	set_variable = { URS_duma_seats_revival = party_popularity@fascism }
+	multiply_variable = { URS_duma_seats_revival = 60 }
+	divide_variable = { URS_duma_seats_revival = URS_duma_pool }
+	round_variable = URS_duma_seats_revival
+	clamp_variable = {
+		var = URS_duma_seats_revival
+		min = 0
+		max = 60
+	}
+}
+
+# --------------------------------------------------------------
+# 换议长：先清空 7 张席位（无参），再由调用方 add_ideas 挂上具体那一张
+# 用法：URS_duma_clear_chairman = yes  然后  add_ideas = URS_duma_chair_vitte
+# --------------------------------------------------------------
+URS_duma_clear_chairman = {
+	remove_ideas = {
+		URS_duma_chair_vacant
+		URS_duma_chair_vitte
+		URS_duma_chair_martov
+		URS_duma_chair_klinsky
+		URS_duma_chair_kadlov
+		URS_duma_chair_stolypin
+		URS_duma_chair_anastasia
+	}
+}
+
+# --------------------------------------------------------------
+# 月度维护：团结度往 50 回归、合法性按战况与稳定度漂移
+# 由 common/on_actions/URS_duma_on_actions.txt 的 on_monthly_URS 调用
+# --------------------------------------------------------------
+URS_duma_monthly_tick = {
+	custom_effect_tooltip = URS_duma_tt_monthly_tick
+
+	# 团结度：稳定度低则扣，否则 +1 回归中位
+	if = {
+		limit = { has_stability < 0.35 }
+		add_to_variable = { URS_duma_unity = -2 }
+	}
+	else = {
+		add_to_variable = { URS_duma_unity = 1 }
+	}
+	clamp_variable = {
+		var = URS_duma_unity
+		min = 0
+		max = 100
+	}
+
+	# 合法性：战争支持高则涨，稳定度崩则跌
+	if = {
+		limit = { has_war_support > 0.6 }
+		add_to_variable = { URS_duma_legitimacy = 2 }
+	}
+	else_if = {
+		limit = { has_stability < 0.3 }
+		add_to_variable = { URS_duma_legitimacy = -3 }
+	}
+	else = {
+		add_to_variable = { URS_duma_legitimacy = 1 }
+	}
+	clamp_variable = {
+		var = URS_duma_legitimacy
+		min = 0
+		max = 100
+	}
+
+	# 议席每月重算一次（支持度会变）
+	URS_duma_recount_seats = yes
+
+	# ---- 月度伏笔：三种局面各触发一次 ----
+
+	# ① 无多数：任何党团都不到 31 席
+	if = {
+		limit = {
+			NOT = { has_country_flag = URS_duma_no_majority }
+			check_variable = { var = URS_duma_seats_orthodox value = 31 compare = less_than }
+			check_variable = { var = URS_duma_seats_humanity value = 31 compare = less_than }
+			check_variable = { var = URS_duma_seats_progressive value = 31 compare = less_than }
+			check_variable = { var = URS_duma_seats_mild value = 31 compare = less_than }
+			check_variable = { var = URS_duma_seats_iron value = 31 compare = less_than }
+			check_variable = { var = URS_duma_seats_revival value = 31 compare = less_than }
+		}
+		country_event = { id = urs_duma.8 }
+	}
+
+	# ② 议员退场：团结度掉到 25 以下
+	if = {
+		limit = {
+			NOT = { has_country_flag = URS_duma_walkout_seen }
+			check_variable = { var = URS_duma_unity value = 25 compare = less_than }
+		}
+		set_country_flag = URS_duma_walkout_seen
+		country_event = { id = urs_duma.10 }
+	}
+
+	# ③ 戒严与杜马：开战中且合法性低于 30
+	if = {
+		limit = {
+			NOT = { has_country_flag = URS_duma_martial_law_seen }
+			has_war = yes
+			check_variable = { var = URS_duma_legitimacy value = 30 compare = less_than }
+		}
+		set_country_flag = URS_duma_martial_law_seen
+		country_event = { id = urs_duma.11 }
+	}
+}
+
+# --------------------------------------------------------------
+# 派系整肃（每个党团一条，不用参数）
+# 效果：摘掉该党团 idea + 支持度 -6%
+# --------------------------------------------------------------
+URS_duma_outlaw_oct_orthodox = {
+	custom_effect_tooltip = URS_duma_tt_faction_outlawed
+	remove_ideas = URS_duma_oct_orthodox
+	add_popularity = {
+		ideology = conservatism
+		popularity = -0.06
+	}
+}
+
+URS_duma_outlaw_irs_revival = {
+	custom_effect_tooltip = URS_duma_tt_faction_outlawed
+	remove_ideas = URS_duma_irs_revival
+	add_popularity = {
+		ideology = fascism
+		popularity = -0.06
+	}
+}
+
+URS_duma_outlaw_oct_progressive = {
+	custom_effect_tooltip = URS_duma_tt_faction_outlawed
+	remove_ideas = URS_duma_oct_progressive
+	add_popularity = {
+		ideology = liberalism
+		popularity = -0.06
+	}
+}

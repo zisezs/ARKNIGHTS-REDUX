@@ -1,0 +1,134 @@
+##########################################################################
+#  Array sorting
+#
+#  Randomized Iterative Quicksort by Yard1.
+#  Feel free to use in your mods, but give credits to Yard1 (both in code,
+#  with comments; and on your download page).
+#
+#  Adapted: the array and the sort key are hard-coded (no meta effect and
+#  no scripted localisation), and the "reverse instead of sort" toggle is
+#  gone.  Scratch variables are cleared afterwards.
+#
+#  Sorting is always descending, so after the call the array is ordered
+#  from highest to lowest.
+##########################################################################
+
+sort_GDP_array_by_gdp = {
+	every_country = {
+		set_variable = { gdp_sort_value = country_GDP }
+	}
+	sort_GDP_array_descending = yes
+}
+
+sort_GDP_array_descending = {
+
+	set_variable = { qs_high = global.GDP_list_array^num }
+	subtract_from_variable = { qs_high = 1 }
+	set_variable = { qs_low = 0 }
+
+	set_temp_variable = { qs_stack_size = qs_high }
+	subtract_from_temp_variable = { qs_stack_size = qs_low }
+	add_to_temp_variable = { qs_stack_size = 2 }
+
+	resize_temp_array = {
+		array = qs_stack
+		value = 0
+		size = qs_stack_size
+	}
+
+	set_temp_variable = { qs_top = 0 }
+	set_temp_variable = { qs_stack^qs_top = qs_low }
+	add_to_temp_variable = { qs_top = 1 }
+	set_temp_variable = { qs_stack^qs_top = qs_high }
+
+	while_loop_effect = {
+		limit = {
+			check_variable = {
+				var = qs_top
+				value = 0
+				compare = greater_than_or_equals
+			}
+		}
+
+		set_variable = { qs_high = qs_stack^qs_top }
+		subtract_from_temp_variable = { qs_top = 1 }
+		set_variable = { qs_low = qs_stack^qs_top }
+		subtract_from_temp_variable = { qs_top = 1 }
+
+		set_variable = { qs_pivot = random }
+		multiply_variable = { qs_pivot = qs_high }
+		round_variable = qs_pivot
+		add_to_variable = { qs_pivot = qs_low }
+		clamp_variable = {
+			var = qs_pivot
+			min = qs_low
+			max = qs_high
+		}
+
+		set_temp_variable = { qs_swap = global.GDP_list_array^qs_high }
+		set_variable = { global.GDP_list_array^qs_high = global.GDP_list_array^qs_pivot }
+		set_variable = { global.GDP_list_array^qs_pivot = qs_swap }
+
+		set_temp_variable = { qs_idx = qs_low }
+		subtract_from_temp_variable = { qs_idx = 1 }
+
+		var:global.GDP_list_array^qs_high = {
+			set_variable = { PREV.qs_minimum = gdp_sort_value }
+		}
+
+		for_loop_effect = {
+			start = qs_low
+			end = qs_high
+
+			var:global.GDP_list_array^v = {
+				set_variable = { PREV.qs_tmp = gdp_sort_value }
+			}
+
+			if = {
+				limit = {
+					check_variable = {
+						var = qs_tmp
+						value = qs_minimum
+						compare = greater_than_or_equals
+					}
+				}
+				add_to_temp_variable = { qs_idx = 1 }
+				set_temp_variable = { qs_swap = global.GDP_list_array^qs_idx }
+				set_variable = { global.GDP_list_array^qs_idx = global.GDP_list_array^v }
+				set_variable = { global.GDP_list_array^v = qs_swap }
+			}
+		}
+
+		add_to_temp_variable = { qs_idx = 1 }
+		set_temp_variable = { qs_swap = global.GDP_list_array^qs_idx }
+		set_variable = { global.GDP_list_array^qs_idx = global.GDP_list_array^qs_high }
+		set_variable = { global.GDP_list_array^qs_high = qs_swap }
+
+		set_temp_variable = { qs_split = qs_idx }
+		set_temp_variable = { qs_split_plus = qs_split }
+		set_temp_variable = { qs_split_minus = qs_split }
+		add_to_temp_variable = { qs_split_plus = 1 }
+		subtract_from_temp_variable = { qs_split_minus = 1 }
+
+		if = {
+			limit = { check_variable = { qs_split_minus > qs_low } }
+			add_to_temp_variable = { qs_top = 1 }
+			set_temp_variable = { qs_stack^qs_top = qs_low }
+			add_to_temp_variable = { qs_top = 1 }
+			set_temp_variable = { qs_stack^qs_top = qs_split_minus }
+		}
+		if = {
+			limit = { check_variable = { qs_split_plus < qs_high } }
+			add_to_temp_variable = { qs_top = 1 }
+			set_temp_variable = { qs_stack^qs_top = qs_split_plus }
+			add_to_temp_variable = { qs_top = 1 }
+			set_temp_variable = { qs_stack^qs_top = qs_high }
+		}
+	}
+
+	clear_variable = qs_high
+	clear_variable = qs_low
+	clear_variable = qs_pivot
+	clear_variable = qs_minimum
+	clear_variable = qs_tmp
+}

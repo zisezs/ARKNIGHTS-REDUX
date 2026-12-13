@@ -1,0 +1,449 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马 —— 开院 / 院务 / 议长
+# --------------------------------------------------------------
+#  移植自《潜龙腾渊》3504418504 的 SOV_duma_category：
+#    A 组「开院」      ← TFR SOV_duma_setup 的挂载入口
+#    B 组「院务」      ← TFR SOV_declare_duma_reelection / SOV_duma_reelection /
+#                        SOV_start_duma_reelection_media_campaign
+#    C 组「议长人事」  ← TFR SOV_change_duma_chairman（TFR 弹事件选人，
+#                        本模组改成一条决议一个议长）
+#
+#  【门槛】开院分类对 URS 恒可见（唯一硬门槛是 50 政治点），开局即可开院。
+#  曾经挂过 has_completed_focus = URS_rt_constitutional，那是阶段二改革树 y=4
+#  的中层节点、开局点不到 → 两个分类同时不可见，表现为「决议里没有杜马」。
+#
+#  【语法铁律（按 error.log 修正）】
+#    · HOI4 不支持 $PARAM$ 参数化 scripted_effect（EU4 语法）。
+#      换议长 = URS_duma_clear_chairman 清场 + add_ideas 挂具体那一张。
+#    · custom_effect_tooltip 只能写在效果块里，不能在决议块顶层裸写
+#      （顶层裸写会连带后面的效果整段崩掉）。
+#    · check_variable 必须写全 var = / value = / compare =。
+#    · common/**/*.txt 与 events/*.txt 不能带 BOM。
+# ==============================================================
+
+# ==================== A 组 · 开院 ====================
+URS_duma_convocation_category = {
+
+	URS_duma_convene = {
+		icon = GFX_decision_generic_political_address
+		cost = 50
+		fire_only_once = yes
+
+		visible = {
+			always = yes
+		}
+		available = {
+			has_political_power > 50
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = URS_duma_convene_tt
+			URS_duma_setup = yes
+			country_event = { id = urs_duma.1 }
+		}
+
+		ai_will_do = {
+			base = 500
+		}
+	}
+}
+
+# ==================== B / C 组 · 开院之后 ====================
+URS_duma_category = {
+
+	# ---------------- 院务 ----------------
+
+	URS_duma_declare_reelection = {
+		icon = GFX_decision_generic_political_rally
+		cost = 75
+		days_remove = 30
+		days_re_enable = 180
+
+		visible = {
+			always = yes
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_legitimacy
+				value = 30
+				compare = greater_than_or_equals
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_declare_reelection_tt
+			URS_duma_recount_seats = yes
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			add_to_variable = { URS_duma_unity = -5 }
+			country_event = { id = urs_duma.2 }
+		}
+
+		ai_will_do = {
+			base = 120
+		}
+	}
+
+	URS_duma_recess = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		days_remove = 90
+		days_re_enable = 60
+
+		visible = {
+			always = yes
+		}
+
+		modifier = {
+			political_power_gain = 0.05
+			stability_factor = 0.03
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_recess_tt
+			add_to_variable = { URS_duma_legitimacy = -8 }
+		}
+
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	URS_duma_media_campaign = {
+		icon = GFX_decision_generic_speech
+		cost = 50
+		days_remove = 60
+		days_re_enable = 120
+
+		visible = {
+			always = yes
+		}
+
+		modifier = {
+			political_power_gain = -0.05
+			stability_weekly = 0.002
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_media_campaign_tt
+			add_to_variable = { URS_duma_legitimacy = 6 }
+			add_to_variable = { URS_duma_unity = 3 }
+		}
+
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	URS_duma_buy_votes = {
+		icon = GFX_decision_generic_confiscation
+		cost = 100
+		days_remove = 40
+		days_re_enable = 150
+
+		visible = {
+			always = yes
+		}
+
+		modifier = {
+			political_power_gain = -0.1
+			consumer_goods_factor = 0.02
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_buy_votes_tt
+			add_to_variable = { URS_duma_unity = 6 }
+			add_to_variable = { URS_duma_legitimacy = -5 }
+		}
+
+
+		ai_will_do = {
+			base = 40
+		}
+	}
+
+	URS_duma_suppress_walkout = {
+		icon = GFX_decision_generic_police_action
+		cost = 75
+		fire_only_once = yes
+		days_remove = 21
+
+		visible = {
+			check_variable = {
+				var = URS_duma_unity
+				value = 50
+				compare = less_than
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_suppress_walkout_tt
+			add_to_variable = { URS_duma_unity = 12 }
+			add_to_variable = { URS_duma_legitimacy = -10 }
+			add_stability = -0.03
+			set_country_flag = URS_duma_walkout_crushed
+		}
+
+
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	URS_duma_dissolve = {
+		icon = GFX_decision_generic_break_treaty
+		cost = 150
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = {
+			always = yes
+		}
+
+		available = {
+			OR = {
+				has_government = despotism
+				has_government = authoritarianism
+				has_government = fascism
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_dissolve_tt
+			URS_duma_disable = yes
+			add_ideas = URS_duma_dissolved_idea
+			set_country_flag = URS_duma_dissolved
+			add_stability = -0.08
+			country_event = { id = urs_duma.3 }
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	# ---------------- 议长人事 ----------------
+	# 这 7 条是「即时 + 冷却」，用 complete_effect。
+	# 换议长 = URS_duma_clear_chairman（清 7 张席）+ add_ideas（挂那一张）。
+
+	URS_duma_change_chairman = {
+		icon = GFX_decision_generic_monarchy
+		cost = 40
+		days_re_enable = 240
+
+		visible = {
+			always = yes
+		}
+
+		available = {
+			NOT = {
+				check_variable = {
+					var = URS_duma_chair_var
+					value = 1
+					compare = equals
+				}
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_vacant
+			set_variable = { URS_duma_chair_var = 1 }
+			add_to_variable = { URS_duma_unity = -6 }
+			custom_effect_tooltip = URS_duma_change_chairman_tt
+		}
+
+		ai_will_do = {
+			base = 30
+		}
+	}
+
+	URS_duma_chairman_vitte = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_oct_orthodox
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_orthodox
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_vitte
+			set_variable = { URS_duma_chair_var = 2 }
+			add_to_variable = { URS_duma_unity = 4 }
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 90
+		}
+	}
+
+	URS_duma_chairman_martov = {
+		icon = GFX_decision_generic_welfare
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_oct_humanity
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_humanity
+				value = 10
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_martov
+			set_variable = { URS_duma_chair_var = 3 }
+			add_to_variable = { URS_duma_unity = 5 }
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 70
+		}
+	}
+
+	URS_duma_chairman_klinsky = {
+		icon = GFX_decision_generic_research
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_oct_progressive
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_progressive
+				value = 10
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_klinsky
+			set_variable = { URS_duma_chair_var = 4 }
+			add_to_variable = { URS_duma_unity = 2 }
+			add_to_variable = { URS_duma_legitimacy = 4 }
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	URS_duma_chairman_kadlov = {
+		icon = GFX_decision_generic_monarchy
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_irs_mild
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_mild
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_kadlov
+			set_variable = { URS_duma_chair_var = 5 }
+			add_to_variable = { URS_duma_unity = 4 }
+			add_to_variable = { URS_duma_legitimacy = 1 }
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 80
+		}
+	}
+
+	URS_duma_chairman_stolypin = {
+		icon = GFX_decision_generic_police_action
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_irs_iron
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_iron
+				value = 10
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_stolypin
+			set_variable = { URS_duma_chair_var = 6 }
+			add_to_variable = { URS_duma_unity = 1 }
+			add_to_variable = { URS_duma_legitimacy = -2 }
+			add_stability = 0.02
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 60
+		}
+	}
+
+	URS_duma_chairman_anastasia = {
+		icon = GFX_decision_generic_nationalism
+		cost = 60
+		days_re_enable = 240
+
+		visible = {
+			has_idea = URS_duma_irs_revival
+		}
+		available = {
+			check_variable = {
+				var = URS_duma_seats_revival
+				value = 10
+				compare = greater_than_or_equals
+			}
+		}
+
+		complete_effect = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_anastasia
+			set_variable = { URS_duma_chair_var = 7 }
+			add_to_variable = { URS_duma_unity = -3 }
+			add_to_variable = { URS_duma_legitimacy = -4 }
+			add_war_support = 0.03
+			custom_effect_tooltip = URS_duma_chair_picked_tt
+			country_event = { id = urs_duma.4 }
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+}

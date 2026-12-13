@@ -1,0 +1,298 @@
+# ============================================================================
+# 乌萨斯帝国 · 国家杜马事件组
+# ============================================================================
+#
+# 命名空间 urs_duma。全部由决议直接触发（is_triggered_only）。
+# 事件只负责：讲这一段故事 + 结算变量/旗标，不提供「选哪个都行」的空选项。
+#
+# 对应 TFR 的事件（common/events/TFR_events_SOV.txt 的 russia.* 段）：
+#   urs_duma.1 ← SOV_duma_setup 后置的首次开会（TFR 无独立事件，是并入国策的）
+#   urs_duma.2 ← russia.745 / russia.849（杜马改选开票）
+#   urs_duma.3 ← russia.876 支线的解散段
+#   urs_duma.4 ← russia.878（议长更替）
+#   urs_duma.5 ← russia.737 / 739（议长被弹劾）
+#   urs_duma.6 ← russia.738（反对派组织被清算）
+#   urs_duma.7 ← russia.854 / 855 / 856 / 857（法案表决，四合一）
+#   urs_duma.8 ← russia.850（执政党失去多数）
+#   urs_duma.9 ← russia.851（联合政府成型）
+#   urs_duma.10 ← russia.852（杜马抵制 / 退场）
+#   urs_duma.11 ← russia.853（戒严与杜马）
+#   urs_duma.12 ← russia.858（杜马通过对外决议后的宣示）
+#
+# 文案真源 = localisation/simp_chinese/ARF_URS_Duma_l_simp_chinese.yml
+#
+# ============================================================================
+add_namespace = urs_duma
+
+
+# 杜马开院 —— 首次点名
+country_event = {
+	id = urs_duma.1
+	title = urs_duma.1.t
+	desc = urs_duma.1.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.1.a
+		add_political_power = 25
+		add_stability = 0.02
+		set_country_flag = URS_duma_first_convocation
+	}
+}
+
+
+# 改选开票 —— 票数会重排，议长可能落选
+country_event = {
+	id = urs_duma.2
+	title = urs_duma.2.t
+	desc = urs_duma.2.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	immediate = {
+		URS_duma_recount_seats = yes
+	}
+
+	option = {
+		name = urs_duma.2.a
+		# 议长所在党团失去 15 席以上 → 议长下台（回到空缺）
+		if = {
+			limit = {
+				check_variable = {
+					var = URS_duma_chair_var
+					value = 1
+					compare = equals
+				}
+			}
+			custom_effect_tooltip = URS_duma_tt_chair_already_vacant
+		}
+		else = {
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_vacant
+			set_variable = { URS_duma_chair_var = 1 }
+			add_to_variable = { URS_duma_unity = -8 }
+			custom_effect_tooltip = URS_duma_tt_chair_removed
+		}
+		add_to_variable = { URS_duma_legitimacy = 8 }
+		set_country_flag = URS_duma_reelected
+	}
+
+	option = {
+		name = urs_duma.2.b
+		# 保留现议长：靠行政资源强压票数，合法性下滑
+		add_to_variable = { URS_duma_legitimacy = -6 }
+		add_to_variable = { URS_duma_unity = 4 }
+		add_political_power = -40
+		custom_effect_tooltip = URS_duma_tt_chair_kept
+	}
+}
+
+
+# 杜马被解散
+country_event = {
+	id = urs_duma.3
+	title = urs_duma.3.t
+	desc = urs_duma.3.d
+	picture = GFX_report_event_Generic_Ursus_Streets
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.3.a
+		add_political_power = 50
+		add_stability = -0.03
+		set_country_flag = URS_duma_dissolved_once
+	}
+}
+
+
+# 议长更替 —— 新任议长上台
+country_event = {
+	id = urs_duma.4
+	title = urs_duma.4.t
+	desc = urs_duma.4.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.4.a
+		add_to_variable = { URS_duma_unity = -4 }
+		add_to_variable = { URS_duma_legitimacy = 2 }
+	}
+}
+
+
+# 议长被弹劾 —— 反对派组织奏效（TFR 的 SOV_duma_opposition_organization 超时分支）
+country_event = {
+	id = urs_duma.5
+	title = urs_duma.5.t
+	desc = urs_duma.5.d
+	picture = GFX_report_event_Generic_Ursus_Streets
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.5.a
+		URS_duma_clear_chairman = yes
+		add_ideas = URS_duma_chair_vacant
+		set_variable = { URS_duma_chair_var = 1 }
+		add_to_variable = { URS_duma_unity = -10 }
+		add_to_variable = { URS_duma_legitimacy = 5 }
+		add_stability = -0.03
+	}
+}
+
+
+# 反对派被清算 —— 议席与支持度一起垮
+country_event = {
+	id = urs_duma.6
+	title = urs_duma.6.t
+	desc = urs_duma.6.d
+	picture = GFX_report_event_Generic_Ursus_Streets
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.6.a
+		add_to_variable = { URS_duma_unity = -6 }
+		add_to_variable = { URS_duma_legitimacy = -8 }
+		add_stability = 0.04
+		add_war_support = 0.02
+	}
+}
+
+
+# 法案表决通过 —— 杜马正在办事
+country_event = {
+	id = urs_duma.7
+	title = urs_duma.7.t
+	desc = urs_duma.7.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.7.a
+		add_to_variable = { URS_duma_legitimacy = 6 }
+		add_to_variable = { URS_duma_unity = 3 }
+		add_stability = 0.02
+	}
+
+	option = {
+		name = urs_duma.7.b
+		# 皇帝否决：稳定换合法性
+		add_stability = 0.05
+		add_to_variable = { URS_duma_legitimacy = -9 }
+		add_to_variable = { URS_duma_unity = -5 }
+	}
+}
+
+
+# 执政党失去多数
+country_event = {
+	id = urs_duma.8
+	title = urs_duma.8.t
+	desc = urs_duma.8.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.8.a
+		add_to_variable = { URS_duma_unity = -8 }
+		add_to_variable = { URS_duma_legitimacy = 4 }
+		set_country_flag = URS_duma_no_majority
+	}
+}
+
+
+# 联合政府成型
+country_event = {
+	id = urs_duma.9
+	title = urs_duma.9.t
+	desc = urs_duma.9.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.9.a
+		add_to_variable = { URS_duma_unity = 10 }
+		add_to_variable = { URS_duma_legitimacy = 6 }
+		add_stability = 0.03
+		set_country_flag = URS_duma_coalition_formed
+	}
+}
+
+
+# 杜马抵制 —— 议员退场
+country_event = {
+	id = urs_duma.10
+	title = urs_duma.10.t
+	desc = urs_duma.10.d
+	picture = GFX_report_event_Generic_Ursus_Streets
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.10.a
+		add_to_variable = { URS_duma_unity = -15 }
+		add_stability = -0.05
+	}
+
+	option = {
+		name = urs_duma.10.b
+		# 强行复会
+		add_to_variable = { URS_duma_unity = 6 }
+		add_to_variable = { URS_duma_legitimacy = -10 }
+		add_stability = 0.02
+		set_country_flag = URS_duma_walkout_crushed
+	}
+}
+
+
+# 戒严与杜马
+country_event = {
+	id = urs_duma.11
+	title = urs_duma.11.t
+	desc = urs_duma.11.d
+	picture = GFX_report_event_Generic_Ursus_Streets
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.11.a
+		add_to_variable = { URS_duma_legitimacy = -12 }
+		add_war_support = 0.06
+		add_stability = 0.05
+	}
+
+	option = {
+		name = urs_duma.11.b
+		add_to_variable = { URS_duma_legitimacy = 4 }
+		add_to_variable = { URS_duma_unity = 4 }
+		add_war_support = -0.03
+	}
+}
+
+
+# 杜马通过对外决议
+country_event = {
+	id = urs_duma.12
+	title = urs_duma.12.t
+	desc = urs_duma.12.d
+	picture = GFX_report_event_Generic_Ursus_Duma
+
+	is_triggered_only = yes
+
+	option = {
+		name = urs_duma.12.a
+		add_to_variable = { URS_duma_legitimacy = 5 }
+		add_war_support = 0.03
+		add_to_variable = { URS_duma_unity = 3 }
+	}
+}

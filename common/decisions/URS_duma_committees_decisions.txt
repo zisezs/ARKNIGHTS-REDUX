@@ -1,0 +1,524 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马 —— 委员会 / 议程 / 追加法案 / 宪政动作
+# --------------------------------------------------------------
+#  序号接 URS_duma_convocation_decisions.txt（A–C 组）与
+#  URS_duma_factions_decisions.txt（D–G 组），本文件是 H–K 组：
+#    H 组「委员会」    ← TFR 的 SOV_sovereign_state_* 七部曲（教育/兵役/爱国形象/
+#                        历史/文明/工会/青年团）改写成七个常设委员会
+#    I 组「议程」      ← TFR SOV_duma_category 的院务段（议程/休会/紧急会议）
+#    J 组「追加法案」  ← TFR 的 SOV_pension_reform_project 等法案类的补全
+#    K 组「宪政动作」  ← TFR SOV_duma_reelection / SOV_reinforce_our_democratic_platform
+#                        里「修宪 / 呈递御览 / 宣战授权」的骨架
+#
+#  说明：委员会一律「cost + days_remove + modifier」，期间占一格杜马议程，
+#  与 TFR 的 SOV_sovereign_state_* 同构（它们也是 15 点政治点 + 10 天 + once）。
+# ==============================================================
+
+URS_duma_category = {
+
+	# ==================== H 组 · 常设委员会 ====================
+
+	URS_duma_committee_budget = {
+		icon = GFX_decision_generic_factory
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			industrial_capacity_factory = 0.03
+			political_power_gain = -0.02
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_committee_education = {
+		icon = GFX_decision_generic_research
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			research_speed_factor = 0.03
+			consumer_goods_factor = 0.01
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.015 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_committee_military = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			army_org_factor = 0.02
+			conscription_factor = 0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = authoritarianism popularity = 0.015 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_committee_foreign = {
+		icon = GFX_decision_generic_operation
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			opinion_gain_monthly_factor = 0.05
+			intel_network_gain_factor = 0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 55 }
+	}
+
+	URS_duma_committee_censor = {
+		icon = GFX_decision_generic_brainwash
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			stability_weekly = 0.002
+			political_power_gain = 0.03
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = -4 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	URS_duma_committee_land = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			production_speed_buildings_factor = 0.03
+			consumer_goods_factor = -0.01
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = conservatism popularity = 0.015 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_committee_labour = {
+		icon = GFX_decision_generic_welfare
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			stability_factor = 0.02
+			weekly_manpower = 150
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.015 }
+			add_to_variable = { URS_duma_unity = 2 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_committee_judiciary = {
+		icon = GFX_decision_generic_political_address
+		cost = 40
+		days_remove = 60
+		days_re_enable = 150
+
+		visible = { always = yes }
+
+		modifier = {
+			stability_factor = 0.02
+			resistance_target = -0.02
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 4 }
+			custom_effect_tooltip = URS_duma_committee_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	# ==================== I 组 · 议程 ====================
+
+	URS_duma_set_agenda_economy = {
+		icon = GFX_decision_generic_industry
+		cost = 30
+		days_remove = 30
+		days_re_enable = 90
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_popularity = { ideology = conservatism popularity = 0.01 }
+			add_popularity = { ideology = authoritarianism popularity = 0.01 }
+			custom_effect_tooltip = URS_duma_agenda_economy_tt
+			set_country_flag = URS_duma_agenda_economy
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_set_agenda_reform = {
+		icon = GFX_decision_generic_political_rally
+		cost = 30
+		days_remove = 30
+		days_re_enable = 90
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_popularity = { ideology = progressivism popularity = 0.012 }
+			add_popularity = { ideology = liberalism popularity = 0.012 }
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			custom_effect_tooltip = URS_duma_agenda_reform_tt
+			set_country_flag = URS_duma_agenda_reform
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_set_agenda_order = {
+		icon = GFX_decision_generic_police_action
+		cost = 30
+		days_remove = 30
+		days_re_enable = 90
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_popularity = { ideology = despotism popularity = 0.012 }
+			add_popularity = { ideology = fascism popularity = 0.012 }
+			add_stability = 0.02
+			add_to_variable = { URS_duma_legitimacy = -3 }
+			custom_effect_tooltip = URS_duma_agenda_order_tt
+			set_country_flag = URS_duma_agenda_order
+		}
+
+		ai_will_do = { base = 50 }
+	}
+
+	URS_duma_emergency_session = {
+		icon = GFX_decision_generic_speech
+		cost = 60
+		days_remove = 14
+		days_re_enable = 120
+
+		visible = { always = yes }
+
+		remove_effect = {
+			add_to_variable = { URS_duma_unity = 6 }
+			add_to_variable = { URS_duma_legitimacy = 3 }
+			add_political_power = 25
+			custom_effect_tooltip = URS_duma_emergency_session_tt
+		}
+
+		ai_will_do = { base = 65 }
+	}
+
+	URS_duma_extend_session = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		days_remove = 60
+		days_re_enable = 60
+
+		visible = { always = yes }
+
+		modifier = {
+			political_power_gain = 0.02
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 2 }
+			add_to_variable = { URS_duma_unity = -3 }
+			custom_effect_tooltip = URS_duma_extend_session_tt
+		}
+
+		ai_will_do = { base = 55 }
+	}
+
+	# ==================== J 组 · 追加法案 ====================
+
+	URS_duma_bill_conscription = {
+		icon = GFX_decision_generic_military
+		cost = 80
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			conscription_factor = 0.05
+			stability_factor = -0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = 0.02 }
+			add_popularity = { ideology = progressivism popularity = -0.02 }
+			set_country_flag = URS_duma_bill_conscription_passed
+			custom_effect_tooltip = URS_duma_bill_conscription_tt
+		}
+
+		ai_will_do = { base = 55 }
+	}
+
+	URS_duma_bill_education = {
+		icon = GFX_decision_generic_research
+		cost = 80
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			research_speed_factor = 0.05
+			consumer_goods_factor = 0.02
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 4 }
+			add_popularity = { ideology = progressivism popularity = 0.02 }
+			set_country_flag = URS_duma_bill_education_passed
+			custom_effect_tooltip = URS_duma_bill_education_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_bill_railway = {
+		icon = GFX_decision_generic_train
+		cost = 80
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			production_speed_buildings_factor = 0.05
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_unity = 3 }
+			add_popularity = { ideology = conservatism popularity = 0.015 }
+			set_country_flag = URS_duma_bill_railway_passed
+			custom_effect_tooltip = URS_duma_bill_railway_tt
+		}
+
+		ai_will_do = { base = 60 }
+	}
+
+	URS_duma_bill_press = {
+		icon = GFX_decision_generic_brainwash
+		cost = 70
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			political_power_gain = 0.05
+			stability_weekly = 0.001
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = -7 }
+			add_popularity = { ideology = despotism popularity = 0.02 }
+			add_popularity = { ideology = liberalism popularity = -0.02 }
+			set_country_flag = URS_duma_bill_press_passed
+			custom_effect_tooltip = URS_duma_bill_press_tt
+		}
+
+		ai_will_do = { base = 45 }
+	}
+
+	URS_duma_bill_land_reform = {
+		icon = GFX_decision_generic_construction
+		cost = 85
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		modifier = {
+			consumer_goods_factor = -0.03
+			stability_factor = -0.02
+		}
+
+		remove_effect = {
+			add_popularity = { ideology = conservatism popularity = -0.03 }
+			add_popularity = { ideology = progressivism popularity = 0.03 }
+			add_to_variable = { URS_duma_legitimacy = 5 }
+			set_country_flag = URS_duma_bill_land_passed
+			custom_effect_tooltip = URS_duma_bill_land_tt
+		}
+
+		ai_will_do = { base = 45 }
+	}
+
+	# ==================== K 组 · 宪政动作 ====================
+
+	URS_duma_constitutional_amendment = {
+		icon = GFX_decision_generic_political_address
+		cost = 150
+		fire_only_once = yes
+		days_remove = 90
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = {
+				var = URS_duma_legitimacy
+				value = 55
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = URS_duma_unity
+				value = 55
+				compare = greater_than_or_equals
+			}
+		}
+
+		modifier = {
+			political_power_gain = 0.05
+			stability_factor = 0.05
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = URS_duma_constitutional_amendment_tt
+			add_to_variable = { URS_duma_legitimacy = 10 }
+			set_country_flag = URS_duma_constitution_amended
+			country_event = { id = urs_duma.12 }
+		}
+
+
+		ai_will_do = { base = 40 }
+	}
+
+	URS_duma_petition_the_throne = {
+		icon = GFX_decision_generic_monarchy
+		cost = 60
+		fire_only_once = yes
+		days_remove = 30
+
+		visible = { always = yes }
+
+		available = {
+			has_government = conservatism
+		}
+
+		remove_effect = {
+			add_to_variable = { URS_duma_legitimacy = 6 }
+			add_to_variable = { URS_duma_unity = 4 }
+			add_political_power = 40
+			set_country_flag = URS_duma_petitioned_throne
+			custom_effect_tooltip = URS_duma_petition_the_throne_tt
+		}
+
+		ai_will_do = { base = 70 }
+	}
+
+	URS_duma_war_authorization = {
+		icon = GFX_decision_generic_military
+		cost = 100
+		days_remove = 30
+		days_re_enable = 180
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = {
+				var = URS_duma_legitimacy
+				value = 40
+				compare = greater_than_or_equals
+			}
+		}
+
+		remove_effect = {
+			add_war_support = 0.06
+			add_to_variable = { URS_duma_unity = 5 }
+			add_to_variable = { URS_duma_legitimacy = -3 }
+			custom_effect_tooltip = URS_duma_war_authorization_tt
+		}
+
+		ai_will_do = { base = 45 }
+	}
+
+	URS_duma_motion_of_confidence = {
+		icon = GFX_decision_generic_political_rally
+		cost = 80
+		days_remove = 21
+		days_re_enable = 200
+
+		visible = { always = yes }
+
+		available = {
+			check_variable = {
+				var = URS_duma_unity
+				value = 40
+				compare = less_than
+			}
+		}
+
+		remove_effect = {
+			# 信任投票失败：议长下台、合法性重挫，但团结度被逼回中位
+			URS_duma_clear_chairman = yes
+			add_ideas = URS_duma_chair_vacant
+			set_variable = { URS_duma_chair_var = 1 }
+			add_to_variable = { URS_duma_unity = 20 }
+			add_to_variable = { URS_duma_legitimacy = -10 }
+			add_stability = -0.03
+			country_event = { id = urs_duma.5 }
+			custom_effect_tooltip = URS_duma_motion_of_confidence_tt
+		}
+
+		ai_will_do = { base = 15 }
+	}
+}

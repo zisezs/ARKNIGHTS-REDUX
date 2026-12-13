@@ -1,0 +1,59 @@
+# ==============================================================================
+#  大炎·藏钱木盒 —— 投钱 / 开盒 / 收盒
+#  · 投钱：冷却 90 天，抽 3 枚（大炎通宝多抽 1 枚），效果持续至下次投钱
+#  · 面板本体是独立窗口（YAN_Tongbao_GUI），入口只走这三条决议
+# ==============================================================================
+
+YAN_Tongbao_Category = {
+
+	YAN_tb_toss = {
+		icon = GFX_decision_yan_tb_toss
+
+		allowed = { original_tag = YAN }
+		visible = { always = yes }
+		available = { YAN_tb_ready = yes }
+
+		cost = 0
+		days_remove = 0
+
+		complete_effect = {
+			YAN_Tb_Toss = yes
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	YAN_tb_open = {
+		icon = GFX_decision_yan_tb_open
+
+		allowed = { original_tag = YAN }
+		visible = { NOT = { has_country_flag = YAN_tb_open } }
+
+		cost = 0
+		days_remove = 0
+
+		complete_effect = {
+			YAN_Tb_Ensure = yes
+			clr_country_flag = YAN_col_open
+			set_country_flag = YAN_tb_open
+		}
+
+		ai_will_do = { base = 0 }
+	}
+
+	YAN_tb_close = {
+		icon = GFX_decision_yan_tb_close
+
+		allowed = { original_tag = YAN }
+		visible = { has_country_flag = YAN_tb_open }
+
+		cost = 0
+		days_remove = 0
+
+		complete_effect = {
+			clr_country_flag = YAN_tb_open
+		}
+
+		ai_will_do = { base = 0 }
+	}
+}

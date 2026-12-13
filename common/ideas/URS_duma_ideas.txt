@@ -1,0 +1,246 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+# --------------------------------------------------------------
+#  一个 ideas 文件只装杜马的人事：议长 7 席 + 党团 6 席 + 状态 2 条。
+#
+#  【数值口径】照 TFR（common/ideas/TFR_ideas_SOV.txt 的 SOV_duma_* 段）的
+#  加成方向与量级，但换掉了 TFR 独有的经济修正符（business_value_factor /
+#  income_growth_factor / production_speed_office_park_factor /
+#  personal_expense_factor / personal_value_factor 在本模组没有
+#  modifier_definitions，写了会刷 Unknown modifier 且静默不生效）。
+#  这里一律换成本模组已在用、引擎原生存在的键。
+#
+#  【图标】picture = 名字 → 解析 GFX_idea_<名字>，注册在本文件同级的
+#  interface/_ARF_ideas/URS_duma_ideas.gfx，贴图直接复用原版
+#  gfx/interface/ideas/*.dds（不新增美术资源）。
+#
+#  【接线】
+#    挂载 / 卸载走 common/scripted_effects/URS_duma_scripted_effects.txt：
+#    URS_duma_setup / URS_duma_disable / URS_duma_clear_chairman。
+#    面板显示走 common/scripted_localisation/URS_duma_scripted_loc.txt。
+#
+#  【与 TFR 的差异】TFR 把「党团领袖」和「执政党领袖」混写，且政党是
+#  sovereign_democracy_* 32 个自定义意识形态。本模组只有 8 个，
+#  所以党团按「十月党三派 / 帝国主权同盟三派」两条主线各三派，
+#  与 history/countries/URS - Ursus.txt 的 set_popularities 一一对应：
+#    conservatism      → 十月党 · 正统派
+#    progressivism     → 十月党 · 人文派
+#    liberalism        → 十月党 · 进步派
+#    authoritarianism  → 帝国主权同盟 · 温和派
+#    despotism         → 帝国主权同盟 · 铁腕派
+#    fascism           → 帝国主权同盟 · 复兴派
+# ==============================================================
+
+ideas = {
+
+	country = {
+
+		# ===== 议长（7 席）BEGIN =====
+
+		# 空缺（无多数时由皇帝指定的看守议长）
+		URS_duma_chair_vacant = {
+			picture = URS_duma_chair_vacant
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				political_power_gain = -0.02
+				stability_factor = -0.03
+			}
+		}
+
+		# 伊斯拉姆·维特 —— 十月党正统派
+		URS_duma_chair_vitte = {
+			picture = URS_duma_chair_vitte
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				political_power_gain = 0.05
+				political_power_cost = -0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		# 尤里·马尔托夫 —— 十月党人文派
+		URS_duma_chair_martov = {
+			picture = URS_duma_chair_martov
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				stability_factor = 0.05
+				political_power_cost = -0.04
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		# 狄安娜·克林斯基 —— 十月党进步派
+		URS_duma_chair_klinsky = {
+			picture = URS_duma_chair_klinsky
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				research_speed_factor = 0.04
+				political_power_gain = 0.03
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		# 安东·卡德洛夫 —— 帝国主权同盟温和派
+		URS_duma_chair_kadlov = {
+			picture = URS_duma_chair_kadlov
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				stability_factor = 0.04
+				army_org_factor = 0.03
+				political_power_gain = 0.02
+			}
+		}
+
+		# 米哈伊·斯托雷平 —— 帝国主权同盟铁腕派
+		URS_duma_chair_stolypin = {
+			picture = URS_duma_chair_stolypin
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				army_defence_factor = 0.05
+				resistance_target = -0.03
+				stability_factor = 0.02
+				political_power_gain = -0.02
+			}
+		}
+
+		# 安娜西斯塔娅·阿列克谢耶夫 —— 帝国主权同盟复兴派
+		URS_duma_chair_anastasia = {
+			picture = URS_duma_chair_anastasia
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				war_support_factor = 0.05
+				army_attack_factor = 0.04
+				stability_factor = -0.02
+			}
+		}
+
+		# ===== 议长 END =====
+
+
+		# ===== 党团（6 席）BEGIN =====
+		# 党团 = 「该派系在杜马里有几把椅子」，不是执政党本身。
+		# 议席数由 URS_duma_recount_seats 按 party_popularity 折算后写进变量，
+		# 面板只读变量；这里的 idea 是「该派系已进入杜马」的门票 + 小修正。
+
+		# 十月党 · 正统派
+		URS_duma_oct_orthodox = {
+			picture = URS_duma_oct_orthodox
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				political_power_gain = 0.02
+				production_factory_efficiency_gain_factor = 0.02
+			}
+		}
+
+		# 十月党 · 人文派
+		URS_duma_oct_humanity = {
+			picture = URS_duma_oct_humanity
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				stability_weekly = 0.001
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		# 十月党 · 进步派
+		URS_duma_oct_progressive = {
+			picture = URS_duma_oct_progressive
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				research_speed_factor = 0.02
+				war_support_factor = -0.01
+			}
+		}
+
+		# 帝国主权同盟 · 温和派
+		URS_duma_irs_mild = {
+			picture = URS_duma_irs_mild
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				army_org_factor = 0.02
+				stability_factor = 0.01
+			}
+		}
+
+		# 帝国主权同盟 · 铁腕派
+		URS_duma_irs_iron = {
+			picture = URS_duma_irs_iron
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				army_defence_factor = 0.02
+				resistance_target = -0.02
+				stability_factor = -0.01
+			}
+		}
+
+		# 帝国主权同盟 · 复兴派
+		URS_duma_irs_revival = {
+			picture = URS_duma_irs_revival
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				war_support_factor = 0.03
+				army_attack_factor = 0.015
+				stability_factor = -0.02
+			}
+		}
+
+		# ===== 党团 END =====
+
+
+		# ===== 杜马状态 BEGIN =====
+
+		# 杜马已召开（花名册齐备、议长在位）
+		URS_duma_convened_idea = {
+			picture = URS_duma_convened_idea
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				political_power_gain = 0.02
+				stability_factor = 0.02
+			}
+		}
+
+		# 杜马被解散（皇帝直接下诏，议席冻结）
+		URS_duma_dissolved_idea = {
+			picture = URS_duma_dissolved_idea
+			allowed = {
+				original_tag = URS
+			}
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = -0.05
+				war_support_factor = -0.02
+			}
+		}
+
+		# ===== 杜马状态 END =====
+
+	}
+}

@@ -7,6 +7,8 @@ on_actions = {
 			#见 common/scripted_effects/YAN_scripted_effects.txt
 			YAN = {
 				YAN_init_mechanics = yes
+				# 藏钱木盒：变量兜底 + 两枚常驻通宝
+				YAN_Tb_Init = yes
 				# 2026-11-01：AI 大炎默认 volunteer_only 只能动员约 1M 人力，
 				# 3M 扩军目标会被卡住；开局直接给 AI 升到 5% 动员（玩家不受影响）。
 				if = {
@@ -109,6 +111,12 @@ on_actions = {
 		effect = {
 			YAN_monthly_tick = yes
 
+			# 藏钱木盒：老存档变量补齐 + 常驻通宝兜底
+			YAN_Tb_Ensure = yes
+
+			# 藏钱木盒：机制型通宝的月度结算（必须先 Ensure，画押变量才齐全）
+			YAN_Tb_Monthly = yes
+
 			# 珍玩集册：决议页入口面板直接显示 YAN_bonus_* / YAN_col_n* 的插值，
 			# 而这些变量原本只在开面板·寻珍·看总览时重算 —— 老存档载入后到第一次点开
 			# 面板之前会是空值。Recalc 是从旗标全量重算、不累加，所以每月跑一次是安全的。
@@ -143,6 +151,14 @@ on_actions = {
 		effect = {
 			# 岁岁今朝：忠诚每 60 天 +1、80 个司×行动冷却递减、归零触发岁怒
 			YAN_suisui_daily_tick = yes
+
+			# 藏钱木盒：投钱冷却递减
+			YAN_Tb_Daily = yes
+			# 老存档/面板已开着但变量为空：一天内自愈
+			if = {
+				limit = { NOT = { has_variable = YAN_tb_sel } }
+				YAN_Tb_Ensure = yes
+			}
 
 			if = {
 				limit = {

@@ -1,0 +1,235 @@
+##########################################################################
+#  Better GDP Panel —— 核心计算（移植自 3834684507，适配《重铸明日 Redux》）
+#
+#  GDP（十亿美元，2011 年国际元口径）=
+#    ( 2.9       × 有效工业规模
+#    + 0.001     × 核心人口（千人）
+#    + 加权资源产出 / 50 ) × 科研倍率
+#
+#  科研倍率 = 1 + 0.1 × 科研速度修正
+#    每 10% 额外科研速度折算 1% GDP 倍率：科研速度 200%（即 +100% 修正）
+#    → 倍率 ×1.10。修正来自 modifier@research_speed_factor。
+#
+#  有效工业规模 =
+#      民用工厂 × (1 + 工厂产出)
+#    + 军用工厂 × (1 + 工厂产出) × 生产效率上限系数 × 0.5
+#    + 船坞     × (1 + 船坞产出) × 生产效率上限系数
+#
+#  · 军工厂贡献减半（× 0.5）：军工吃财政、不直接产出消费品，只按一半计入。
+#  · 生产效率上限系数 = (50% 基础上限 + 上限修正) ÷ 50% = 1 + 2 × 上限修正
+#    以原版 BASE_FACTORY_MAX_EFFICIENCY_FACTOR = 50 归一：没有任何加成的国家
+#    系数正好是 1；被科技 / 国策 / MIO / 动态修正抬高了上限的国家按实际产能上浮
+#    （+50% 上限 = ×2）。觉得军工权重还是太猛，把下面那处 ×2 改成 ×1。
+#  · 三个系数都用 modifier@ 读国家当前总修正，所以本模组里 KMG 那类
+#    “工厂产出每月 -7.5% / 生产效率上限每月 -2%” 的 dynamic_modifiers
+#    也会被算进去，而不是只数工厂数量。
+#  · 宗主国并入直接附庸：每个国家先算自身 base，附庸再把 base 推给宗主，
+#    宗主最终 GDP = 自身 + 所有直接附庸。附庸本身仍在列表里单独显示。
+#    世界总 GDP 只累加非附庸国家，避免重复计算。
+##########################################################################
+
+##########################################################################
+#  阶段一：单国自身 base（不含附庸）
+##########################################################################
+
+calculate_GDP_base = {
+
+	# ---------------------------------------------------------------
+	# 1. 核心人口（千人）
+	# ---------------------------------------------------------------
+	set_temp_variable = { gdp_core_pop_k = 0 }
+	every_owned_state = {
+		limit = { is_core_of = PREV }
+		add_to_temp_variable = { PREV.gdp_core_pop_k = state_population_k }
+	}
+
+	# ---------------------------------------------------------------
+	# 2. 工业修正：工厂产出 / 船坞产出 / 生产效率上限
+	# ---------------------------------------------------------------
+	set_temp_variable = { gdp_out_factor = modifier@industrial_capacity_factory }
+	add_to_temp_variable = { gdp_out_factor = 1 }
+	clamp_temp_variable = { var = gdp_out_factor min = 0.05 max = 10 }
+
+	set_temp_variable = { gdp_dock_factor = modifier@industrial_capacity_dockyard }
+	add_to_temp_variable = { gdp_dock_factor = 1 }
+	clamp_temp_variable = { var = gdp_dock_factor min = 0.05 max = 10 }
+
+	set_temp_variable = { gdp_eff_factor = modifier@production_factory_max_efficiency_factor }
+	multiply_temp_variable = { gdp_eff_factor = 2 }
+	add_to_temp_variable = { gdp_eff_factor = 1 }
+	clamp_temp_variable = { var = gdp_eff_factor min = 0.1 max = 5 }
+
+	# ---------------------------------------------------------------
+	# 3. 有效工业规模（军工 × 0.5）
+	# ---------------------------------------------------------------
+	set_temp_variable = { gdp_civ = num_of_civilian_factories }
+	multiply_temp_variable = { gdp_civ = gdp_out_factor }
+
+	set_temp_variable = { gdp_mil = num_of_military_factories }
+	multiply_temp_variable = { gdp_mil = gdp_out_factor }
+	multiply_temp_variable = { gdp_mil = gdp_eff_factor }
+	multiply_temp_variable = { gdp_mil = 0.5 }
+
+	set_temp_variable = { gdp_nav = num_of_naval_factories }
+	multiply_temp_variable = { gdp_nav = gdp_dock_factor }
+	multiply_temp_variable = { gdp_nav = gdp_eff_factor }
+
+	set_temp_variable = { gdp_industry = gdp_civ }
+	add_to_temp_variable = { gdp_industry = gdp_mil }
+	add_to_temp_variable = { gdp_industry = gdp_nav }
+
+	# ---------------------------------------------------------------
+	# 4. 资源，按战略价值加权
+	# ---------------------------------------------------------------
+	set_temp_variable = { gdp_resources = 0 }
+
+	set_temp_variable = { gdp_temp = resource_produced@oil }
+	multiply_temp_variable = { gdp_temp = 3.0 }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	set_temp_variable = { gdp_temp = resource_produced@rubber }
+	multiply_temp_variable = { gdp_temp = 2.5 }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	set_temp_variable = { gdp_temp = resource_produced@tungsten }
+	multiply_temp_variable = { gdp_temp = 2.5 }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	set_temp_variable = { gdp_temp = resource_produced@chromium }
+	multiply_temp_variable = { gdp_temp = 1.5 }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	set_temp_variable = { gdp_temp = resource_produced@aluminium }
+	multiply_temp_variable = { gdp_temp = 1.2 }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	set_temp_variable = { gdp_temp = resource_produced@steel }
+	add_to_temp_variable = { gdp_resources = gdp_temp }
+
+	divide_temp_variable = { gdp_resources = 50 }
+
+	# ---------------------------------------------------------------
+	# 5. 合成自身 base
+	# ---------------------------------------------------------------
+	set_temp_variable = { gdp_value = gdp_industry }
+	multiply_temp_variable = { gdp_value = 2.9 }
+
+	set_temp_variable = { gdp_temp = gdp_core_pop_k }
+	multiply_temp_variable = { gdp_temp = 0.001 }
+	add_to_temp_variable = { gdp_value = gdp_temp }
+
+	add_to_temp_variable = { gdp_value = gdp_resources }
+
+	# 科研倍率：每 10% 额外科研速度折算 1% GDP 倍率
+	#   科研速度 200%（+100% 修正）→ 1 + 0.1 × 1.0 = ×1.10
+	set_temp_variable = { gdp_research_factor = modifier@research_speed_factor }
+	multiply_temp_variable = { gdp_research_factor = 0.1 }
+	add_to_temp_variable = { gdp_research_factor = 1 }
+	clamp_temp_variable = { var = gdp_research_factor min = 0.1 max = 5 }
+	multiply_temp_variable = { gdp_value = gdp_research_factor }
+
+	set_variable = { country_GDP_base = gdp_value }
+	set_variable = { country_GDP_subject_bonus = 0 }
+
+	# 留档给面板 tooltip 看（有效工业 / 产出 / 效率 / 科研倍率）
+	set_variable = { country_GDP_industry = gdp_industry }
+	set_variable = { country_GDP_output = gdp_out_factor }
+	set_variable = { country_GDP_eff = gdp_eff_factor }
+	set_variable = { country_GDP_research = gdp_research_factor }
+}
+
+
+##########################################################################
+#  阶段二：附庸把自身 base 推给宗主（顺序无关，只并直接附庸）
+##########################################################################
+
+add_GDP_to_overlord = {
+	overlord = {
+		add_to_variable = { country_GDP_subject_bonus = PREV.country_GDP_base }
+	}
+}
+
+
+##########################################################################
+#  阶段三：宗主 GDP = 自身 base + 附庸 base
+##########################################################################
+
+finalize_GDP = {
+	set_variable = { country_GDP = country_GDP_base }
+	add_to_variable = { country_GDP = country_GDP_subject_bonus }
+}
+
+
+##########################################################################
+#  全量刷新：重算所有国家 → 附庸并入 → 重建数组 → 重排。
+#  游戏开局、每月一次、打开面板时各调一次。
+#
+#  适配本模组：245 个 tag 里只有一部分是“存在的国家”（zz_dynamic_countries
+#  和 SRC_civilwar_tags 里的 tag 平时不存在），所以这里必须加 exists = yes，
+#  否则国家列表会被一串 0 B 的幽灵国家撑满。
+##########################################################################
+
+refresh_GDP = {
+	clear_array = global.GDP_list_array
+	set_variable = { global.GDP_item_count = 0 }
+
+	every_country = {
+		limit = { exists = yes }
+		calculate_GDP_base = yes
+	}
+
+	every_country = {
+		limit = { exists = yes is_subject = yes }
+		add_GDP_to_overlord = yes
+	}
+
+	every_country = {
+		limit = { exists = yes }
+		finalize_GDP = yes
+		add_to_array = { global.GDP_list_array = THIS }
+		add_to_variable = { global.GDP_item_count = 1 }
+	}
+
+	# 排序要在国家作用域里跑（用的是国家上的临时变量），on_startup 没有国家作用域，
+	# 所以显式进入刚建好的数组第一格。
+	if = {
+		limit = { check_variable = { global.GDP_item_count > 0 } }
+		var:global.GDP_list_array^0 = {
+			update_GDP_ranking = yes
+		}
+	}
+}
+
+
+##########################################################################
+#  按 GDP 降序排、发名次、建前十、算世界总量。
+##########################################################################
+
+update_GDP_ranking = {
+
+	clear_array = global.top_ten_GDP_array
+
+	set_variable = { global.GDP_total = 0 }
+
+	sort_GDP_array_by_gdp = yes
+
+	set_temp_variable = { gdp_rank = 0 }
+
+	for_each_scope_loop = {
+		array = global.GDP_list_array
+
+		add_to_temp_variable = { gdp_rank = 1 }
+		set_variable = { GDP_position = gdp_rank }
+
+		if = {
+			limit = { check_variable = { GDP_position < 11 } }
+			add_to_array = { global.top_ten_GDP_array = THIS }
+		}
+
+		# 附庸的产出已经并入宗主，世界总量只累加非附庸国家
+		if = {
+			limit = { is_subject = no }
+			add_to_variable = { global.GDP_total = country_GDP }
+		}
+	}
+}

@@ -1,0 +1,420 @@
+﻿l_simp_chinese:
+
+ # ============================================================================
+ # 乌萨斯帝国 · 国家杜马（移植自《潜龙腾渊》SOV_duma 系统）
+ # ----------------------------------------------------------------------------
+ # 分区：分类 → 决议（A~K 组）→ 民族精神 → 面板 → 事件 → 通用 tooltip
+ # 下标 §Y 黄 §R 红 §G 绿 §4 蓝 §g 灰绿，与库内既有 yml 口径一致。
+ # ============================================================================
+
+
+ # ==================== 分类 ====================
+ URS_duma_category: "国家杜马"
+ URS_duma_category_desc: "圣骏堡的塔夫利达宫重新开了门。\n\n六十个席位，六面旗。左边坐着十月党——正统派、人文派、进步派依次落座；右边是帝国主权同盟——温和派、铁腕派、复兴派各占一角。中间那把椅子属于议长，谁坐上去，谁就负责让这六十个人在同一份文件上签字。\n\n§Y杜马团结度§!：[?URS_duma_unity|%0]\n§Y杜马合法性§!：[?URS_duma_legitimacy|%0]\n\n本院的议事规则很简单：皇帝可以下诏，但诏书要在这里过一遍；过不去，就是过不去。"
+
+ URS_duma_convocation_category: "召开国家杜马"
+ URS_duma_convocation_category_desc: "塔夫利达宫的门锁锈了三十年。现在有人把钥匙找出来了。\n\n召开杜马不是恩赐，是一次赌注——一旦六十个人坐进去，他们就会开始要东西：预算、法案、监督权，以及下一次还要不要再有杜马。\n\n§Y召开之后§!：解锁完整的杜马决议面板（院务／议长／党团／法案／委员会／宪政动作）。\n§R注意§!：一旦开院，解散杜马要付出稳定度代价。"
+
+
+ # ==================== A 组 · 开院 ====================
+ URS_duma_convene: "召开国家杜马"
+ URS_duma_convene_desc: "把六十张椅子摆回塔夫利达宫，把六面旗挂上墙，然后请皇帝陛下——或者代替他的人——念完那段开场白。\n\n从这一刻起，帝国的账本、法案与人命，都要在这里多过一道手续。"
+ URS_duma_convene_tt: "§Y召开国家杜马§!：挂上六个党团、设置议长空缺、按当前支持度折算 60 个议席"
+
+
+ # ==================== B 组 · 院务 ====================
+ URS_duma_declare_reelection: "宣布杜马改选"
+ URS_duma_declare_reelection_desc: "任期还没满，但票箱可以先摆出来。改选是执政党最锋利也最危险的一把刀：赢了，多数更稳；输了，议长换人。"
+ URS_duma_declare_reelection_tt: "§Y立即重算议席§!（按当前六个意识形态的支持度）\n§G杜马合法性 +5§!／§R杜马团结度 -5§!"
+
+ URS_duma_recess: "杜马休会"
+ URS_duma_recess_desc: "让那六十个人回家过冬。反正他们在这里也只是吵架——至少吵架是要花钱的。"
+ URS_duma_recess_tt: "§G政治点 +0.05/日§!／§G稳定 +3%§!（休会期间）\n§R杜马合法性 -8§!"
+
+ URS_duma_media_campaign: "杜马宣传攻势"
+ URS_duma_media_campaign_desc: "把议事记录印成小册子，往每个省城送。让帝国的人知道杜马在干什么——以及，是谁在杜马里替他们说话。"
+ URS_duma_media_campaign_tt: "§G杜马合法性 +6§!／§G杜马团结度 +3§!"
+
+ URS_duma_buy_votes: "收买选票"
+ URS_duma_buy_votes_desc: "杜马的椅子是可以买的。价格按派系大小浮动，付款方式按帝国惯例——先给一半，签字后再给一半。"
+ URS_duma_buy_votes_tt: "§G杜马团结度 +6§!／§R杜马合法性 -5§!\n§R消费品需求 +2%§!（付款期间）"
+
+ URS_duma_suppress_walkout: "镇压议员退场"
+ URS_duma_suppress_walkout_desc: "反对派把议事日程扔在地上，起身要走。内卫在门口没动，于是他们又坐回去了。"
+ URS_duma_suppress_walkout_tt: "§G杜马团结度 +12§!／§R杜马合法性 -10§!／§R稳定 -3%§!"
+
+ URS_duma_dissolve: "解散国家杜马"
+ URS_duma_dissolve_desc: "一纸诏书，六十张椅子重新空下来。门锁上，钥匙交给皇宫保管室——这一次，不再有下一次。"
+ URS_duma_dissolve_tt: "§R杜马解散§!：所有杜马决议与党团同时失效\n§R稳定 -8%§!\n§Y挂上「杜马已被解散」民族精神§!"
+
+
+ # ==================== C 组 · 议长人事 ====================
+ URS_duma_change_chairman: "议长去职"
+ URS_duma_change_chairman_desc: "议长席重新空出来。椅子凉下来要一阵子，但帝国等得起。"
+ URS_duma_change_chairman_tt: "§R议长回到空缺§!／§R杜马团结度 -6§!"
+
+ URS_duma_chairman_vitte: "推举伊斯拉姆·维特为议长"
+ URS_duma_chairman_vitte_desc: "十月党正统派把维特的名字写进提名书。他站起来的时候没有看任何人——这个位置他等了很久，也知道它值多少代价。"
+ URS_duma_chair_picked_tt: "§Y新任议长就位§!"
+
+ URS_duma_chairman_martov: "推举尤里·马尔托夫为议长"
+ URS_duma_chairman_martov_desc: "人文派的提名书上签了三十几个名字，比任何人预想的都多。马尔托夫上台时只说了一句：我们不是来装饰这个房间的。"
+
+ URS_duma_chairman_klinsky: "推举狄安娜·克林斯基为议长"
+ URS_duma_chairman_klinsky_desc: "进步派把最年轻的名字推到议长席上。克林斯基的第一份提案是议事公开——台下的掌声比她自己预想的短。"
+
+ URS_duma_chairman_kadlov: "推举安东·卡德洛夫为议长"
+ URS_duma_chairman_kadlov_desc: "帝国主权同盟温和派的卡德洛夫接过议长槌。他要的是把这间屋子稳住，而不是让它说话。"
+
+ URS_duma_chairman_stolypin: "推举米哈伊·斯托雷平为议长"
+ URS_duma_chairman_stolypin_desc: "铁腕派把斯托雷平送进议长席。他上任第一件事是把旁听席的座位数减了一半。"
+
+ URS_duma_chairman_anastasia: "推举安娜西斯塔娅·阿列克谢耶夫为议长"
+ URS_duma_chairman_anastasia_desc: "复兴派的阿列克谢耶夫坐上议长席时，整间屋子的温度都降了一点。她不是来议事的，她是来宣布议事结束的。"
+
+
+ # ==================== D 组 · 党团管理 ====================
+ URS_duma_empower_orthodox: "巩固正统派党团"
+ URS_duma_empower_orthodox_desc: "把党的组织经费往正统派的选区倾斜，让他们的议员在下次改选里少丢几个席位。"
+ URS_duma_empower_tt: "§G该派系支持度 +3%§!"
+
+ URS_duma_empower_humanity: "扶植人文派党团"
+ URS_duma_empower_humanity_desc: "给人文派多印几份机关报，多批几场工人集会。他们要的是人心，成本不高。"
+ URS_duma_empower_progressive: "扶植进步派党团"
+ URS_duma_empower_progressive_desc: "进步派要的是大学、实验室和年轻选民。这三样帝国都有，就是不太想给。"
+ URS_duma_empower_mild: "巩固温和派党团"
+ URS_duma_empower_mild_desc: "温和派的议员是帝国官僚体系里最可靠的那一批人：他们不摇旗，也不逃跑。"
+ URS_duma_empower_iron: "巩固铁腕派党团"
+ URS_duma_empower_iron_desc: "铁腕派的力量不在票箱里，在总督府里。给他们多一点行政权，他们就能多带几个席位进杜马。"
+ URS_duma_empower_revival: "扶植复兴派党团"
+ URS_duma_empower_revival_desc: "复兴派的集会从来不需要批准。他们举着旗、喊着口号穿过圣骏堡，内卫站在路边看着。"
+
+ URS_duma_expel_orthodox: "将正统派逐出杜马"
+ URS_duma_expel_orthodox_desc: "以「选举舞弊」的名义剥夺正统派的议席。所有人都知道证据是编的，但没有人能证明。"
+ URS_duma_expel_revival: "取缔复兴派议席"
+ URS_duma_expel_revival_desc: "复兴派的议员在门口被拦下。内卫宣读的命令只有一句：本院今日起不再承认诸位。"
+ URS_duma_tt_faction_outlawed: "§R该党团被逐出杜马§!（议席清零，支持度 -6%）"
+
+ URS_duma_form_coalition: "组建议会联合多数"
+ URS_duma_form_coalition_desc: "把两个党团的议事日程并成一份。他们不需要相爱，只需要在关键投票那天同时举起手。"
+ URS_duma_form_coalition_tt: "§G杜马团结度 +8§!／§G杜马合法性 +5§!（联合多数期间政治点 +0.04/日）"
+
+
+ # ==================== E 组 · 平台与法案 ====================
+ URS_duma_bill_transparency: "透明政府法案"
+ URS_duma_bill_transparency_desc: "把预算、合同与人事任免公布在报纸上。第一批被公开的是贵族们的矿脉开采合同。"
+ URS_duma_bill_transparency_tt: "§G杜马合法性 +8§!／§G稳定 +3%§!／§G人文派支持度 +2%§!"
+
+ URS_duma_bill_pension: "养老金改革法案"
+ URS_duma_bill_pension_desc: "把退伍老兵、矿工和教师的养老金统一提上去。钱从哪来，法案里没写，杜马也没问。"
+ URS_duma_bill_pension_tt: "§G杜马合法性 +6§!／§G杜马团结度 +4§!／§R消费品需求 +3%§!"
+
+ URS_duma_bill_tax: "新税法案"
+ URS_duma_bill_tax_desc: "向新贵族与大商人加征一档战时附加税。财政部的报告写得很干净，签字的议员手有点抖。"
+ URS_duma_bill_tax_tt: "§G正统派支持度 +3%§!／§R杜马合法性 -4§!／§G稳定 +2%§!"
+
+ URS_duma_bill_monopoly: "垄断企业法"
+ URS_duma_bill_monopoly_desc: "把几家和帝国军有关系的矿业公司扶成正式的国家垄断。反垄断条款在最后一读被删掉了。"
+ URS_duma_bill_monopoly_tt: "§G工业产出 +5%§!／§R消费品需求 +2%§!（期间）\n§R杜马合法性 -5§!"
+
+ URS_duma_bill_peoples_programme: "人民纲领"
+ URS_duma_bill_peoples_programme_desc: "一份写满承诺的纲领：住房、供暖、粮食、就业。宣读时台下鼓了三次掌，财政部门在角落里算账。"
+ URS_duma_bill_peoples_programme_tt: "§G杜马合法性 +5§!／§G每周人力 +300§!（期间）"
+
+ URS_duma_bill_young_families: "青年家庭补助"
+ URS_duma_bill_young_families_desc: "给每个新生儿家庭发一笔补贴，并承诺在五年内建足够的幼儿园。承诺的部分由下一届杜马负责。"
+ URS_duma_bill_young_families_tt: "§G每周人力 +400§!／§G杜马合法性 +3§!／§R消费品需求 +3%§!（期间）"
+
+ URS_duma_bill_national_projects: "国家工程监督法案"
+ URS_duma_bill_national_projects_desc: "杜马获得对国家级工程的审计权。第一份被调阅的是卡托加区的军工复产账目。"
+ URS_duma_bill_national_projects_tt: "§G建筑速度 +5%§!／§G杜马合法性 +2§!（期间）"
+
+ URS_duma_bill_anti_corruption: "反腐败法案"
+ URS_duma_bill_anti_corruption_desc: "成立直属于杜马的调查委员会。它查的第一个人是杜马自己的议员。"
+ URS_duma_bill_anti_corruption_tt: "§G杜马合法性 +4§!／§G稳定 +3%§!／§R铁腕派支持度 -2%§!"
+
+
+ # ==================== F 组 · 反对派整肃 ====================
+ URS_duma_crush_far_left: "清剿左翼极端派"
+ URS_duma_crush_far_left_desc: "以「勾结境外」为由逮捕进步派的地方骨干。报纸上登出的名单里，有一半人只是投过反对票。"
+ URS_duma_crush_tt: "§R目标派系支持度大幅下降§!／§R杜马团结度与合法性同时受损§!"
+
+ URS_duma_crush_far_right: "清剿右翼极端派"
+ URS_duma_crush_far_right_desc: "复兴派的街头武装被内卫收编。他们交枪那天很安静——因为他们拿到了正规军的编制。"
+ URS_duma_suppress_liberals: "压制自由派异见"
+ URS_duma_suppress_liberals_desc: "查封几家报馆，把几个编辑送上法庭。判决书用的是帝国刑法里最旧的那一条。"
+ URS_duma_infiltrate_left: "渗透左翼反对派"
+ URS_duma_infiltrate_left_desc: "把几个可靠的人送进人文派的会议。他们坐在最后一排记录，会后向第三局汇报。"
+ URS_duma_infiltrate_tt: "§G目标派系支持度 +3%§!（被引导）／§G杜马团结度 +5§!／§R政治点产出 -15%§!（期间）"
+ URS_duma_infiltrate_right: "渗透右翼反对派"
+ URS_duma_discredit_nationalists: "抹黑民族主义者"
+ URS_duma_discredit_tt: "§R复兴派支持度 -3%§!／§G杜马合法性 +3§!"
+
+ URS_duma_make_way_young: "让年轻人上位"
+ URS_duma_make_way_young_desc: "把一批老议员劝退，把他们的席位交给党内的年轻人。交接仪式上，老议员们的手一直握着椅背。"
+ URS_duma_make_way_young_tt: "§G杜马团结度 +5§!／§G杜马合法性 +4§!／§R正统派支持度 -2%§!"
+
+ URS_duma_young_cadres: "培养青年干部"
+ URS_duma_young_cadres_desc: "在圣骏堡办一所杜马政治学校。第一批学员里有矿工的儿子、退伍兵和两个从莱塔尼亚回来的留学生。"
+ URS_duma_young_cadres_tt: "§G杜马合法性 +5§!／§G进步派 +2%／§G进步派支持度 +2%§!"
+
+
+ # ==================== G 组 · 合并与收编 ====================
+ URS_duma_integrate_liberals: "收编自由派"
+ URS_duma_integrate_liberals_desc: "把进步派里最温和的那一批拉进执政联盟。他们带来的不是选票，是体面的措辞。"
+ URS_duma_integrate_tt: "§G目标派系支持度 +4%§!／§G杜马团结度 +6§!／§R稳定 -4%§!（期间）"
+
+ URS_duma_integrate_nonsystem_left: "收编体制外左翼"
+ URS_duma_integrate_nonsystem_left_desc: "把工会、合作社和几个半地下的读书会一起注册成合法团体。他们签了字，但没有交出旗帜。"
+ URS_duma_integrate_national_democrats: "收编民族民主党人"
+ URS_duma_integrate_national_democrats_desc: "温和派的老官僚们被请进杜马，条件是他们在公开场合不再谈论帝国的「传统边界」。"
+ URS_duma_integrate_national_bolsheviks: "收编民族布尔什维克"
+ URS_duma_integrate_national_bolsheviks_desc: "复兴派里那些既举红旗又举鹰旗的人拿到了合法席位。第一次发言，他们要的是战争。"
+
+ URS_duma_reform_octobrist_platform: "重整十月党纲领"
+ URS_duma_reform_octobrist_platform_desc: "把十月党三年来的提案整理成一份纲领：立宪、预算、地方自治、有限征兵。写完之后，谁都不太满意。"
+ URS_duma_reform_platform_tt: "§G正统派支持度 +3%§!／§G温和派支持度 +2%§!／§G杜马合法性 +5§!"
+
+ URS_duma_merge_two_octobrist_wings: "合并十月党两翼"
+ URS_duma_merge_two_octobrist_wings_desc: "人文派与进步派在同一份党章上签了字。签字桌摆了两张，为了不让任何一方显得是被吞并的。"
+ URS_duma_merge_tt: "§R进步派党团并入人文派§!（议席清零）\n§G杜马团结度 +10§!／§R杜马合法性 -5§!"
+
+ URS_duma_purge_walkout_ringleaders: "清洗退场主谋"
+ URS_duma_purge_walkout_ringleaders_desc: "内卫连夜带走了七个人。第二天杜马照常开会，缺席的座位没有人补。"
+ URS_duma_purge_tt: "§G杜马团结度 +10§!／§R杜马合法性 -12§!／§G稳定 +4%§!"
+
+
+ # ==================== H 组 · 常设委员会 ====================
+ URS_duma_committee_budget: "预算委员会"
+ URS_duma_committee_budget_desc: "帝国的每一笔钱都要在这里过一遍。委员会主席的权力不在签字，而在排议程。"
+ URS_duma_committee_tt: "§Y委员会运作中§!：见决议上的修正，结束后结算一次。"
+
+ URS_duma_committee_education: "教育与科学委员会"
+ URS_duma_committee_education_desc: "从圣骏堡大学往下，一直到矿区夜校。委员会的第一份报告只有一句话：教师不够。"
+ URS_duma_committee_military: "军事委员会"
+ URS_duma_committee_military_desc: "集团军的司令们最讨厌这个委员会，因为他们必须来解释自己的补充兵员去了哪里。"
+ URS_duma_committee_foreign: "外交委员会"
+ URS_duma_committee_foreign_desc: "条约要在这里预读。委员会没有否决权，但可以让一份条约在议程里卡上一个冬天。"
+ URS_duma_committee_censor: "出版与审查委员会"
+ URS_duma_committee_censor_desc: "既管报纸，也管杜马自己要印的东西。它存在的意义是让两件事看起来一样。"
+ URS_duma_committee_land: "土地委员会"
+ URS_duma_committee_land_desc: "矿脉、林地、农庄，全部归这个委员会登记。登记的先后顺序，就是权力的顺序。"
+ URS_duma_committee_labour: "劳动与抚恤委员会"
+ URS_duma_committee_labour_desc: "工伤、抚恤、工作时长。委员会每年交一份很厚的报告，然后它被放进柜子。"
+ URS_duma_committee_judiciary: "司法委员会"
+ URS_duma_committee_judiciary_desc: "负责把皇帝的诏书翻译成能写进判例的语言。"
+
+
+ # ==================== I 组 · 议程 ====================
+ URS_duma_set_agenda_economy: "议程：经济"
+ URS_duma_set_agenda_economy_desc: "把本季度的议程排在预算、税收与工业上。别的议题往后挪。"
+ URS_duma_agenda_economy_tt: "§G正统派与温和派支持度各 +1%§!"
+
+ URS_duma_set_agenda_reform: "议程：改革"
+ URS_duma_set_agenda_reform_desc: "把议程让给法案与自治。这个季度不讨论军事，也不讨论皇帝。"
+ URS_duma_agenda_reform_tt: "§G人文派与进步派支持度各 +1.2%§!／§G杜马合法性 +2§!"
+
+ URS_duma_set_agenda_order: "议程：秩序"
+ URS_duma_set_agenda_order_desc: "议程只有一项：治安与整肃。其余提案全部退回委员会。"
+ URS_duma_agenda_order_tt: "§G铁腕派与复兴派支持度各 +1.2%§!／§G稳定 +2%§!／§R杜马合法性 -3§!"
+
+ URS_duma_emergency_session: "召开紧急会议"
+ URS_duma_emergency_session_desc: "半夜敲钟，把议员从床上叫起来。走廊里全是没系好领口的人。"
+ URS_duma_emergency_session_tt: "§G杜马团结度 +6§!／§G杜马合法性 +3§!／§G政治点 +25§!"
+
+ URS_duma_extend_session: "延长会期"
+ URS_duma_extend_session_desc: "把会期再拖两个月。议题没多，椅子也没少。"
+ URS_duma_extend_session_tt: "§G杜马合法性 +2§!／§R杜马团结度 -3§!／（期间）政治点 +0.02/日"
+
+
+ # ==================== J 组 · 追加法案 ====================
+ URS_duma_bill_conscription: "征兵法修正案"
+ URS_duma_bill_conscription_desc: "把征兵年龄下延两岁，把免除条款收紧一半。投反对票的议员在投票结束后被叫去了第三局。"
+ URS_duma_bill_conscription_tt: "§G征兵上限 +5%§!／§R稳定 -2%§!／§R进步派支持度 -2%§!"
+
+ URS_duma_bill_education: "国民教育法案"
+ URS_duma_bill_education_desc: "把四年义务教育写进法律。预算批了，教材没批——教材要另外审。"
+ URS_duma_bill_education_tt: "§G研究速度 +5%§!／§R消费品需求 +2%§!／§G杜马合法性 +4§!"
+
+ URS_duma_bill_railway: "铁路债券法案"
+ URS_duma_bill_railway_desc: "由国家发债修一条从圣骏堡到远北矿区的铁路。债券的一半先卖给了议员们自己。"
+ URS_duma_bill_railway_tt: "§G建筑速度 +5%§!／§G杜马团结度 +3§!"
+
+ URS_duma_bill_press: "出版管制法案"
+ URS_duma_bill_press_desc: "所有报刊在发行前送审。杜马的议事记录属于「官方出版物」，另按官方标准处理。"
+ URS_duma_bill_press_tt: "§G政治点 +0.05/日§!／§R杜马合法性 -7§!／§R自由派支持度 -2%§!"
+
+ URS_duma_bill_land_reform: "土地改革法案"
+ URS_duma_bill_land_reform_desc: "把荒地与教会地产分给无地农户。贵族们在二读时离席，但票数够了。"
+ URS_duma_bill_land_tt: "§G消费品需求 -3%§!／§R稳定 -2%§!／§R正统派支持度 -3%§!／§G杜马合法性 +5§!"
+
+
+ # ==================== K 组 · 宪政动作 ====================
+ URS_duma_constitutional_amendment: "提出宪法修正案"
+ URS_duma_constitutional_amendment_desc: "把杜马的预算权、监督权与解散条件写进根本法。这份文本一旦通过，皇帝就再也不能靠一纸诏书换掉它。"
+ URS_duma_constitutional_amendment_tt: "§Y需要§!：杜马合法性 ≥ 55 且团结度 ≥ 55\n§G政治点 +0.05/日§!／§G稳定 +5%§!／§G杜马合法性 +10§!"
+
+ URS_duma_petition_the_throne: "向御座呈递请愿"
+ URS_duma_petition_the_throne_desc: "杜马推举三位议员，捧着请愿书走到冬宫门口，跪在雪地里等回音。"
+ URS_duma_petition_the_throne_tt: "§G杜马合法性 +6§!／§G杜马团结度 +4§!／§G政治点 +40§!"
+
+ URS_duma_war_authorization: "战时授权法案"
+ URS_duma_war_authorization_desc: "把宣战与否的判断正式交给杜马。议员们举手的时候，很多人想起了自己上一次举手是什么时候。"
+ URS_duma_war_authorization_tt: "§G战争支持 +6%§!／§G杜马团结度 +5§!／§R杜马合法性 -3§!"
+
+ URS_duma_motion_of_confidence: "信任投票"
+ URS_duma_motion_of_confidence_desc: "当多数不再信任这套班子，最好的办法是让他们自己投票把自己赶下台。"
+ URS_duma_motion_of_confidence_tt: "§Y需要§!：杜马团结度 < 40\n§R议长下台§!／§G杜马团结度 +20§!／§R杜马合法性 -10§!"
+
+
+ # ==================== 民族精神 · 议长 ====================
+ URS_duma_chair_vacant: "杜马议长（空缺）"
+ URS_duma_chair_vacant_desc: "议长席空着，槌子摆在桌上。没有议长的杜马只能吵，不能决。"
+
+ URS_duma_chair_vitte: "杜马议长：伊斯拉姆·维特"
+ URS_duma_chair_vitte_desc: "十月党正统派。他相信制度，也相信制度必须由懂它的人握着。"
+
+ URS_duma_chair_martov: "杜马议长：尤里·马尔托夫"
+ URS_duma_chair_martov_desc: "十月党人文派。他要的不是多数，是让少数也能说话。"
+
+ URS_duma_chair_klinsky: "杜马议长：狄安娜·克林斯基"
+ URS_duma_chair_klinsky_desc: "十月党进步派。她把议事记录公开，于是所有人都开始注意自己说的话。"
+
+ URS_duma_chair_kadlov: "杜马议长：安东·卡德洛夫"
+ URS_duma_chair_kadlov_desc: "帝国主权同盟温和派。他的槌子落得很轻，但从不落第二次。"
+
+ URS_duma_chair_stolypin: "杜马议长：米哈伊·斯托雷平"
+ URS_duma_chair_stolypin_desc: "帝国主权同盟铁腕派。他把旁听席减了一半，然后把剩下的那一半也管起来。"
+
+ URS_duma_chair_anastasia: "杜马议长：安娜西斯塔娅·阿列克谢耶夫"
+ URS_duma_chair_anastasia_desc: "帝国主权同盟复兴派。她坐进议长席的那天，杜马就变成了另一件东西。"
+
+
+ # ==================== 民族精神 · 党团 ====================
+ URS_duma_oct_orthodox: "杜马党团：十月党·正统派"
+ URS_duma_oct_orthodox_desc: "维特的班底。资历最老、组织最严密的一派，也是唯一真的相信「渐进立宪」的那一派。"
+
+ URS_duma_oct_humanity: "杜马党团：十月党·人文派"
+ URS_duma_oct_humanity_desc: "马尔托夫的朋友们。泛左翼，主张议会君主制与社会市场经济。"
+
+ URS_duma_oct_progressive: "杜马党团：十月党·进步派"
+ URS_duma_oct_progressive_desc: "克林斯基的年轻共和派。规模最小，走得最急。"
+
+ URS_duma_irs_mild: "杜马党团：帝国主权同盟·温和派"
+ URS_duma_irs_mild_desc: "卡德洛夫的中右翼核心。旧贵族与老派军官，要的是「不变」。"
+
+ URS_duma_irs_iron: "杜马党团：帝国主权同盟·铁腕派"
+ URS_duma_irs_iron_desc: "斯托雷平的君主派。主张强化君权、保留传统、镇压改革。"
+
+ URS_duma_irs_revival: "杜马党团：帝国主权同盟·复兴派"
+ URS_duma_irs_revival_desc: "阿列克谢耶夫的新秩序主义者。他们要用战争把帝国重新焊起来。"
+
+
+ # ==================== 民族精神 · 状态 ====================
+ URS_duma_convened_idea: "国家杜马已开院"
+ URS_duma_convened_idea_desc: "塔夫利达宫的灯重新亮起来。帝国多了一道手续，也多了一群可以说话的人。"
+
+ URS_duma_dissolved_idea: "国家杜马已被解散"
+ URS_duma_dissolved_idea_desc: "椅子搬走了，旗子收进仓库，门口站了两个内卫。帝国重新只有一种声音。"
+
+
+ # ==================== 面板 ====================
+ URS_duma_panel_title_text: "§Y国家杜马§!"
+ URS_duma_unity_label_text: "§G杜马团结度§!：[?URS_duma_unity|%0]"
+ URS_duma_legitimacy_label_text: "§G杜马合法性§!：[?URS_duma_legitimacy|%0]"
+ URS_duma_seats_header_text: "------ 议席分布（共 60 席）------"
+ URS_duma_row_orthodox_text: "§4十月党·正统派§!：[?URS_duma_seats_orthodox|0] 席"
+ URS_duma_row_humanity_text: "§4十月党·人文派§!：[?URS_duma_seats_humanity|0] 席"
+ URS_duma_row_progressive_text: "§4十月党·进步派§!：[?URS_duma_seats_progressive|0] 席"
+ URS_duma_row_mild_text: "§g帝国主权同盟·温和派§!：[?URS_duma_seats_mild|0] 席"
+ URS_duma_row_iron_text: "§g帝国主权同盟·铁腕派§!：[?URS_duma_seats_iron|0] 席"
+ URS_duma_row_revival_text: "§g帝国主权同盟·复兴派§!：[?URS_duma_seats_revival|0] 席"
+ URS_duma_footer_text: "§Y本院的规矩§!：\n· 议长由多数党团推举，也可以被多数赶下台。\n· 半数（31 席）以上，才算多数。"
+
+
+ # ==================== 面板 · 动态文本（scripted_localisation） ====================
+ URS_duma_chair_text_vacant: "§Y议长§!：空缺\n§g槌子摆在桌上，没有人坐上去。§!"
+ URS_duma_chair_text_vitte: "§Y议长§!：伊斯拉姆·维特\n§4十月党·正统派§!\n政治点 +0.05/日 ／ 政治点花费 -5% ／ 工业产出 +3%"
+ URS_duma_chair_text_martov: "§Y议长§!：尤里·马尔托夫\n§4十月党·人文派§!\n稳定 +5% ／ 政治点花费 -4% ／ 消费品需求 -3%"
+ URS_duma_chair_text_klinsky: "§Y议长§!：狄安娜·克林斯基\n§4十月党·进步派§!\n研究速度 +4% ／ 政治点 +0.03/日 ／ 消费品需求 +2%"
+ URS_duma_chair_text_kadlov: "§Y议长§!：安东·卡德洛夫\n§g帝国主权同盟·温和派§!\n稳定 +4% ／ 陆军组织度 +3% ／ 政治点 +0.02/日"
+ URS_duma_chair_text_stolypin: "§Y议长§!：米哈伊·斯托雷平\n§g帝国主权同盟·铁腕派§!\n陆军防御 +5% ／ 抵抗度 -3% ／ 稳定 +2% ／ 政治点 -0.02/日"
+ URS_duma_chair_text_anastasia: "§Y议长§!：安娜西斯塔娅·阿列克谢耶夫\n§g帝国主权同盟·复兴派§!\n战争支持 +5% ／ 陆军攻击 +4% ／ 稳定 -2%"
+
+ URS_duma_majority_orthodox: "§Y议会多数§!：§4十月党·正统派§!"
+ URS_duma_majority_humanity: "§Y议会多数§!：§4十月党·人文派§!"
+ URS_duma_majority_progressive: "§Y议会多数§!：§4十月党·进步派§!"
+ URS_duma_majority_mild: "§Y议会多数§!：§g帝国主权同盟·温和派§!"
+ URS_duma_majority_iron: "§Y议会多数§!：§g帝国主权同盟·铁腕派§!"
+ URS_duma_majority_revival: "§Y议会多数§!：§g帝国主权同盟·复兴派§!"
+ URS_duma_majority_none: "§Y议会多数§!：§R无任何党团过半§!（31 席）\n§g帝国在这里只能靠联合，或者靠戒严。§!"
+
+
+ # ==================== 通用 tooltip ====================
+ URS_duma_tt_monthly_tick: "§Y杜马月度维护§!：团结度与合法性随局势漂移，议席按支持度重算"
+ URS_duma_tt_chair_removed: "§R议长随多数变更而下台§!（回到空缺）"
+ URS_duma_tt_chair_already_vacant: "议长席本就空缺"
+ URS_duma_tt_chair_kept: "§R行政资源强压票数§!：议长留任，但合法性下滑"
+ URS_duma_tt_unity_m2: "§R杜马团结度 -2§!（稳定度低于 35%）"
+ URS_duma_tt_unity_p1: "§G杜马团结度 +1§!"
+ URS_duma_tt_legitimacy_p2: "§G杜马合法性 +2§!（战争支持高于 60%）"
+ URS_duma_tt_legitimacy_m3: "§R杜马合法性 -3§!（稳定度低于 30%）"
+ URS_duma_tt_legitimacy_p1: "§G杜马合法性 +1§!"
+
+
+ # ==================== 事件 ====================
+ urs_duma.1.t: "杜马开院"
+ urs_duma.1.d: "塔夫利达宫的门从早上七点就开着。书记官把六十个席位的名牌一个一个摆好，摆到一半发现少了三张——名字是旧的，人已经死了。\n\n九点整，议长席还空着。维特站在左边第一排，马尔托夫在他旁边，两个人没有交谈。右边那一片坐得整整齐齐，复兴派的人连大衣都没脱。\n\n十点，宫里来人宣读诏书。念到最后一句「朕期待本院为帝国谋」，台下没有人鼓掌，也没有人反对。\n\n然后书记官敲了一下桌子：第一项议程，土地。"
+ urs_duma.1.a: "帝国多了一道手续。"
+
+ urs_duma.2.t: "开票"
+ urs_duma.2.d: "票箱在下午四点封口，晚上十一点点完。书记官念名单的时候，礼堂里的椅子一直在响——每一张椅子都在挪动，好像这样能让结果变得不同。\n\n执政党团丢掉的席位比预想的多。有人低声算了几遍，然后不再算了。\n\n最关键的一句在最后：议长席的归属。"
+ urs_duma.2.a: "按票数办。"
+ urs_duma.2.b: "让他们再数一遍。"
+
+ urs_duma.3.t: "封门"
+ urs_duma.3.d: "诏书在早上六点贴出去。七点，内卫在塔夫利达宫门口站定，没有人进去，也没有人出来。\n\n十点，搬运工开始把椅子往外抬。他们干得很仔细，连椅背上的编号都对着清单核过。\n\n下午，帝国公告说：本院即日起休会，复会之日另行通知。\n\n没有写哪一日。"
+ urs_duma.3.a: "帝国重新只有一种声音。"
+
+ urs_duma.4.t: "议长更替"
+ urs_duma.4.d: "新议长走上台阶的时候，礼堂里只坐了大约一半的人。槌子是旧的，握柄上还有上一位的指印。\n\n他没有致辞，直接敲了下去。\n\n「第一项。」"
+ urs_duma.4.a: "第一项。"
+
+ urs_duma.5.t: "弹劾"
+ urs_duma.5.d: "反对派用了七十天，凑够了签名。提案只有一页纸，第一条写的是「议事失当」，第二条写的是「失职」，第三条什么都没写。\n\n表决前，议长自己站了起来，把槌子放在桌子正中，然后走出去了。\n\n门关上以后，礼堂里安静了很久，才有人想起来要计票。"
+ urs_duma.5.a: "槌子留在桌上。"
+
+ urs_duma.6.t: "清算"
+ urs_duma.6.d: "内卫是半夜来的。名单上有十七个人，其中八个在杜马有席位。\n\n第二天早上，那八张椅子空着。书记官照常点名，念到名字的时候停了一秒，然后念下一个。\n\n没有人提问。议程照常进行到中午。"
+ urs_duma.6.a: "议程照常。"
+
+ urs_duma.7.t: "表决"
+ urs_duma.7.d: "提案宣读了两遍。第一遍没人听，第二遍所有人都在听。\n\n计票员从最后一排开始数手，一路报到前面。议长听完，把槌子抬起来悬在半空。\n\n这一秒里，礼堂里没有任何声音。"
+ urs_duma.7.a: "通过。"
+ urs_duma.7.b: "退回重议。"
+
+ urs_duma.8.t: "多数不见了"
+ urs_duma.8.d: "书记官按惯例报出各党团的席位数。报到第三个的时候，台下开始有人互相看。\n\n执政党团没有过半。这是三十年来第一次。\n\n议长把最后一行数字念完，然后把纸放下，说：「本院今日没有多数。」"
+ urs_duma.8.a: "本院今日没有多数。"
+
+ urs_duma.9.t: "联合"
+ urs_duma.9.d: "两个党团的代表在侧厅谈了六个小时。出来的时候，他们手上各自拿着一份不同的文本，但对外只有一个说法：\n\n「我们在关键问题上达成了共识。」\n\n记者问是哪几个关键问题。他们笑了笑，说议程上会写。"
+ urs_duma.9.a: "议程上会写。"
+
+ urs_duma.10.t: "退场"
+ urs_duma.10.d: "反对派把议事日程从桌上拿起来，一张一张撕开，然后往门口走。\n\n内卫站在门边，没有拦。走廊很长，他们走了很久才走完。\n\n礼堂里剩下不到四十个人。书记官问：是否继续？"
+ urs_duma.10.a: "散会。"
+ urs_duma.10.b: "继续。缺席者按弃权计。"
+
+ urs_duma.11.t: "戒严"
+ urs_duma.11.d: "戒严令在黄昏公布。杜马要不要照常开会，成了当天晚上圣骏堡唯一的问题。\n\n有人主张休会，有人主张照开。争到半夜，议长做了决定：\n\n「明天照常。带证件。」"
+ urs_duma.11.a: "照常，但先军管。"
+ urs_duma.11.b: "照常，谁也不许带枪。"
+
+ urs_duma.12.t: "决议"
+ urs_duma.12.d: "杜马通过了一份对外决议。全文很短，只有三段：陈述、立场、授权。\n\n第三段写完的时候，礼堂里终于有人鼓掌——不是全部，但比上一次多。\n\n书记官把决议装进信封，交给宫里来的人。那个人接过信封，敬了个礼，然后转身走了。"
+ urs_duma.12.a: "帝国把话说出去了。"
+
+ # ==================== 补全 ====================
+ URS_duma_infiltrate_right_desc: "把几个可靠的人送进帝国主权同盟的圈子。他们不写记录，只记名字。"
+ URS_duma_discredit_nationalists_desc: "让复兴派在报纸上出丑：伪造的账目、夸大的军功、说不清的海外账户。真假不重要，印出来就行。"

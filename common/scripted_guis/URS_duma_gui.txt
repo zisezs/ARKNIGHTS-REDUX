@@ -1,0 +1,100 @@
+# ==============================================================
+# 乌萨斯帝国 · 国家杜马 —— scripted_gui 定义
+# --------------------------------------------------------------
+#  对应 TFR 的：
+#    TFR_SOV_russian_state_machine_info（ONF 派系网格）
+#    SOV_duma_gui（议长文本）
+#    TFR_SOV_supreme_soviet_info（团结度 / 合法性进度条）
+#  三块合一，做成本模组的一块面板：议长 + 团结度 + 合法性 + 六党团议席。
+#
+#  context_type = decision_category：面板渲染在决议分类内部，
+#  与 TFR 原样一致（TFR 的 SOV_duma_category 也是这么挂的）。
+#
+#  布局在 interface/_ARF_Gui/URS_duma.gui（容器名 URS_duma_panel_window）。
+#  文本键在 localisation/simp_chinese/ARF_URS_Duma_l_simp_chinese.yml；
+#  议长与多数归属两段动态文本在 common/scripted_localisation/URS_duma_scripted_loc.txt。
+# ==============================================================
+
+scripted_gui = {
+
+	URS_duma_panel = {
+		context_type = decision_category
+		window_name = "URS_duma_panel_window"
+
+		# ---- 进度条绑变量 ----
+		# frame 取 0..100 的数值变量；指向方式照抄本模组已跑通的
+		# East_Ursus_Upheaval_DecisionGUI.txt（那里是 frame = Upheaval_Chaos_Progress，
+		# 数值由 multiply_variable 放大到 100）。decision_category 的作用域就是玩家国，
+		# 所以裸变量名即可解析到本国变量。
+		properties = {
+			URS_duma_unity_bar = { frame = URS_duma_unity }
+			URS_duma_legitimacy_bar = { frame = URS_duma_legitimacy }
+		}
+
+		triggers = {
+			# 议长姓名区（七选一由 scripted_loc 处理，这里只管显隐）
+			URS_duma_chair_name_visible = {
+				check_variable = {
+					var = URS_duma_active
+					value = 1
+					compare = equals
+				}
+			}
+
+			# 六党团议席行：席位为 0 时整行隐藏（少一个空行）
+			URS_duma_row_orthodox_visible = {
+				check_variable = {
+					var = URS_duma_seats_orthodox
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			URS_duma_row_humanity_visible = {
+				check_variable = {
+					var = URS_duma_seats_humanity
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			URS_duma_row_progressive_visible = {
+				check_variable = {
+					var = URS_duma_seats_progressive
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			URS_duma_row_mild_visible = {
+				check_variable = {
+					var = URS_duma_seats_mild
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			URS_duma_row_iron_visible = {
+				check_variable = {
+					var = URS_duma_seats_iron
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			URS_duma_row_revival_visible = {
+				check_variable = {
+					var = URS_duma_seats_revival
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+
+			# 议长在任（非空缺）时才显示"弹劾/改选"提示
+			URS_duma_chair_seated_visible = {
+				NOT = {
+					check_variable = {
+						var = URS_duma_chair_var
+						value = 1
+						compare = equals
+					}
+				}
+			}
+		}
+	}
+}
