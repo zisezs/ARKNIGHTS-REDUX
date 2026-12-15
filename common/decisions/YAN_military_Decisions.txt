@@ -17,10 +17,11 @@ YAN_mil_great_drill = {
 
 	# ---------------- 1. 安抚将官与士卒 ----------------
 	YAN_mil_dec_comfort = {
-		icon = GFX_decision_generic_army_support
+		icon = GFX_decision_yan_desk_tower
 
 		# 次数用尽后直接隐藏，避免把 check_variable 的原始条件显示在 tooltip 里
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_line }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_exercise_unlocked
 			check_variable = { YAN_mil_rf_dec_comfort_used < 10 }
@@ -39,7 +40,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_comfort_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_comfort_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_comfort_tt
 			add_to_variable = { YAN_mil_rf_army_xp = 0.02 tooltip = experience_gain_army_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_xp = 0.02 tooltip = experience_gain_air_factor_tt }
@@ -55,9 +56,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 2. 干戈的边界 ----------------
 	YAN_mil_dec_border = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_yan_desk_sun
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_line }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_border_unlocked
 			check_variable = { YAN_mil_rf_dec_border_used < 5 }
@@ -68,7 +70,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_border_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_border_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_border_tt
 			add_to_variable = { YAN_mil_rf_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 			add_to_variable = { YAN_mil_rf_inf_defence = 0.01 tooltip = army_infantry_defence_factor_tt }
@@ -81,9 +83,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 3. 矛盾的损耗 ----------------
 	YAN_mil_dec_attrition = {
-		icon = GFX_decision_generic_decision
+		icon = GFX_decision_yan_desk_scales
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_line }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_attrition_unlocked
 			check_variable = { YAN_mil_rf_dec_attrition_used < 5 }
@@ -94,7 +97,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_attrition_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_attrition_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_attrition_tt
 			add_to_variable = { YAN_mil_rf_supply = -0.02 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { YAN_mil_rf_civ_factory_speed = 0.02 tooltip = production_speed_industrial_complex_factor_tt }
@@ -107,9 +110,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 4. 谋定而后动 ----------------
 	YAN_mil_dec_planning = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_yan_desk_map
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_line }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_planning_unlocked
 			check_variable = { YAN_mil_rf_dec_planning_used < 5 }
@@ -128,7 +132,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_planning_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_planning_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_planning_tt
 			add_to_variable = { YAN_mil_rf_supply = 0.01 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { YAN_mil_rf_army_speed = 0.02 tooltip = army_speed_factor_tt }
@@ -142,9 +146,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 5. 武籍点验 ----------------
 	YAN_mil_dec_registry = {
-		icon = GFX_decision_generic_civil_support
+		icon = GFX_decision_yan_desk_scroll
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_staff }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_registry_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_registry_used > 4 } }
@@ -155,7 +160,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_registry_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_registry_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_registry_tt
 			add_to_variable = { YAN_mil_rf_conscription = 0.02 tooltip = conscription_factor_tt }
 			add_to_variable = { YAN_mil_rf_army_hp = 0.01 tooltip = YAN_mil_army_strength_tt }
@@ -169,9 +174,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 6. 玉门轮戍 ----------------
 	YAN_mil_dec_rotation = {
-		icon = GFX_decision_generic_fortification
+		icon = GFX_decision_yan_desk_return
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_staff }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_rotation_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_rotation_used > 4 } }
@@ -190,7 +196,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_rotation_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_rotation_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_rotation_tt
 			add_to_variable = { YAN_mil_rf_army_xp = 0.02 tooltip = experience_gain_army_factor_tt }
 			add_to_variable = { YAN_mil_rf_training_time = -0.02 tooltip = training_time_factor_tt }
@@ -205,9 +211,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 7. 军械清册 ----------------
 	YAN_mil_dec_arsenal = {
-		icon = GFX_decision_generic_industry
+		icon = GFX_decision_yan_desk_craft
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_staff }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_arsenal_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_arsenal_used > 4 } }
@@ -218,7 +225,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_arsenal_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_arsenal_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_arsenal_tt
 			add_to_variable = { YAN_mil_rf_mil_factory_speed = 0.02 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { YAN_mil_rf_factory_output = 0.01 tooltip = industrial_capacity_factory_tt }
@@ -232,9 +239,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 8. 伤亡抚恤 ----------------
 	YAN_mil_dec_pension = {
-		icon = GFX_decision_generic_welfare
+		icon = GFX_decision_yan_desk_cross
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_staff }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_pension_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_pension_used > 4 } }
@@ -245,7 +253,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_pension_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_pension_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_pension_tt
 			add_to_variable = { YAN_mil_rf_trickleback = 0.02 tooltip = casualty_trickleback_tt }
 			add_to_variable = { YAN_mil_rf_reinforce = 0.02 tooltip = land_reinforce_rate_tt }
@@ -259,9 +267,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 9. 无人机轮训 ----------------
 	YAN_mil_dec_drone = {
-		icon = GFX_decision_generic_air
+		icon = GFX_decision_yan_desk_wing
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_air }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_drone_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_drone_used > 4 } }
@@ -280,7 +289,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_drone_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_drone_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_drone_tt
 			add_to_variable = { YAN_mil_rf_air_xp = 0.02 tooltip = experience_gain_air_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_attack = 0.02 tooltip = air_attack_factor_tt }
@@ -295,9 +304,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 10. 制空教范 ----------------
 	YAN_mil_dec_air_supremacy = {
-		icon = GFX_decision_generic_merge_plant_aircraft
+		icon = GFX_decision_yan_desk_cloud
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_air }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_air_supremacy_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_air_supremacy_used > 4 } }
@@ -316,7 +326,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_air_supremacy_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_air_supremacy_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_air_supremacy_tt
 			add_to_variable = { YAN_mil_rf_air_superiority = 0.02 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { YAN_mil_rf_air_agility = 0.01 tooltip = air_agility_factor_tt }
@@ -331,9 +341,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 11. 对地支援条令 ----------------
 	YAN_mil_dec_air_support = {
-		icon = GFX_decision_generic_operation
+		icon = GFX_decision_yan_desk_ring
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_air }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_air_support_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_air_support_used > 4 } }
@@ -352,7 +363,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_air_support_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_air_support_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_air_support_tt
 			add_to_variable = { YAN_mil_rf_air_cas = 0.02 tooltip = air_cas_efficiency_tt }
 			add_to_variable = { YAN_mil_rf_air_mission = 0.01 tooltip = air_mission_efficiency_tt }
@@ -367,9 +378,10 @@ YAN_mil_great_drill = {
 
 	# ---------------- 12. 远程奔袭 ----------------
 	YAN_mil_dec_air_range = {
-		icon = GFX_decision_generic_planted_spear
+		icon = GFX_decision_yan_desk_route
 
 		visible = {
+			OR = { is_ai = yes YAN_desk_mil_all = yes has_country_flag = YAN_desk_mil_air }
 			has_country_flag = YAN_mil_reform_started
 			has_country_flag = YAN_mil_dec_air_range_unlocked
 			NOT = { check_variable = { YAN_mil_rf_dec_air_range_used > 4 } }
@@ -388,7 +400,7 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
-			add_to_variable = { YAN_mil_rf_dec_air_range_used = 1 }
+			hidden_effect = { add_to_variable = { YAN_mil_rf_dec_air_range_used = 1 } }
 			custom_effect_tooltip = YAN_mil_dec_air_range_tt
 			add_to_variable = { YAN_mil_rf_air_range = 0.02 tooltip = air_range_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_attack = 0.01 tooltip = air_attack_factor_tt }

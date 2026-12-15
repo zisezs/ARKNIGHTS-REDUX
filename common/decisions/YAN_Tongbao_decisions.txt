@@ -7,24 +7,34 @@
 YAN_Tongbao_Category = {
 
 	YAN_tb_toss = {
-		icon = GFX_decision_yan_tb_toss
+		icon = GFX_decision_yan_desk_coin
+		priority = 90
 
 		allowed = { original_tag = YAN }
 		visible = { always = yes }
-		available = { YAN_tb_ready = yes }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = YAN_desk_tb_ready
+				YAN_tb_ready = yes
+			}
+		}
 
 		cost = 0
 		days_remove = 0
 
 		complete_effect = {
-			YAN_Tb_Toss = yes
+			custom_effect_tooltip = YAN_desk_tb_draw
+			hidden_effect = {
+				YAN_Tb_Toss = yes
+			}
 		}
 
 		ai_will_do = { base = 10 }
 	}
 
 	YAN_tb_open = {
-		icon = GFX_decision_yan_tb_open
+		icon = GFX_decision_yan_desk_chest
+		priority = 80
 
 		allowed = { original_tag = YAN }
 		visible = { NOT = { has_country_flag = YAN_tb_open } }
@@ -33,16 +43,21 @@ YAN_Tongbao_Category = {
 		days_remove = 0
 
 		complete_effect = {
-			YAN_Tb_Ensure = yes
-			clr_country_flag = YAN_col_open
-			set_country_flag = YAN_tb_open
+			custom_effect_tooltip = YAN_desk_tb_open
+			hidden_effect = {
+				YAN_Tb_Ensure = yes
+				clr_country_flag = YAN_col_open
+				clr_country_flag = yan_mir_open
+				set_country_flag = YAN_tb_open
+			}
 		}
 
 		ai_will_do = { base = 0 }
 	}
 
 	YAN_tb_close = {
-		icon = GFX_decision_yan_tb_close
+		icon = GFX_decision_yan_desk_return
+		priority = 80
 
 		allowed = { original_tag = YAN }
 		visible = { has_country_flag = YAN_tb_open }
@@ -51,7 +66,10 @@ YAN_Tongbao_Category = {
 		days_remove = 0
 
 		complete_effect = {
-			clr_country_flag = YAN_tb_open
+			custom_effect_tooltip = YAN_desk_tb_close
+			hidden_effect = {
+				clr_country_flag = YAN_tb_open
+			}
 		}
 
 		ai_will_do = { base = 0 }

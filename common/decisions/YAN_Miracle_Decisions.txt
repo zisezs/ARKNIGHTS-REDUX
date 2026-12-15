@@ -7,25 +7,24 @@
 YAN_Miracle_Affairs = {
 
 	YAN_miracle_terminal = {
-		icon = GFX_decision_generic_construction
+		icon = GFX_decision_yan_desk_arch
 
 		visible = {
 			always = yes
 		}
 
 		available = {
-			always = yes
+			NOT = { has_country_flag = yan_mir_open }
 		}
 
 		cost = 0
 		days_re_enable = 1
 
 		complete_effect = {
-			set_country_flag = yan_mir_open
-			set_variable = { YAN_mir_view = 0 }
-			YAN_Mir_Sync_Resources = yes
-			YAN_Mir_Sync_Sel = yes
-			YAN_Mir_Recalc_Work = yes
+			custom_effect_tooltip = YAN_desk_mir_open
+			hidden_effect = {
+				YAN_desk_open_miracle = yes
+			}
 		}
 
 		ai_will_do = {

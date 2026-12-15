@@ -12,7 +12,8 @@ YAN_Suiling_Affairs = {
 
 	# 岁陵司近况
 	YAN_decision_suiling_report = {
-		icon = GFX_decision_generic_political_address
+		icon = GFX_decision_yan_desk_scroll
+		priority = 90
 
 		available = { always = yes }
 
@@ -20,11 +21,7 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 1
 
 		complete_effect = {
-			custom_effect_tooltip = YAN_Sui_Pressure_Status
-			custom_effect_tooltip = YAN_Sui_Awakening_Status
-			custom_effect_tooltip = YAN_Shudao_Status
-			custom_effect_tooltip = YAN_Bufan_Status
-			custom_effect_tooltip = YAN_Agent_Trust_Status
+			custom_effect_tooltip = YAN_desk_report
 		}
 
 		ai_will_do = {
@@ -36,7 +33,8 @@ YAN_Suiling_Affairs = {
 
 	# 秉烛人巡陵
 	YAN_decision_zenith_patrol = {
-		icon = GFX_decision_generic_intelligence_operation
+		icon = GFX_decision_yan_desk_lamp
+		priority = 89
 
 		available = { always = yes }
 
@@ -44,8 +42,13 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 60
 
 		complete_effect = {
-			add_to_variable = { yan_sui_awakening = -3 }
-			add_to_variable = { yan_agent_trust = 5 }
+			custom_effect_tooltip = YAN_desk_sui_1
+			hidden_effect = {
+				add_to_variable = { yan_sui_awakening = -3 }
+				clamp_variable = { var = yan_sui_awakening min = 0 max = 100 }
+				add_to_variable = { yan_agent_trust = 5 }
+				clamp_variable = { var = yan_agent_trust min = 0 max = 100 }
+			}
 		}
 
 		ai_will_do = {
@@ -55,7 +58,8 @@ YAN_Suiling_Affairs = {
 
 	# 加固岁陵封印
 	YAN_decision_reinforce_seal = {
-		icon = GFX_decision_generic_mountain_fortification
+		icon = GFX_decision_yan_desk_seal
+		priority = 88
 
 		available = {
 			check_variable = { yan_sui_awakening > 39 }
@@ -65,7 +69,11 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 120
 
 		complete_effect = {
-			add_to_variable = { yan_sui_awakening = -15 }
+			custom_effect_tooltip = YAN_desk_sui_2
+			hidden_effect = {
+				add_to_variable = { yan_sui_awakening = -15 }
+				clamp_variable = { var = yan_sui_awakening min = 0 max = 100 }
+			}
 			add_stability = -0.03
 		}
 
@@ -78,7 +86,8 @@ YAN_Suiling_Affairs = {
 
 	# 书刀删改（改历史）
 	YAN_decision_erase_history = {
-		icon = GFX_decision_generic_intelligence_operation
+		icon = GFX_decision_yan_desk_brush
+		priority = 87
 
 		available = {
 			has_idea = YAN_Shudao_in_Tianjingge
@@ -89,8 +98,13 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 180
 
 		complete_effect = {
-			add_to_variable = { yan_shudao_integrity = -15 }
-			add_to_variable = { yan_sui_awakening = -8 }
+			custom_effect_tooltip = YAN_desk_sui_3
+			hidden_effect = {
+				add_to_variable = { yan_shudao_integrity = -15 }
+				clamp_variable = { var = yan_shudao_integrity min = 0 max = 100 }
+				add_to_variable = { yan_sui_awakening = -8 }
+				clamp_variable = { var = yan_sui_awakening min = 0 max = 100 }
+			}
 		}
 
 		ai_will_do = {
@@ -100,7 +114,8 @@ YAN_Suiling_Affairs = {
 
 	# 封存书刀（回升完整度，但换稳定）
 	YAN_decision_seal_shudao = {
-		icon = GFX_decision_generic_protection
+		icon = GFX_decision_yan_desk_chest
+		priority = 86
 
 		available = {
 			has_idea = YAN_Shudao_in_Tianjingge
@@ -110,7 +125,11 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 150
 
 		complete_effect = {
-			add_to_variable = { yan_shudao_integrity = 15 }
+			custom_effect_tooltip = YAN_desk_sui_4
+			hidden_effect = {
+				add_to_variable = { yan_shudao_integrity = 15 }
+				clamp_variable = { var = yan_shudao_integrity min = 0 max = 100 }
+			}
 			add_stability = 0.02
 		}
 
@@ -123,7 +142,8 @@ YAN_Suiling_Affairs = {
 
 	# 筹备不反（需解锁不反源石）
 	YAN_decision_prepare_bufan = {
-		icon = GFX_decision_generic_research
+		icon = GFX_decision_yan_desk_gem
+		priority = 85
 
 		available = {
 			has_idea = YAN_Bufan_originium
@@ -133,7 +153,11 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 120
 
 		complete_effect = {
-			add_to_variable = { yan_bufan_prep = 20 }
+			custom_effect_tooltip = YAN_desk_sui_5
+			hidden_effect = {
+				add_to_variable = { yan_bufan_prep = 20 }
+				clamp_variable = { var = yan_bufan_prep min = 0 max = 100 }
+			}
 			add_stability = -0.02
 		}
 
@@ -146,7 +170,8 @@ YAN_Suiling_Affairs = {
 
 	# 嘉奖代理人
 	YAN_decision_reward_agents = {
-		icon = GFX_decision_generic_welfare
+		icon = GFX_decision_yan_desk_box
+		priority = 84
 
 		available = {
 			has_idea = YAN_Agents_family
@@ -156,7 +181,11 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 60
 
 		complete_effect = {
-			add_to_variable = { yan_agent_trust = 8 }
+			custom_effect_tooltip = YAN_desk_sui_6
+			hidden_effect = {
+				add_to_variable = { yan_agent_trust = 8 }
+				clamp_variable = { var = yan_agent_trust min = 0 max = 100 }
+			}
 		}
 
 		ai_will_do = {
@@ -166,7 +195,8 @@ YAN_Suiling_Affairs = {
 
 	# 甄别代理人
 	YAN_decision_screen_agents = {
-		icon = GFX_decision_generic_arrest
+		icon = GFX_decision_yan_desk_eye
+		priority = 83
 
 		available = { always = yes }
 
@@ -174,8 +204,13 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 90
 
 		complete_effect = {
-			add_to_variable = { yan_agent_trust = -12 }
-			add_to_variable = { yan_sui_awakening = -5 }
+			custom_effect_tooltip = YAN_desk_sui_7
+			hidden_effect = {
+				add_to_variable = { yan_agent_trust = -12 }
+				clamp_variable = { var = yan_agent_trust min = 0 max = 100 }
+				add_to_variable = { yan_sui_awakening = -5 }
+				clamp_variable = { var = yan_sui_awakening min = 0 max = 100 }
+			}
 			add_stability = 0.02
 		}
 
@@ -186,7 +221,8 @@ YAN_Suiling_Affairs = {
 
 	# 请望入局
 	YAN_decision_invite_wang = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_yan_desk_chess
+		priority = 82
 
 		available = {
 			has_country_flag = yan_wang_chess
@@ -196,8 +232,13 @@ YAN_Suiling_Affairs = {
 		days_re_enable = 180
 
 		complete_effect = {
-			add_to_variable = { yan_agent_trust = 10 }
-			add_to_variable = { yan_sui_awakening = -5 }
+			custom_effect_tooltip = YAN_desk_sui_8
+			hidden_effect = {
+				add_to_variable = { yan_agent_trust = 10 }
+				clamp_variable = { var = yan_agent_trust min = 0 max = 100 }
+				add_to_variable = { yan_sui_awakening = -5 }
+				clamp_variable = { var = yan_sui_awakening min = 0 max = 100 }
+			}
 			add_political_power = 25
 		}
 
@@ -213,7 +254,8 @@ YAN_Suiling_Affairs = {
 
 	# 清除邪魔威胁（1103 年起出现；对乌萨斯宣战，乌萨斯抱定死战）
 	YAN_decision_purge_demon_threat = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_yan_desk_alert
+		priority = 950
 
 		visible = {
 			date > 1103.1.1
@@ -241,7 +283,7 @@ YAN_Suiling_Affairs = {
 
 	# 镇压被煽动的山海众（【岁陵之乱！】120 天任务）
 	YAN_mission_suppress_shanhai = {
-		icon = GFX_decision_generic_arrest
+		icon = GFX_decision_yan_desk_hour
 
 		visible = {
 			has_country_flag = yan_sui_uprising_started

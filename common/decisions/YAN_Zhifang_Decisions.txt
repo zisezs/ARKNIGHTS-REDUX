@@ -37,7 +37,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 1) 职方司置义从籍：开衙，本组其余决议的总闸 ────────────────
 	YAN_zf_open_registry = {
-		icon = GFX_decision_generic_construction
+		icon = GFX_decision_yan_desk_scroll
+		priority = 100
 
 		visible = {
 			always = yes
@@ -65,7 +66,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 2) 勘战册：纯读数，天下谁在打、我们已遣几路、义从籍第几档 ──
 	YAN_zf_war_register = {
-		icon = GFX_decision_generic_intelligence_operation
+		icon = GFX_decision_yan_desk_map
+		priority = 99
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -75,13 +77,10 @@ YAN_Zhifang_Affairs = {
 		days_re_enable = 15
 
 		complete_effect = {
+			custom_effect_tooltip = YAN_desk_register
 			hidden_effect = {
 				YAN_zf_survey_effect = yes
 			}
-			custom_effect_tooltip = YAN_zf_read_belligerents
-			custom_effect_tooltip = YAN_zf_read_hot_fronts
-			custom_effect_tooltip = YAN_zf_read_sent
-			custom_effect_tooltip = YAN_zf_read_levy
 		}
 
 		ai_will_do = {
@@ -91,7 +90,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 3) 募义从·乡勇（一档）────────────────────────────────────
 	YAN_zf_levy_militia = {
-		icon = GFX_decision_generic_cavalry
+		icon = GFX_decision_yan_desk_flag
+		priority = 98
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -111,7 +111,7 @@ YAN_Zhifang_Affairs = {
 
 		remove_effect = {
 			add_ideas = YAN_Yicong_Levy_1
-			set_variable = { yan_zf_levy_tier = 1 }
+			hidden_effect = { set_variable = { yan_zf_levy_tier = 1 } }
 		}
 
 		ai_will_do = {
@@ -121,7 +121,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 4) 募义从·锐士（二档，添航空志愿队）──────────────────────
 	YAN_zf_levy_picketers = {
-		icon = GFX_decision_generic_construction
+		icon = GFX_decision_yan_desk_seal
+		priority = 97
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -142,7 +143,7 @@ YAN_Zhifang_Affairs = {
 
 		remove_effect = {
 			add_ideas = YAN_Yicong_Levy_2
-			set_variable = { yan_zf_levy_tier = 2 }
+			hidden_effect = { set_variable = { yan_zf_levy_tier = 2 } }
 		}
 
 		ai_will_do = {
@@ -152,7 +153,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 5) 编炎字义从师（三档，旗号立起）────────────────────────
 	YAN_zf_levy_division = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_yan_desk_star
+		priority = 96
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -173,7 +175,7 @@ YAN_Zhifang_Affairs = {
 
 		remove_effect = {
 			add_ideas = YAN_Yicong_Levy_3
-			set_variable = { yan_zf_levy_tier = 3 }
+			hidden_effect = { set_variable = { yan_zf_levy_tier = 3 } }
 		}
 
 		ai_will_do = {
@@ -183,7 +185,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 6) 漕输军械：给此刻真在交战的重点方向送一批枪，可再来一次 ──
 	YAN_zf_arms_convoy = {
-		icon = GFX_decision_generic_trucks
+		icon = GFX_decision_yan_desk_boat
+		priority = 95
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -194,6 +197,7 @@ YAN_Zhifang_Affairs = {
 			any_country = {
 				exists = yes
 				has_war = yes
+				NOT = { has_war_with = YAN }
 				OR = {
 					tag = HGS
 					tag = DKK
@@ -221,6 +225,7 @@ YAN_Zhifang_Affairs = {
 				limit = {
 					exists = yes
 					has_war = yes
+					NOT = { has_war_with = YAN }
 					OR = {
 						tag = HGS
 						tag = DKK
@@ -232,15 +237,19 @@ YAN_Zhifang_Affairs = {
 						tag = KZM
 					}
 				}
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 3000
-					producer = YAN
-				}
-				YAN = {
+				# 库存以每一笔交割前的余量为准。
+				if = {
+					limit = { YAN = { has_equipment = { infantry_equipment > 2999 } } }
 					add_equipment_to_stockpile = {
 						type = infantry_equipment
-						amount = -3000
+						amount = 3000
+						producer = YAN
+					}
+					YAN = {
+						add_equipment_to_stockpile = {
+							type = infantry_equipment
+							amount = -3000
+						}
 					}
 				}
 			}
@@ -253,7 +262,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 7) 召回义从：把原版那一路志愿军叫回来（已捐出去的收不回）──
 	YAN_zf_recall_volunteers = {
-		icon = GFX_decision_generic_naval
+		icon = GFX_decision_yan_desk_return
+		priority = 94
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -296,7 +306,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 8) 义从叙功：从外国战场上带回的东西，论功行赏 ────────────
 	YAN_zf_merit = {
-		icon = GFX_decision_generic_army_support
+		icon = GFX_decision_yan_desk_star
+		priority = 93
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -322,7 +333,8 @@ YAN_Zhifang_Affairs = {
 
 	# ── 9) 恤义从之家：人没回来的，朝廷养其老幼 ──────────────────
 	YAN_zf_relief = {
-		icon = GFX_decision_generic_welfare
+		icon = GFX_decision_yan_desk_lotus
+		priority = 92
 
 		visible = {
 			has_country_flag = yan_zf_open
@@ -349,23 +361,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 东：援东国光元政府（光严军南下）──────────────────────────
 	YAN_zf_aid_HGS = {
-		icon = GFX_decision_generic_motorized
+		icon = GFX_decision_yan_desk_wave
+		priority = 91
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = HGS
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			HGS = { has_war = yes }
 			NOT = { has_war_with = HGS }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 150
 		days_remove = 60
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = HGS }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_HGS_tt
@@ -381,17 +396,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_HGS
-			army_experience = 25
-			HGS = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_HGS
+				army_experience = 25
+				HGS = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -403,23 +418,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 东：援檀国（江防告急）───────────────────────────────────
 	YAN_zf_aid_DKK = {
-		icon = GFX_decision_generic_naval
+		icon = GFX_decision_yan_desk_wave
+		priority = 90
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = DKK
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			DKK = { has_war = yes }
 			NOT = { has_war_with = DKK }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 140
 		days_remove = 60
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = DKK }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_DKK_tt
@@ -435,17 +453,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_DKK
-			army_experience = 25
-			DKK = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_DKK
+				army_experience = 25
+				DKK = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -457,23 +475,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 南：援安南（大越起事之后）───────────────────────────────
 	YAN_zf_aid_ANA = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_yan_desk_compass
+		priority = 89
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = ANA
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			ANA = { has_war = yes }
 			NOT = { has_war_with = ANA }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 130
 		days_remove = 56
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = ANA }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_ANA_tt
@@ -489,17 +510,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_ANA
-			army_experience = 25
-			ANA = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_ANA
+				army_experience = 25
+				ANA = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -511,23 +532,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 南：援米诺斯邦联（海岛无险，只能靠人填）─────────────────
 	YAN_zf_aid_MIN = {
-		icon = GFX_decision_generic_naval
+		icon = GFX_decision_yan_desk_wave
+		priority = 88
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = MIN
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			MIN = { has_war = yes }
 			NOT = { has_war_with = MIN }
 			has_equipment = { infantry_equipment > 3999 }
+			has_equipment = { support_equipment > 399 }
 		}
 
 		cost = 120
 		days_remove = 90
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = MIN }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_MIN_tt
@@ -543,15 +567,15 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_MIN
-			army_experience = 20
-			MIN = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_MIN
+				army_experience = 20
+				MIN = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -563,23 +587,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 西：援卡兹戴尔红军（三方内战里的赤旗一方）───────────────
 	YAN_zf_aid_KAC = {
-		icon = GFX_decision_generic_political_rally
+		icon = GFX_decision_yan_desk_compass
+		priority = 87
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = KAC
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			KAC = { has_war = yes }
 			NOT = { has_war_with = KAC }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 160
 		days_remove = 120
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = KAC }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_KAC_tt
@@ -595,17 +622,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_KAC
-			army_experience = 30
-			KAC = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_KAC
+				army_experience = 30
+				KAC = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -617,23 +644,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 西：援叙拉古（联邦之乱，义从驻在城邦之外）───────────────
 	YAN_zf_aid_SRC = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_yan_desk_compass
+		priority = 86
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = SRC
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			SRC = { has_war = yes }
 			NOT = { has_war_with = SRC }
 			has_equipment = { infantry_equipment > 3999 }
+			has_equipment = { support_equipment > 399 }
 		}
 
 		cost = 120
 		days_remove = 105
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = SRC }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_SRC_tt
@@ -649,15 +679,15 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_SRC
-			army_experience = 20
-			SRC = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_SRC
+				army_experience = 20
+				SRC = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -669,23 +699,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 西：援莱塔尼亚（高卢兵锋所指之处）───────────────────────
 	YAN_zf_aid_LTN = {
-		icon = GFX_decision_generic_tank
+		icon = GFX_decision_yan_desk_compass
+		priority = 85
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = LTN
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			LTN = { has_war = yes }
 			NOT = { has_war_with = LTN }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 150
 		days_remove = 120
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = LTN }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_LTN_tt
@@ -701,17 +734,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_LTN
-			army_experience = 30
-			LTN = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_LTN
+				army_experience = 30
+				LTN = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
@@ -723,23 +756,26 @@ YAN_Zhifang_Affairs = {
 
 	# ── 北：援卡西米尔（宿敌的敌人，恰好是我们的朋友）───────────
 	YAN_zf_aid_KZM = {
-		icon = GFX_decision_generic_cavalry
+		icon = GFX_decision_yan_desk_compass
+		priority = 84
 
 		visible = {
+			has_country_flag = yan_zf_open
 			country_exists = KZM
 		}
 
 		available = {
-			has_country_flag = yan_zf_open
 			KZM = { has_war = yes }
 			NOT = { has_war_with = KZM }
 			has_equipment = { infantry_equipment > 7999 }
+			has_equipment = { support_equipment > 799 }
 		}
 
 		cost = 150
 		days_remove = 70
 		fire_only_once = yes
 		cancel_if_not_visible = yes
+		cancel_trigger = { has_war_with = KZM }
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_aid_KZM_tt
@@ -755,17 +791,17 @@ YAN_Zhifang_Affairs = {
 		}
 
 		remove_effect = {
-			set_country_flag = yan_zf_sent_KZM
-			army_experience = 30
-			KZM = {
-				YAN_zf_corps_effect = yes
-				YAN_zf_corps_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				YAN_zf_gift_arms_effect = yes
-				add_stability = 0.05
-				add_war_support = 0.05
-			}
 			hidden_effect = {
+				set_country_flag = yan_zf_sent_KZM
+				army_experience = 30
+				KZM = {
+					YAN_zf_corps_effect = yes
+					YAN_zf_corps_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					YAN_zf_gift_arms_effect = yes
+					add_stability = 0.05
+					add_war_support = 0.05
+				}
 				add_to_variable = { yan_zf_sent = 1 }
 			}
 		}
