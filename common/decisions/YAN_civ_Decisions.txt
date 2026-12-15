@@ -11,7 +11,8 @@ YAN_civ_admin_restructure = {
 
 	# ① 忠于君？忠于国？
 	YAN_civ_dec_loyal_to_whom = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_yan_desk_scales
+		priority = 90
 
 		visible = {
 			has_completed_focus = YAN_civ_hmph
@@ -26,9 +27,11 @@ YAN_civ_admin_restructure = {
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_civ_dec_loyal_to_whom_tt
-			set_country_flag = YAN_civ_admin_choice
-			add_to_variable = { YAN_civ_bz_pp = 0.10 tooltip = political_power_factor_tt }
-			add_to_variable = { YAN_civ_bz_advisor_cost = 0.50 tooltip = political_advisor_cost_factor_tt }
+			hidden_effect = {
+				set_country_flag = YAN_civ_admin_choice
+				add_to_variable = { YAN_civ_bz_pp = 0.10 tooltip = political_power_factor_tt }
+				add_to_variable = { YAN_civ_bz_advisor_cost = 0.50 tooltip = political_advisor_cost_factor_tt }
+			}
 		}
 
 		ai_will_do = {
@@ -38,7 +41,8 @@ YAN_civ_admin_restructure = {
 
 	# ② 大炎根基在何处？
 	YAN_civ_dec_where_is_yan_root = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_yan_desk_peak
+		priority = 80
 
 		visible = {
 			has_completed_focus = YAN_civ_blood_burden
@@ -53,9 +57,11 @@ YAN_civ_admin_restructure = {
 
 		complete_effect = {
 			custom_effect_tooltip = YAN_civ_dec_where_is_yan_root_tt
-			set_country_flag = YAN_civ_admin_choice
-			add_to_variable = { YAN_civ_bz_pp = 0.10 tooltip = political_power_factor_tt }
-			add_to_variable = { YAN_civ_bz_stability = -0.20 tooltip = stability_factor_tt }
+			hidden_effect = {
+				set_country_flag = YAN_civ_admin_choice
+				add_to_variable = { YAN_civ_bz_pp = 0.10 tooltip = political_power_factor_tt }
+				add_to_variable = { YAN_civ_bz_stability = -0.20 tooltip = stability_factor_tt }
+			}
 		}
 
 		ai_will_do = {
@@ -66,7 +72,8 @@ YAN_civ_admin_restructure = {
 	# 皇帝轮流做，今年到我家！ —— 可重复，一次换一位岁片
 	# 台上那位必须先 retire_country_leader 退掉，promote_character 才推得动（见 events/YAN_civ.txt）。
 	YAN_civ_dec_emperor_rotation = {
-		icon = GFX_decision_generic_political_rally
+		icon = GFX_decision_yan_desk_court
+		priority = 70
 
 		visible = {
 			has_completed_focus = YAN_civ_suixiang_cabinet
