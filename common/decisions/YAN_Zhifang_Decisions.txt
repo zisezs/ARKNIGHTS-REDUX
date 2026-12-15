@@ -270,30 +270,39 @@ YAN_Zhifang_Affairs = {
 		}
 
 		available = {
-			check_variable = { yan_zf_sent > 0 }
+			custom_trigger_tooltip = {
+				tooltip = YAN_desk_volunteers_abroad
+				YAN_desk_has_volunteers = yes
+			}
 		}
 
 		cost = 50
 		days_remove = 60
 		days_re_enable = 180
 
+		# 已捐给受援国的义从师不属于可召回的志愿军。途中已自行撤回则撤销点验。
+		cancel_trigger = { NOT = { YAN_desk_has_volunteers = yes } }
+
 		complete_effect = {
 			custom_effect_tooltip = YAN_zf_recall_tt
 		}
 
 		remove_effect = {
-			add_manpower = 20000
-			add_stability = -0.03
-			hidden_effect = {
-				every_country = {
-					limit = {
-						has_volunteers_amount_from = {
-							tag = YAN
-							count > 0
+			if = {
+				limit = { YAN_desk_has_volunteers = yes }
+				add_manpower = 20000
+				add_stability = -0.03
+				hidden_effect = {
+					every_country = {
+						limit = {
+							has_volunteers_amount_from = {
+								tag = YAN
+								count > 0
+							}
 						}
-					}
-					YAN = {
-						recall_volunteers_from = PREV
+						YAN = {
+							recall_volunteers_from = PREV
+						}
 					}
 				}
 			}
