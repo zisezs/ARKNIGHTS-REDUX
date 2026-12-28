@@ -1,0 +1,25 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { original_tag = RHL }
+				if = {
+					limit = {
+						NOT = {
+							AND = { has_country_flag = rhl_lt_ready }
+						}
+						rhl_lt_legacy = yes
+					}
+					rhl_lt_migrate = yes
+				}
+				if = {
+					limit = {
+						has_country_flag = rhl_lt_ready
+						check_variable = { rhl_lt_end = 0 }
+					}
+					rhl_lt_tick = yes
+				}
+			}
+		}
+	}
+}

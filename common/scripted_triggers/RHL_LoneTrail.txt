@@ -1,0 +1,82 @@
+rhl_lt_resume = {
+	OR = {
+		AND = {
+			check_variable = { rhl_lt_need = 1 }
+			num_of_civilian_factories_available_for_projects > 0
+		}
+		AND = {
+			check_variable = { rhl_lt_need = 2 }
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		AND = {
+			check_variable = { rhl_lt_need = 3 }
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		AND = {
+			check_variable = { rhl_lt_need = 4 }
+			num_of_civilian_factories_available_for_projects > 3
+		}
+	}
+}
+
+rhl_lt_legacy = {
+	OR = {
+		AND = { has_country_flag = RHL_rocket_module_unlocked }
+		AND = { has_idea = RHL_spirit_rocket_program_1 }
+		AND = { has_idea = RHL_spirit_rocket_program_2 }
+		AND = { has_idea = RHL_spirit_rocket_program_3 }
+		AND = { has_country_flag = RHL_rocket_first_light }
+		AND = {
+			check_variable = { RHL_rocket_successes > 0 }
+		}
+	}
+}
+
+rhl_lt_gate = { has_political_power > 49 num_researched_technologies > 24 }
+
+rhl_lt_critical = {
+	check_variable = { rhl_lt_well = 1 }
+	check_variable = { rhl_lt_ring = 6 }
+	check_variable = { rhl_lt_drive = 1 }
+	check_variable = { rhl_lt_steer = 1 }
+	check_variable = { rhl_lt_joint = 1 }
+	check_variable = { rhl_lt_fix = 0 }
+	check_variable = { rhl_lt_welding = 0 }
+}
+
+rhl_lt_clear = {
+	rhl_lt_critical = yes
+	check_variable = { rhl_lt_hover = 3 }
+	check_variable = { rhl_lt_load > 0 }
+	check_variable = { rhl_lt_seal = 1 }
+	check_variable = { rhl_lt_link = 1 }
+	check_variable = { rhl_lt_lab = 0 }
+	check_variable = { rhl_lt_job = 0 }
+	check_variable = { rhl_lt_window > 0 }
+	check_variable = { rhl_lt_flight = 0 }
+	check_variable = { rhl_lt_stage = 4 }
+	check_variable = { rhl_lt_end = 0 }
+}
+
+rhl_lt_kristen = {
+	check_variable = { rhl_lt_chief = 1 }
+	has_character = CLB_Kristen_Wright
+}
+
+rhl_lt_saria = {
+	check_variable = { rhl_lt_chief = 2 }
+	has_character = CLB_Saria
+}
+
+rhl_lt_green = {
+	rhl_lt_clear = yes
+	OR = {
+		AND = {
+			check_variable = { rhl_lt_verify = 1 }
+		}
+		AND = {
+			rhl_lt_kristen = yes
+			check_variable = { rhl_lt_risk = 1 }
+		}
+	}
+}

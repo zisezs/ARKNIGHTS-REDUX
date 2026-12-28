@@ -1,0 +1,1545 @@
+rhl_lt_read = {
+	set_variable = { rhl_lt_idx = rhl_lt_count }
+	subtract_from_variable = { rhl_lt_idx = rhl_lt_offset }
+	add_to_variable = { rhl_lt_idx = -1 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_idx > -1 }
+		}
+		set_variable = { rhl_lt_item0 = rhl_lt_records^rhl_lt_idx }
+		set_variable = { rhl_lt_when0 = rhl_lt_dates^rhl_lt_idx }
+	}
+	else = {
+		set_variable = { rhl_lt_item0 = -1 }
+	}
+	add_to_variable = { rhl_lt_idx = -1 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_idx > -1 }
+		}
+		set_variable = { rhl_lt_item1 = rhl_lt_records^rhl_lt_idx }
+		set_variable = { rhl_lt_when1 = rhl_lt_dates^rhl_lt_idx }
+	}
+	else = {
+		set_variable = { rhl_lt_item1 = -1 }
+	}
+	add_to_variable = { rhl_lt_idx = -1 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_idx > -1 }
+		}
+		set_variable = { rhl_lt_item2 = rhl_lt_records^rhl_lt_idx }
+		set_variable = { rhl_lt_when2 = rhl_lt_dates^rhl_lt_idx }
+	}
+	else = {
+		set_variable = { rhl_lt_item2 = -1 }
+	}
+	set_variable = { rhl_lt_more = rhl_lt_count }
+	subtract_from_variable = { rhl_lt_more = rhl_lt_offset }
+}
+
+rhl_lt_release = {
+	if = {
+		limit = { has_idea = rhl_lt_work1 }
+		remove_ideas = rhl_lt_work1
+	}
+	if = {
+		limit = { has_idea = rhl_lt_work2 }
+		remove_ideas = rhl_lt_work2
+	}
+	if = {
+		limit = { has_idea = rhl_lt_work3 }
+		remove_ideas = rhl_lt_work3
+	}
+	if = {
+		limit = { has_idea = rhl_lt_work4 }
+		remove_ideas = rhl_lt_work4
+	}
+	set_variable = { rhl_lt_civ = 0 }
+}
+
+rhl_lt_staff = {
+	rhl_lt_release = yes
+	set_variable = { rhl_lt_paused = 0 }
+	set_variable = { rhl_lt_civ = rhl_lt_need }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_need = 1 }
+		}
+		add_ideas = rhl_lt_work1
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_need = 2 }
+		}
+		add_ideas = rhl_lt_work2
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_need = 3 }
+		}
+		add_ideas = rhl_lt_work3
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_need = 4 }
+		}
+		add_ideas = rhl_lt_work4
+	}
+}
+
+rhl_lt_new = {
+	set_variable = { rhl_lt_stage = 0 }
+	set_variable = { rhl_lt_tab = 0 }
+	set_variable = { rhl_lt_day = 0 }
+	set_variable = { rhl_lt_count = 0 }
+	set_variable = { rhl_lt_offset = 0 }
+	set_variable = { rhl_lt_civ = 0 }
+	set_variable = { rhl_lt_need = 0 }
+	set_variable = { rhl_lt_job = 0 }
+	set_variable = { rhl_lt_days = 0 }
+	set_variable = { rhl_lt_lab = 0 }
+	set_variable = { rhl_lt_time = 0 }
+	set_variable = { rhl_lt_paused = 0 }
+	set_variable = { rhl_lt_well = 0 }
+	set_variable = { rhl_lt_survey = 0 }
+	set_variable = { rhl_lt_files = 0 }
+	set_variable = { rhl_lt_cargo = 0 }
+	set_variable = { rhl_lt_trial = 0 }
+	set_variable = { rhl_lt_rack = 0 }
+	set_variable = { rhl_lt_retry = 0 }
+	set_variable = { rhl_lt_fuel = 0 }
+	set_variable = { rhl_lt_ring = 0 }
+	set_variable = { rhl_lt_joint = 0 }
+	set_variable = { rhl_lt_welding = 0 }
+	set_variable = { rhl_lt_drive = 0 }
+	set_variable = { rhl_lt_steer = 0 }
+	set_variable = { rhl_lt_wide = 0 }
+	set_variable = { rhl_lt_fix = 0 }
+	set_variable = { rhl_lt_tested = 0 }
+	set_variable = { rhl_lt_spare = 0 }
+	set_variable = { rhl_lt_charge = 0 }
+	set_variable = { rhl_lt_hover = 0 }
+	set_variable = { rhl_lt_load = 0 }
+	set_variable = { rhl_lt_seal = 0 }
+	set_variable = { rhl_lt_link = 0 }
+	set_variable = { rhl_lt_verify = 0 }
+	set_variable = { rhl_lt_window = 0 }
+	set_variable = { rhl_lt_wait = 0 }
+	set_variable = { rhl_lt_confirm = 0 }
+	set_variable = { rhl_lt_flight = 0 }
+	set_variable = { rhl_lt_data = 0 }
+	set_variable = { rhl_lt_lost = 0 }
+	set_variable = { rhl_lt_rescue = 0 }
+	set_variable = { rhl_lt_reports = 0 }
+	set_variable = { rhl_lt_ecology = 0 }
+	set_variable = { rhl_lt_listen = 0 }
+	set_variable = { rhl_lt_end = 0 }
+	set_variable = { rhl_lt_press = 0 }
+	set_variable = { rhl_lt_chief = 0 }
+	set_variable = { rhl_lt_plant = 0 }
+	set_variable = { rhl_lt_analyst = 0 }
+	set_variable = { rhl_lt_control = 0 }
+	set_variable = { rhl_lt_sense = 0 }
+	set_variable = { rhl_lt_intel = 0 }
+	set_variable = { rhl_lt_delay = 0 }
+	set_variable = { rhl_lt_foe = 0 }
+	set_variable = { rhl_lt_unread = 0 }
+	set_variable = { rhl_lt_target = 0 }
+	set_variable = { rhl_lt_low = 0 }
+	set_variable = { rhl_lt_high = 0 }
+	set_variable = { rhl_lt_left = 0 }
+	set_variable = { rhl_lt_signal = 0 }
+	set_variable = { rhl_lt_pair = 0 }
+	set_variable = { rhl_lt_risk = 0 }
+	set_variable = { rhl_lt_reviewed = 0 }
+	set_variable = { rhl_lt_frozen = 0 }
+	set_variable = { rhl_lt_handover = 0 }
+	set_variable = { rhl_lt_priority = 0 }
+	set_variable = { rhl_lt_chance = 0 }
+	set_variable = { rhl_lt_cut = 0 }
+	set_variable = { rhl_lt_night = 0 }
+	set_variable = { rhl_lt_won1 = 0 }
+	set_variable = { rhl_lt_won2 = 0 }
+	set_variable = { rhl_lt_won3 = 0 }
+	set_variable = { rhl_lt_won4 = 0 }
+	set_variable = { rhl_lt_won5 = 0 }
+	set_variable = { rhl_lt_item0 = 0 }
+	set_variable = { rhl_lt_item1 = 0 }
+	set_variable = { rhl_lt_item2 = 0 }
+	set_variable = { rhl_lt_stage = 1 }
+	set_variable = { rhl_lt_target = 36 }
+	set_variable = { rhl_lt_left = 36 }
+	set_variable = { rhl_lt_low = 30 }
+	set_variable = { rhl_lt_high = 42 }
+	set_country_flag = rhl_lt_ready
+	set_country_flag = RHL_rocket_module_unlocked
+	clear_variable = RHL_r_open
+}
+
+rhl_lt_migrate = {
+	rhl_lt_new = yes
+	set_variable = { rhl_lt_handover = 1 }
+	add_to_array = { rhl_lt_records = 1 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					OR = {
+						AND = { has_idea = RHL_spirit_rocket_program_1 }
+						AND = { has_idea = RHL_spirit_rocket_program_2 }
+						AND = { has_idea = RHL_spirit_rocket_program_3 }
+					}
+				}
+			}
+		}
+		add_ideas = RHL_spirit_rocket_program_1
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { has_country_flag = RHL_rocket_first_light }
+				AND = {
+					check_variable = { RHL_rocket_successes > 0 }
+				}
+			}
+		}
+		set_country_flag = RHL_rocket_first_light
+		set_variable = { rhl_lt_trial = 1 }
+		set_variable = { rhl_lt_rack = 1 }
+		set_variable = { rhl_lt_stage = 2 }
+		set_variable = { rhl_lt_cargo = 1 }
+		set_variable = { rhl_lt_won1 = 3 }
+		if = {
+			limit = {
+				check_variable = { RHL_r_mission_idx > 0 }
+				check_variable = { RHL_r_last_outcome > 3 }
+			}
+			set_variable = { rhl_lt_trial = 2 }
+		}
+	}
+}
+
+rhl_lt_charter = {
+	add_political_power = -50
+	add_ideas = RHL_spirit_rocket_program_1
+	rhl_lt_new = yes
+	add_to_array = { rhl_lt_records = 0 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+	set_variable = { RHL_rocket_successes = 0 }
+	set_variable = { RHL_rocket_failures = 0 }
+	set_variable = { RHL_r_last_outcome = 0 }
+}
+
+rhl_lt_mark1 = {
+	if = {
+		limit = {
+			NOT = {
+				AND = { has_variable = rhl_lt_date1 }
+			}
+		}
+		set_variable = { rhl_lt_date1 = global.date }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { rhl_lt_foe < 1 }
+					}
+					AND = {
+						has_variable = rhl_lt_at1
+						check_variable = { rhl_lt_at1 = rhl_lt_day }
+					}
+				}
+			}
+			set_variable = { rhl_lt_won1 = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 1 }
+				}
+				set_variable = { rhl_lt_won1 = 2 }
+			}
+			add_political_power = 15
+		}
+		else = {
+			set_variable = { rhl_lt_won1 = 3 }
+		}
+	}
+}
+
+rhl_lt_mark2 = {
+	if = {
+		limit = {
+			NOT = {
+				AND = { has_variable = rhl_lt_date2 }
+			}
+		}
+		set_variable = { rhl_lt_date2 = global.date }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { rhl_lt_foe < 2 }
+					}
+					AND = {
+						has_variable = rhl_lt_at2
+						check_variable = { rhl_lt_at2 = rhl_lt_day }
+					}
+				}
+			}
+			set_variable = { rhl_lt_won2 = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 2 }
+				}
+				set_variable = { rhl_lt_won2 = 2 }
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+		else = {
+			set_variable = { rhl_lt_won2 = 3 }
+		}
+	}
+}
+
+rhl_lt_mark3 = {
+	if = {
+		limit = {
+			NOT = {
+				AND = { has_variable = rhl_lt_date3 }
+			}
+		}
+		set_variable = { rhl_lt_date3 = global.date }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { rhl_lt_foe < 3 }
+					}
+					AND = {
+						has_variable = rhl_lt_at3
+						check_variable = { rhl_lt_at3 = rhl_lt_day }
+					}
+				}
+			}
+			set_variable = { rhl_lt_won3 = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 3 }
+				}
+				set_variable = { rhl_lt_won3 = 2 }
+			}
+			set_variable = { rhl_lt_cut = 3 }
+		}
+		else = {
+			set_variable = { rhl_lt_won3 = 3 }
+		}
+	}
+}
+
+rhl_lt_mark4 = {
+	if = {
+		limit = {
+			NOT = {
+				AND = { has_variable = rhl_lt_date4 }
+			}
+		}
+		set_variable = { rhl_lt_date4 = global.date }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { rhl_lt_foe < 4 }
+					}
+					AND = {
+						has_variable = rhl_lt_at4
+						check_variable = { rhl_lt_at4 = rhl_lt_day }
+					}
+				}
+			}
+			set_variable = { rhl_lt_won4 = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 4 }
+				}
+				set_variable = { rhl_lt_won4 = 2 }
+			}
+			add_political_power = 50
+			add_war_support = 0.03
+			news_event = { id = rhllt.1 }
+		}
+		else = {
+			set_variable = { rhl_lt_won4 = 3 }
+		}
+	}
+}
+
+rhl_lt_mark5 = {
+	if = {
+		limit = {
+			NOT = {
+				AND = { has_variable = rhl_lt_date5 }
+			}
+		}
+		set_variable = { rhl_lt_date5 = global.date }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { rhl_lt_foe < 5 }
+					}
+					AND = {
+						has_variable = rhl_lt_at5
+						check_variable = { rhl_lt_at5 = rhl_lt_day }
+					}
+				}
+			}
+			set_variable = { rhl_lt_won5 = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 5 }
+				}
+				set_variable = { rhl_lt_won5 = 2 }
+			}
+			add_ideas = rhl_lt_science
+		}
+		else = {
+			set_variable = { rhl_lt_won5 = 3 }
+		}
+	}
+}
+
+rhl_lt_race = {
+	add_to_variable = { rhl_lt_day = 1 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_foe < 5 }
+		}
+		add_to_variable = { rhl_lt_left = -1 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_left = 0 }
+			}
+			add_to_variable = { rhl_lt_foe = 1 }
+			set_variable = { rhl_lt_unread = 1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 1 }
+				}
+				set_variable = { rhl_lt_at1 = rhl_lt_day }
+				set_variable = { rhl_lt_foedate1 = global.date }
+				add_to_array = { rhl_lt_records = 46 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+				set_variable = { rhl_lt_left = 56 }
+			}
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 2 }
+				}
+				set_variable = { rhl_lt_at2 = rhl_lt_day }
+				set_variable = { rhl_lt_foedate2 = global.date }
+				add_to_array = { rhl_lt_records = 47 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+				set_variable = { rhl_lt_left = 107 }
+				if = {
+					limit = { has_war = yes }
+					add_to_variable = { rhl_lt_left = 12 }
+					add_to_array = { rhl_lt_records = 44 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 3 }
+				}
+				set_variable = { rhl_lt_at3 = rhl_lt_day }
+				set_variable = { rhl_lt_foedate3 = global.date }
+				add_to_array = { rhl_lt_records = 48 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+				set_variable = { rhl_lt_left = 67 }
+				random_list = {
+					35 = {
+						add_to_variable = { rhl_lt_left = 10 }
+						add_to_array = { rhl_lt_records = 45 }
+						add_to_array = { rhl_lt_dates = global.date }
+						add_to_variable = { rhl_lt_count = 1 }
+						set_variable = { rhl_lt_offset = 0 }
+					}
+					65 = {
+						set_variable = { rhl_lt_delay = 0 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 4 }
+				}
+				set_variable = { rhl_lt_at4 = rhl_lt_day }
+				set_variable = { rhl_lt_foedate4 = global.date }
+				add_to_array = { rhl_lt_records = 49 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+				set_variable = { rhl_lt_left = 13 }
+			}
+			if = {
+				limit = {
+					check_variable = { rhl_lt_foe = 5 }
+				}
+				set_variable = { rhl_lt_at5 = rhl_lt_day }
+				set_variable = { rhl_lt_foedate5 = global.date }
+				add_to_array = { rhl_lt_records = 50 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+				set_variable = { rhl_lt_left = 0 }
+			}
+		}
+	}
+	set_variable = { rhl_lt_low = rhl_lt_left }
+	set_variable = { rhl_lt_high = rhl_lt_left }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_intel = 1 }
+		}
+		add_to_variable = { rhl_lt_low = -2 }
+		add_to_variable = { rhl_lt_high = 2 }
+	}
+	else = {
+		add_to_variable = { rhl_lt_low = -6 }
+		add_to_variable = { rhl_lt_high = 6 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_low < 0 }
+		}
+		set_variable = { rhl_lt_low = 0 }
+	}
+}
+
+rhl_lt_resolve_trial = {
+	set_variable = { RHL_r_n_stages = rhl_lt_trial }
+	add_to_variable = { RHL_r_n_stages = 1 }
+	set_variable = { RHL_r_mission_idx = rhl_lt_trial }
+	RHL_kr_lone_star_count = yes
+	add_timed_idea = { idea = RHL_rocket_production_drain days = 30 }
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					check_variable = { rhl_lt_retry = 2 }
+				}
+				AND = {
+					check_variable = { rhl_lt_cargo = 2 }
+					check_variable = { rhl_lt_trial = 1 }
+				}
+				AND = {
+					check_variable = { RHL_r_guarantee = 1 }
+				}
+				AND = {
+					check_variable = { RHL_r_guarantee_reli = 1 }
+				}
+			}
+		}
+		set_variable = { RHL_r_last_outcome = 4 }
+		add_to_array = { rhl_lt_records = 7 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	else = {
+		random_list = {
+			3 = {
+				set_variable = { RHL_r_last_outcome = 1 }
+				add_to_array = { rhl_lt_records = 4 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			7 = {
+				set_variable = { RHL_r_last_outcome = 2 }
+				add_to_array = { rhl_lt_records = 5 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			10 = {
+				set_variable = { RHL_r_last_outcome = 3 }
+				add_to_array = { rhl_lt_records = 6 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			55 = {
+				set_variable = { RHL_r_last_outcome = 4 }
+				add_to_array = { rhl_lt_records = 7 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			25 = {
+				set_variable = { RHL_r_last_outcome = 5 }
+				add_to_array = { rhl_lt_records = 8 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+		}
+	}
+	set_variable = { RHL_r_guarantee = 0 }
+	set_variable = { RHL_r_guarantee_reli = 0 }
+	if = {
+		limit = {
+			check_variable = { RHL_r_last_outcome > 3 }
+		}
+		add_to_variable = { rhl_lt_trial = 1 }
+		set_variable = { rhl_lt_retry = 0 }
+		set_variable = { RHL_rocket_failures = 0 }
+		add_to_variable = { RHL_rocket_successes = 1 }
+		if = {
+			limit = {
+				check_variable = { RHL_r_last_outcome = 5 }
+			}
+			add_to_variable = { RHL_rocket_successes = 1 }
+			if = {
+				limit = { has_idea = RHL_spirit_rocket_perfection_2 }
+				remove_ideas = RHL_spirit_rocket_perfection_2
+				add_ideas = RHL_spirit_rocket_perfection_3
+			}
+			else = {
+				if = {
+					limit = { has_idea = RHL_spirit_rocket_perfection_1 }
+					remove_ideas = RHL_spirit_rocket_perfection_1
+					add_ideas = RHL_spirit_rocket_perfection_2
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = {
+								AND = { has_idea = RHL_spirit_rocket_perfection_3 }
+							}
+						}
+						add_ideas = RHL_spirit_rocket_perfection_1
+					}
+				}
+			}
+			add_political_power = 20
+		}
+		else = {
+			add_timed_idea = { idea = RHL_rocket_boost_research_2 days = 180 }
+			add_political_power = 10
+			add_war_support = 0.03
+		}
+		if = {
+			limit = {
+				check_variable = { rhl_lt_trial = 1 }
+			}
+			rhl_lt_mark1 = yes
+			set_variable = { rhl_lt_stage = 2 }
+			add_to_array = { rhl_lt_records = 68 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+			if = {
+				limit = {
+					NOT = {
+						AND = { has_country_flag = RHL_rocket_first_light }
+					}
+				}
+				set_country_flag = RHL_rocket_first_light
+				news_event = { id = rhl_rocket.60 days = 1 }
+				every_country = {
+					news_event = { id = rhlse.2 hours = 1 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { rhl_lt_trial = 3 }
+			}
+			rhl_lt_mark2 = yes
+			add_to_array = { rhl_lt_records = 10 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { RHL_rocket_successes > 2 }
+				has_idea = RHL_spirit_rocket_program_1
+			}
+			if = {
+				limit = { has_idea = RHL_spirit_rocket_program_2 }
+				remove_ideas = RHL_spirit_rocket_program_2
+				add_ideas = RHL_spirit_rocket_program_3
+			}
+			else = {
+				if = {
+					limit = { has_idea = RHL_spirit_rocket_program_1 }
+					remove_ideas = RHL_spirit_rocket_program_1
+					add_ideas = RHL_spirit_rocket_program_2
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = {
+								AND = { has_idea = RHL_spirit_rocket_program_3 }
+							}
+						}
+						add_ideas = RHL_spirit_rocket_program_1
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { RHL_rocket_successes > 5 }
+				has_idea = RHL_spirit_rocket_program_2
+			}
+			if = {
+				limit = { has_idea = RHL_spirit_rocket_program_2 }
+				remove_ideas = RHL_spirit_rocket_program_2
+				add_ideas = RHL_spirit_rocket_program_3
+			}
+			else = {
+				if = {
+					limit = { has_idea = RHL_spirit_rocket_program_1 }
+					remove_ideas = RHL_spirit_rocket_program_1
+					add_ideas = RHL_spirit_rocket_program_2
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = {
+								AND = { has_idea = RHL_spirit_rocket_program_3 }
+							}
+						}
+						add_ideas = RHL_spirit_rocket_program_1
+					}
+				}
+			}
+		}
+	}
+	else = {
+		set_variable = { rhl_lt_retry = 1 }
+		add_to_variable = { RHL_rocket_failures = 1 }
+		if = {
+			limit = {
+				check_variable = { RHL_r_last_outcome = 3 }
+			}
+			add_timed_idea = { idea = RHL_rocket_boost_research_1 days = 180 }
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = { RHL_r_last_outcome = 1 }
+				}
+				add_stability = -0.03
+				add_war_support = -0.02
+			}
+			else = { add_stability = -0.01 add_war_support = -0.01 }
+			if = {
+				limit = {
+					NOT = {
+						AND = { has_country_flag = RHL_rocket_first_fall }
+					}
+				}
+				set_country_flag = RHL_rocket_first_fall
+				news_event = { id = rhl_rocket.61 days = 1 }
+			}
+		}
+	}
+}
+
+rhl_lt_publish = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					check_variable = { rhl_lt_won4 = 1 }
+				}
+				AND = {
+					check_variable = { rhl_lt_won4 = 2 }
+				}
+			}
+			check_variable = { rhl_lt_won5 > 0 }
+			check_variable = { rhl_lt_won5 < 3 }
+		}
+		set_variable = { rhl_lt_end = 1 }
+		set_variable = { rhl_lt_stage = 5 }
+		set_variable = { rhl_lt_job = 0 }
+		set_variable = { rhl_lt_lab = 0 }
+		set_variable = { rhl_lt_need = 0 }
+		set_variable = { rhl_lt_window = 0 }
+		set_variable = { rhl_lt_wait = 0 }
+		set_variable = { rhl_lt_unread = 0 }
+		rhl_lt_release = yes
+		set_variable = { rhl_lt_tab = 8 }
+		add_to_array = { rhl_lt_records = 69 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+		add_ideas = rhl_lt_vanguard
+	}
+	else = {
+		if = {
+			limit = {
+				check_variable = { rhl_lt_won4 = 3 }
+				check_variable = { rhl_lt_won5 > 0 }
+				check_variable = { rhl_lt_won5 < 3 }
+			}
+			set_variable = { rhl_lt_end = 2 }
+			set_variable = { rhl_lt_stage = 5 }
+			set_variable = { rhl_lt_job = 0 }
+			set_variable = { rhl_lt_lab = 0 }
+			set_variable = { rhl_lt_need = 0 }
+			set_variable = { rhl_lt_window = 0 }
+			set_variable = { rhl_lt_wait = 0 }
+			set_variable = { rhl_lt_unread = 0 }
+			rhl_lt_release = yes
+			set_variable = { rhl_lt_tab = 8 }
+			add_to_array = { rhl_lt_records = 69 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+			add_ideas = rhl_lt_radio
+			add_tech_bonus = {
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+		}
+		else = {
+			set_variable = { rhl_lt_end = 6 }
+			set_variable = { rhl_lt_stage = 5 }
+			set_variable = { rhl_lt_job = 0 }
+			set_variable = { rhl_lt_lab = 0 }
+			set_variable = { rhl_lt_need = 0 }
+			set_variable = { rhl_lt_window = 0 }
+			set_variable = { rhl_lt_wait = 0 }
+			set_variable = { rhl_lt_unread = 0 }
+			rhl_lt_release = yes
+			set_variable = { rhl_lt_tab = 8 }
+			add_to_array = { rhl_lt_records = 69 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_load = 2 }
+			check_variable = { rhl_lt_reports = 4 }
+			check_variable = { rhl_lt_press = 1 }
+		}
+		set_variable = { rhl_lt_end = 3 }
+		add_ideas = rhl_lt_garden
+		if = {
+			limit = {
+				check_variable = { rhl_lt_control = 1 }
+			}
+			add_stability = 0.02
+		}
+	}
+}
+
+rhl_lt_evidence = {
+	set_variable = { rhl_lt_data = 1 }
+	set_variable = { rhl_lt_lost = 0 }
+	set_variable = { rhl_lt_reports = 1 }
+	set_variable = { rhl_lt_signaldate = global.date }
+	add_to_array = { rhl_lt_records = 31 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+	rhl_lt_mark5 = yes
+}
+
+rhl_lt_return = {
+	if = {
+		limit = {
+			check_variable = { rhl_lt_risk = 1 }
+		}
+		set_variable = { rhl_lt_lost = 1 }
+		add_to_array = { rhl_lt_records = 29 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	else = {
+		random_list = {
+			15 = {
+				set_variable = { rhl_lt_lost = 1 }
+				add_to_array = { rhl_lt_records = 29 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			85 = { rhl_lt_evidence = yes }
+		}
+	}
+}
+
+rhl_lt_pass = {
+	rhl_lt_mark4 = yes
+	set_variable = { rhl_lt_stage = 5 }
+	set_variable = { rhl_lt_flight = 5 }
+	set_variable = { rhl_lt_signal = 4 }
+	add_to_array = { rhl_lt_records = 28 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+	if = {
+		limit = { has_idea = RHL_spirit_rocket_program_2 }
+		if = {
+			limit = { has_idea = RHL_spirit_rocket_program_2 }
+			remove_ideas = RHL_spirit_rocket_program_2
+			add_ideas = RHL_spirit_rocket_program_3
+		}
+		else = {
+			if = {
+				limit = { has_idea = RHL_spirit_rocket_program_1 }
+				remove_ideas = RHL_spirit_rocket_program_1
+				add_ideas = RHL_spirit_rocket_program_2
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							AND = { has_idea = RHL_spirit_rocket_program_3 }
+						}
+					}
+					add_ideas = RHL_spirit_rocket_program_1
+				}
+			}
+		}
+	}
+}
+
+rhl_lt_abort = {
+	set_variable = { rhl_lt_window = 0 }
+	set_variable = { rhl_lt_wait = 18 }
+	set_variable = { rhl_lt_risk = 0 }
+	set_variable = { rhl_lt_confirm = 0 }
+	set_variable = { rhl_lt_tab = 0 }
+}
+
+rhl_lt_fault = {
+	set_variable = { rhl_lt_fix = 1 }
+	set_variable = { rhl_lt_hover = 0 }
+	set_variable = { rhl_lt_drive = 0 }
+	add_to_array = { rhl_lt_records = 14 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+}
+
+rhl_lt_hoist = {
+	add_to_variable = { rhl_lt_ring = 1 }
+	add_to_array = { rhl_lt_records = 11 }
+	add_to_array = { rhl_lt_dates = global.date }
+	add_to_variable = { rhl_lt_count = 1 }
+	set_variable = { rhl_lt_offset = 0 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_ring = 6 }
+		}
+		set_variable = { rhl_lt_joint = 1 }
+		add_to_array = { rhl_lt_records = 51 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+}
+
+rhl_lt_complete = {
+	rhl_lt_release = yes
+	set_variable = { rhl_lt_need = 0 }
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 1 }
+		}
+		set_variable = { rhl_lt_rack = 1 }
+		add_to_array = { rhl_lt_records = 3 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 2 }
+		}
+		set_variable = { rhl_lt_well = 1 }
+		add_to_array = { rhl_lt_records = 9 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 3 }
+		}
+		rhl_lt_hoist = yes
+		rhl_lt_hoist = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 4 }
+		}
+		rhl_lt_hoist = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 5 }
+		}
+		set_variable = { rhl_lt_fix = 0 }
+		set_variable = { rhl_lt_drive = 1 }
+		set_variable = { rhl_lt_tested = 1 }
+		add_to_array = { rhl_lt_records = 15 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 6 }
+		}
+		set_variable = { rhl_lt_hover = 2 }
+		rhl_lt_mark3 = yes
+		add_to_array = { rhl_lt_records = 17 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 7 }
+		}
+		set_variable = { rhl_lt_hover = 3 }
+		set_variable = { rhl_lt_stage = 4 }
+		add_to_array = { rhl_lt_records = 18 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+		air_experience = 15
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 8 }
+		}
+		set_variable = { rhl_lt_seal = 1 }
+		add_to_array = { rhl_lt_records = 20 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 9 }
+		}
+		set_variable = { rhl_lt_fix = 0 }
+		set_variable = { rhl_lt_reviewed = 1 }
+		add_to_array = { rhl_lt_records = 55 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 10 }
+		}
+		set_variable = { rhl_lt_survey = 1 }
+		add_to_array = { rhl_lt_records = 2 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 11 }
+		}
+		set_variable = { rhl_lt_drive = 1 }
+		add_to_array = { rhl_lt_records = 59 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 12 }
+		}
+		rhl_lt_resolve_trial = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 13 }
+		}
+		set_variable = { rhl_lt_window = 12 }
+		add_to_variable = { rhl_lt_chance = 1 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_reviewed = 0 }
+				check_variable = { rhl_lt_sense = 0 }
+			}
+			random_list = {
+				15 = {
+					set_variable = { rhl_lt_fix = 3 }
+					add_to_array = { rhl_lt_records = 54 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
+				}
+				85 = {
+					set_variable = { rhl_lt_reviewed = 1 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 14 }
+		}
+		set_variable = { rhl_lt_flight = 2 }
+		add_to_array = { rhl_lt_records = 26 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 15 }
+		}
+		set_variable = { rhl_lt_flight = 3 }
+		add_to_array = { rhl_lt_records = 27 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 16 }
+		}
+		rhl_lt_pass = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 17 }
+		}
+		set_variable = { rhl_lt_wide = 2 }
+		add_to_array = { rhl_lt_records = 65 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 18 }
+		}
+		set_variable = { rhl_lt_steer = 1 }
+		add_to_array = { rhl_lt_records = 13 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 19 }
+		}
+		set_variable = { rhl_lt_ring = 6 }
+		set_variable = { rhl_lt_joint = 1 }
+		add_to_array = { rhl_lt_records = 11 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+		add_to_array = { rhl_lt_records = 51 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 20 }
+		}
+		rhl_lt_hoist = yes
+		set_variable = { rhl_lt_pair = 2 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 21 }
+		}
+		set_variable = { rhl_lt_charge = 1 }
+		add_to_array = { rhl_lt_records = 67 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	set_variable = { rhl_lt_job = 0 }
+	set_variable = { rhl_lt_night = 0 }
+}
+
+rhl_lt_research = {
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 1 }
+		}
+		set_variable = { rhl_lt_files = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 2 }
+		}
+		set_variable = { rhl_lt_fuel = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 3 }
+		}
+		set_variable = { rhl_lt_retry = 2 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_trial = 0 }
+			}
+			add_to_array = { rhl_lt_records = 61 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = { rhl_lt_trial = 1 }
+				}
+				add_to_array = { rhl_lt_records = 62 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			else = {
+				add_to_array = { rhl_lt_records = 63 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 4 }
+		}
+		set_variable = { rhl_lt_welding = 0 }
+		add_to_array = { rhl_lt_records = 12 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 5 }
+		}
+		set_variable = { rhl_lt_spare = 1 }
+		add_to_array = { rhl_lt_records = 64 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 6 }
+		}
+		set_variable = { rhl_lt_link = 1 }
+		add_to_array = { rhl_lt_records = 21 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 7 }
+		}
+		set_variable = { rhl_lt_verify = 1 }
+		set_variable = { rhl_lt_risk = 0 }
+		add_to_array = { rhl_lt_records = 22 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 8 }
+		}
+		if = {
+			limit = {
+				check_variable = { rhl_lt_sense = 1 }
+			}
+			set_variable = { rhl_lt_fix = 0 }
+			set_variable = { rhl_lt_drive = 1 }
+			set_variable = { rhl_lt_tested = 1 }
+			add_to_array = { rhl_lt_records = 16 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+		}
+		else = {
+			random_list = {
+				50 = {
+					set_variable = { rhl_lt_fix = 0 }
+					set_variable = { rhl_lt_drive = 1 }
+					set_variable = { rhl_lt_tested = 1 }
+					add_to_array = { rhl_lt_records = 16 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
+				}
+				50 = {
+					set_variable = { rhl_lt_fix = 2 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 9 }
+		}
+		set_variable = { rhl_lt_control = 1 }
+		add_to_array = { rhl_lt_records = 40 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 10 }
+		}
+		set_variable = { rhl_lt_sense = 1 }
+		add_to_array = { rhl_lt_records = 42 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 11 }
+		}
+		set_variable = { rhl_lt_intel = 1 }
+		add_to_array = { rhl_lt_records = 41 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 12 }
+		}
+		set_variable = { rhl_lt_rescue = 1 }
+		add_to_array = { rhl_lt_records = 30 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+		rhl_lt_evidence = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 13 }
+		}
+		add_to_variable = { rhl_lt_reports = 1 }
+		set_variable = { rhl_lt_signaldate = global.date }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_reports = 2 }
+			}
+			add_to_array = { rhl_lt_records = 32 }
+			add_to_array = { rhl_lt_dates = global.date }
+			add_to_variable = { rhl_lt_count = 1 }
+			set_variable = { rhl_lt_offset = 0 }
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = { rhl_lt_reports = 3 }
+				}
+				add_to_array = { rhl_lt_records = 33 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+			else = {
+				add_to_array = { rhl_lt_records = 34 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 14 }
+		}
+		set_variable = { rhl_lt_listen = 2 }
+		set_variable = { rhl_lt_signaldate = global.date }
+		add_to_array = { rhl_lt_records = 66 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+		add_political_power = 10
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 15 }
+		}
+		set_variable = { rhl_lt_steer = 1 }
+		add_to_array = { rhl_lt_records = 13 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 17 }
+		}
+		rhl_lt_resolve_trial = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab = 16 }
+		}
+		set_variable = { rhl_lt_drive = 1 }
+		set_variable = { rhl_lt_tested = 1 }
+		add_to_array = { rhl_lt_records = 59 }
+		add_to_array = { rhl_lt_dates = global.date }
+		add_to_variable = { rhl_lt_count = 1 }
+		set_variable = { rhl_lt_offset = 0 }
+	}
+	set_variable = { rhl_lt_lab = 0 }
+}
+
+rhl_lt_tick = {
+	rhl_lt_race = yes
+	if = {
+		limit = {
+			check_variable = { rhl_lt_stage = 4 }
+			check_variable = { rhl_lt_flight = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { rhl_lt_wait > 0 }
+			}
+			add_to_variable = { rhl_lt_wait = -1 }
+		}
+		if = {
+			limit = {
+				check_variable = { rhl_lt_window > 0 }
+			}
+			add_to_variable = { rhl_lt_window = -1 }
+			if = {
+				limit = {
+					check_variable = { rhl_lt_window = 0 }
+				}
+				rhl_lt_abort = yes
+				add_to_array = { rhl_lt_records = 23 }
+				add_to_array = { rhl_lt_dates = global.date }
+				add_to_variable = { rhl_lt_count = 1 }
+				set_variable = { rhl_lt_offset = 0 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_lab > 0 }
+		}
+		add_to_variable = { rhl_lt_time = -1 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_time = 0 }
+			}
+			rhl_lt_research = yes
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job > 0 }
+			check_variable = { rhl_lt_paused = 0 }
+		}
+		add_to_variable = { rhl_lt_days = -1 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_days = 0 }
+			}
+			rhl_lt_complete = yes
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 0 }
+			check_variable = { rhl_lt_flight = 2 }
+		}
+		set_variable = { rhl_lt_job = 15 }
+		set_variable = { rhl_lt_days = 1 }
+		set_variable = { rhl_lt_need = 0 }
+		rhl_lt_staff = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_job = 0 }
+			check_variable = { rhl_lt_flight = 3 }
+		}
+		set_variable = { rhl_lt_job = 16 }
+		set_variable = { rhl_lt_days = 1 }
+		set_variable = { rhl_lt_need = 0 }
+		rhl_lt_staff = yes
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_trial = 3 }
+			check_variable = { rhl_lt_well = 1 }
+			check_variable = { rhl_lt_stage = 2 }
+		}
+		set_variable = { rhl_lt_stage = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_stage = 5 }
+			check_variable = { rhl_lt_lost = 0 }
+			check_variable = { rhl_lt_data = 0 }
+			check_variable = { rhl_lt_signal > 0 }
+		}
+		add_to_variable = { rhl_lt_signal = -1 }
+		if = {
+			limit = {
+				check_variable = { rhl_lt_signal = 0 }
+			}
+			rhl_lt_return = yes
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_pair = 1 }
+			check_variable = { rhl_lt_days = 5 }
+			check_variable = { rhl_lt_job = 20 }
+			check_variable = { rhl_lt_paused = 0 }
+		}
+		rhl_lt_hoist = yes
+		set_variable = { rhl_lt_pair = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { rhl_lt_tab = 3 }
+		}
+		rhl_lt_read = yes
+	}
+}
