@@ -93,17 +93,33 @@ scripted_gui = {
 				}
 			}
 			rhl_lt_tab0_click = {
-				set_variable = { rhl_lt_tab = 0 }
 				if = {
 					limit = {
-						check_variable = { rhl_lt_flight = 0 }
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
 					}
-					set_variable = { rhl_lt_risk = 0 }
+					set_variable = { rhl_lt_tab = 0 }
+					if = {
+						limit = {
+							check_variable = { rhl_lt_flight = 0 }
+						}
+						set_variable = { rhl_lt_risk = 0 }
+					}
 				}
 			}
 			rhl_lt_tab1_click = {
 				if = {
-					limit = { has_country_flag = rhl_lt_ready }
+					limit = {
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
+						has_country_flag = rhl_lt_ready
+					}
 					set_variable = { rhl_lt_tab = 1 }
 					if = {
 						limit = {
@@ -115,7 +131,14 @@ scripted_gui = {
 			}
 			rhl_lt_tab2_click = {
 				if = {
-					limit = { has_country_flag = rhl_lt_ready }
+					limit = {
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
+						has_country_flag = rhl_lt_ready
+					}
 					set_variable = { rhl_lt_tab = 2 }
 					if = {
 						limit = {
@@ -127,7 +150,14 @@ scripted_gui = {
 			}
 			rhl_lt_tab3_click = {
 				if = {
-					limit = { has_country_flag = rhl_lt_ready }
+					limit = {
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
+						has_country_flag = rhl_lt_ready
+					}
 					set_variable = { rhl_lt_tab = 3 }
 					if = {
 						limit = {
@@ -2149,6 +2179,69 @@ scripted_gui = {
 					set_variable = { rhl_lt_tab = 0 }
 				}
 			}
+			rhl_lt_desk0_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_tab = 0 }
+					if = {
+						limit = {
+							check_variable = { rhl_lt_flight = 0 }
+						}
+						set_variable = { rhl_lt_risk = 0 }
+					}
+				}
+			}
+			rhl_lt_desk1_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_tab = 1 }
+					if = {
+						limit = {
+							check_variable = { rhl_lt_flight = 0 }
+						}
+						set_variable = { rhl_lt_risk = 0 }
+					}
+				}
+			}
+			rhl_lt_desk2_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_tab = 2 }
+					if = {
+						limit = {
+							check_variable = { rhl_lt_flight = 0 }
+						}
+						set_variable = { rhl_lt_risk = 0 }
+					}
+				}
+			}
+			rhl_lt_desk3_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_tab = 3 }
+					if = {
+						limit = {
+							check_variable = { rhl_lt_flight = 0 }
+						}
+						set_variable = { rhl_lt_risk = 0 }
+					}
+					set_variable = { rhl_lt_offset = 0 }
+					rhl_lt_read = yes
+					set_variable = { rhl_lt_unread = 0 }
+				}
+			}
 			rhl_lt_person0_click = {
 				if = {
 					limit = {
@@ -2169,8 +2262,16 @@ scripted_gui = {
 						}
 						NOT = {
 							AND = {
-								check_variable = { rhl_lt_chief = 2 }
-								has_character = CLB_Saria
+								OR = {
+									AND = {
+										check_variable = { rhl_lt_chief = 2 }
+										has_character = CLB_Saria
+									}
+									AND = {
+										check_variable = { rhl_lt_chief = 3 }
+										has_character = CLB_Justin_Fitzroy
+									}
+								}
 							}
 						}
 						has_country_flag = rhl_lt_ready
@@ -2312,8 +2413,16 @@ scripted_gui = {
 						}
 						NOT = {
 							AND = {
-								check_variable = { rhl_lt_plant = 2 }
-								has_character = CLB_Ferdinand
+								OR = {
+									AND = {
+										check_variable = { rhl_lt_plant = 2 }
+										has_character = CLB_Ferdinand
+									}
+									AND = {
+										check_variable = { rhl_lt_plant = 3 }
+										has_character = CLB_Nasti
+									}
+								}
 							}
 						}
 						has_country_flag = rhl_lt_ready
@@ -2455,8 +2564,12 @@ scripted_gui = {
 						}
 						NOT = {
 							AND = {
-								check_variable = { rhl_lt_analyst = 2 }
-								always = yes
+								OR = {
+									AND = {
+										check_variable = { rhl_lt_analyst = 2 }
+										always = yes
+									}
+								}
 							}
 						}
 						has_country_flag = rhl_lt_ready
@@ -2573,6 +2686,161 @@ scripted_gui = {
 					}
 					set_variable = { rhl_lt_lab = 11 }
 					set_variable = { rhl_lt_time = 9 }
+				}
+			}
+			rhl_lt_person6_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_person = 6 }
+					set_variable = { rhl_lt_tab = 5 }
+				}
+			}
+			rhl_lt_quick6_click = {
+				if = {
+					limit = {
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
+						check_variable = { rhl_lt_plant = 3 }
+						has_character = CLB_Nasti
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_person = 6 }
+					set_variable = { rhl_lt_tab = 5 }
+				}
+			}
+			rhl_lt_hire6_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 5 }
+						check_variable = { rhl_lt_person = 6 }
+						has_character = CLB_Nasti
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_plant = 3 }
+								has_character = CLB_Nasti
+							}
+						}
+						check_variable = { rhl_lt_flight = 0 }
+						check_variable = { rhl_lt_stage < 5 }
+						check_variable = { rhl_lt_ring > 1 }
+						check_variable = { rhl_lt_lab = 0 }
+						check_variable = { rhl_lt_job = 0 }
+					}
+					set_variable = { rhl_lt_plant = 3 }
+					add_to_array = { rhl_lt_records = 60 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
+				}
+			}
+			rhl_lt_skill6_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 5 }
+						check_variable = { rhl_lt_person = 6 }
+						check_variable = { rhl_lt_plant = 3 }
+						has_character = CLB_Nasti
+						check_variable = { rhl_lt_stage < 5 }
+						check_variable = { rhl_lt_flight = 0 }
+						check_variable = { rhl_lt_stage = 3 }
+						check_variable = { rhl_lt_job = 0 }
+						check_variable = { rhl_lt_lab = 0 }
+						check_variable = { rhl_lt_ring = 6 }
+						check_variable = { rhl_lt_fix = 0 }
+						check_variable = { rhl_lt_tested = 0 }
+						check_variable = { rhl_lt_hover = 0 }
+					}
+					set_variable = { rhl_lt_lab = 16 }
+					set_variable = { rhl_lt_time = 5 }
+				}
+			}
+			rhl_lt_person7_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 2 }
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_person = 7 }
+					set_variable = { rhl_lt_tab = 5 }
+				}
+			}
+			rhl_lt_quick7_click = {
+				if = {
+					limit = {
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_tab = 2 }
+							}
+						}
+						check_variable = { rhl_lt_chief = 3 }
+						has_character = CLB_Justin_Fitzroy
+						has_country_flag = rhl_lt_ready
+					}
+					set_variable = { rhl_lt_person = 7 }
+					set_variable = { rhl_lt_tab = 5 }
+				}
+			}
+			rhl_lt_hire7_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 5 }
+						check_variable = { rhl_lt_person = 7 }
+						has_character = CLB_Justin_Fitzroy
+						NOT = {
+							AND = {
+								check_variable = { rhl_lt_chief = 3 }
+								has_character = CLB_Justin_Fitzroy
+							}
+						}
+						check_variable = { rhl_lt_flight = 0 }
+						check_variable = { rhl_lt_stage < 5 }
+						check_variable = { rhl_lt_ring > 1 }
+						check_variable = { rhl_lt_lab = 0 }
+						check_variable = { rhl_lt_job = 0 }
+					}
+					set_variable = { rhl_lt_chief = 3 }
+					add_to_array = { rhl_lt_records = 60 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
+				}
+			}
+			rhl_lt_skill7_click = {
+				if = {
+					limit = {
+						check_variable = { rhl_lt_tab = 5 }
+						check_variable = { rhl_lt_person = 7 }
+						check_variable = { rhl_lt_chief = 3 }
+						has_character = CLB_Justin_Fitzroy
+						check_variable = { rhl_lt_stage < 5 }
+						check_variable = { rhl_lt_flight = 0 }
+						OR = {
+							AND = {
+								check_variable = { rhl_lt_stage = 3 }
+							}
+							AND = {
+								check_variable = { rhl_lt_stage = 4 }
+								check_variable = { rhl_lt_flight = 0 }
+								check_variable = { rhl_lt_end = 0 }
+							}
+						}
+						check_variable = { rhl_lt_lab = 0 }
+						check_variable = { rhl_lt_spare = 0 }
+						check_variable = { rhl_lt_verify = 0 }
+						has_political_power > 14
+					}
+					add_political_power = -15
+					set_variable = { rhl_lt_spare = 1 }
+					add_to_array = { rhl_lt_records = 64 }
+					add_to_array = { rhl_lt_dates = global.date }
+					add_to_variable = { rhl_lt_count = 1 }
+					set_variable = { rhl_lt_offset = 0 }
 				}
 			}
 			rhl_lt_crewback_click = {
@@ -2709,17 +2977,28 @@ scripted_gui = {
 			rhl_lt_thedate5_visible = { check_variable = { rhl_lt_tab = 10 } check_variable = { rhl_lt_record = 5 }  }
 			rhl_lt_raceback_visible = { check_variable = { rhl_lt_tab = 10 }  }
 			rhl_lt_raceback_label_visible = { check_variable = { rhl_lt_tab = 10 }  }
-			rhl_lt_part1_visible = { OR = { AND = { NOT = { AND = { has_country_flag = rhl_lt_ready  } }  } AND = { check_variable = { rhl_lt_stage < 3 }  } }  }
-			rhl_lt_part2_visible = { check_variable = { rhl_lt_stage = 3 }  }
-			rhl_lt_part3_visible = { check_variable = { rhl_lt_stage > 3 }  }
-			rhl_lt_eta_visible = { has_country_flag = rhl_lt_ready  }
-			rhl_lt_stat_visible = { has_country_flag = rhl_lt_ready  }
-			rhl_lt_issue_visible = { NOT = { AND = { has_country_flag = rhl_lt_ready  } }  }
-			rhl_lt_issuecode_visible = { NOT = { AND = { has_country_flag = rhl_lt_ready  } }  }
-			rhl_lt_sel0_visible = { OR = { AND = { OR = { AND = { NOT = { AND = { has_variable = rhl_lt_tab  } }  } AND = { check_variable = { rhl_lt_tab = 0 }  } }  } AND = { check_variable = { rhl_lt_tab = 7 }  } }  }
-			rhl_lt_sel1_visible = { OR = { AND = { check_variable = { rhl_lt_tab = 1 }  } AND = { check_variable = { rhl_lt_tab = 4 }  } }  }
-			rhl_lt_sel2_visible = { OR = { AND = { check_variable = { rhl_lt_tab = 2 }  } AND = { check_variable = { rhl_lt_tab = 5 }  } }  }
-			rhl_lt_sel3_visible = { OR = { AND = { check_variable = { rhl_lt_tab = 3 }  } AND = { check_variable = { rhl_lt_tab = 8 }  } }  }
+			rhl_lt_part1_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } OR = { AND = { NOT = { AND = { has_country_flag = rhl_lt_ready  } }  } AND = { check_variable = { rhl_lt_stage < 3 }  } }  }
+			rhl_lt_part2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_stage = 3 }  }
+			rhl_lt_part3_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_stage > 3 }  }
+			rhl_lt_eta_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } has_country_flag = rhl_lt_ready  }
+			rhl_lt_stat_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } has_country_flag = rhl_lt_ready  }
+			rhl_lt_issue_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { has_country_flag = rhl_lt_ready  } }  }
+			rhl_lt_issuecode_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { has_country_flag = rhl_lt_ready  } }  }
+			rhl_lt_goal_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_used_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_flightline_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_tab0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_sel0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } OR = { AND = { OR = { AND = { NOT = { AND = { has_variable = rhl_lt_tab  } }  } AND = { check_variable = { rhl_lt_tab = 0 }  } }  } AND = { check_variable = { rhl_lt_tab = 7 }  } }  }
+			rhl_lt_nav0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_tab1_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_sel1_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } OR = { AND = { check_variable = { rhl_lt_tab = 1 }  } AND = { check_variable = { rhl_lt_tab = 4 }  } }  }
+			rhl_lt_nav1_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_tab2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_sel2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } OR = { AND = { check_variable = { rhl_lt_tab = 2 }  } AND = { check_variable = { rhl_lt_tab = 5 }  } }  }
+			rhl_lt_nav2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_tab3_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
+			rhl_lt_sel3_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } OR = { AND = { check_variable = { rhl_lt_tab = 3 }  } AND = { check_variable = { rhl_lt_tab = 8 }  } }  }
+			rhl_lt_nav3_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
 			rhl_lt_charter_visible = { OR = { AND = { NOT = { AND = { has_variable = rhl_lt_tab  } }  } AND = { check_variable = { rhl_lt_tab = 0 }  } } NOT = { AND = { has_country_flag = rhl_lt_ready  } } NOT = { AND = { rhl_lt_legacy = yes  } }  }
 			rhl_lt_charter_label_visible = { OR = { AND = { NOT = { AND = { has_variable = rhl_lt_tab  } }  } AND = { check_variable = { rhl_lt_tab = 0 }  } } NOT = { AND = { has_country_flag = rhl_lt_ready  } } NOT = { AND = { rhl_lt_legacy = yes  } }  }
 			rhl_lt_legacy_visible = { OR = { AND = { NOT = { AND = { has_variable = rhl_lt_tab  } }  } AND = { check_variable = { rhl_lt_tab = 0 }  } } NOT = { AND = { has_country_flag = rhl_lt_ready  } } rhl_lt_legacy = yes  }
@@ -2940,18 +3219,37 @@ scripted_gui = {
 			rhl_lt_mgback_visible = { check_variable = { rhl_lt_tab = 6 }  }
 			rhl_lt_mgback_label_visible = { check_variable = { rhl_lt_tab = 6 }  }
 			rhl_lt_id_sheet_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_desk0_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_nav0_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_desk1_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_nav1_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_desk2_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_cur_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_nav2_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_desk3_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_nav3_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_id_dept0_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_onduty0_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_mark00_visible = { check_variable = { rhl_lt_tab = 2 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  } AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  } }  }
+			rhl_lt_id_mark01_visible = { check_variable = { rhl_lt_tab = 2 } OR = { AND = { check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  } AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  }
 			rhl_lt_id_dept1_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_onduty1_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_mark10_visible = { check_variable = { rhl_lt_tab = 2 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse  } AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  } }  }
+			rhl_lt_id_mark11_visible = { check_variable = { rhl_lt_tab = 2 } OR = { AND = { check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse  } AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  }
 			rhl_lt_id_dept2_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_onduty2_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_mark20_visible = { check_variable = { rhl_lt_tab = 2 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_analyst = 1 } has_character = CLB_Dorothy  } AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  } }  }
+			rhl_lt_id_mark21_visible = { check_variable = { rhl_lt_tab = 2 } OR = { AND = { check_variable = { rhl_lt_analyst = 1 } has_character = CLB_Dorothy  } AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  }
+			rhl_lt_id_duty_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_id_selection_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } }  }
 			rhl_lt_id_all0_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_person0_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_id_all0active_visible = { check_variable = { rhl_lt_tab = 2 } check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  }
 			rhl_lt_id_all0tag_visible = { check_variable = { rhl_lt_tab = 2 }  }
-			rhl_lt_id_quick0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } }  }
-			rhl_lt_quick0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } }  }
-			rhl_lt_id_quick0active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } } check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  }
-			rhl_lt_id_quick0tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } }  }
+			rhl_lt_id_quick0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  } }  }
+			rhl_lt_quick0_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  } }  }
+			rhl_lt_id_quick0active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  } } check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  }
+			rhl_lt_id_quick0tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_chief = 2 } has_character = CLB_Saria  } AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } }  } }  }
 			rhl_lt_choice0_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 0 }  }
 			rhl_lt_hire0_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 0 }  }
 			rhl_lt_hire0_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 0 }  }
@@ -2976,10 +3274,10 @@ scripted_gui = {
 			rhl_lt_person2_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_id_all2active_visible = { check_variable = { rhl_lt_tab = 2 } check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse  }
 			rhl_lt_id_all2tag_visible = { check_variable = { rhl_lt_tab = 2 }  }
-			rhl_lt_id_quick2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } }  }
-			rhl_lt_quick2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } }  }
-			rhl_lt_id_quick2active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } } check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse  }
-			rhl_lt_id_quick2tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } }  }
+			rhl_lt_id_quick2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  } }  }
+			rhl_lt_quick2_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  } }  }
+			rhl_lt_id_quick2active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  } } check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse  }
+			rhl_lt_id_quick2tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand  } AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } }  } }  }
 			rhl_lt_choice2_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 2 }  }
 			rhl_lt_hire2_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 2 }  }
 			rhl_lt_hire2_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 2 }  }
@@ -3004,10 +3302,10 @@ scripted_gui = {
 			rhl_lt_person4_visible = { check_variable = { rhl_lt_tab = 2 }  }
 			rhl_lt_id_all4active_visible = { check_variable = { rhl_lt_tab = 2 } check_variable = { rhl_lt_analyst = 1 } has_character = CLB_Dorothy  }
 			rhl_lt_id_all4tag_visible = { check_variable = { rhl_lt_tab = 2 }  }
-			rhl_lt_id_quick4_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  }
-			rhl_lt_quick4_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  }
-			rhl_lt_id_quick4active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } } check_variable = { rhl_lt_analyst = 1 } has_character = CLB_Dorothy  }
-			rhl_lt_id_quick4tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  }
+			rhl_lt_id_quick4_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  } }  }
+			rhl_lt_quick4_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  } }  }
+			rhl_lt_id_quick4active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  } } check_variable = { rhl_lt_analyst = 1 } has_character = CLB_Dorothy  }
+			rhl_lt_id_quick4tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } }  } }  }
 			rhl_lt_choice4_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 4 }  }
 			rhl_lt_hire4_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 4 }  }
 			rhl_lt_hire4_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 4 }  }
@@ -3028,6 +3326,34 @@ scripted_gui = {
 			rhl_lt_skill5_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 5 }  }
 			rhl_lt_skill5_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 5 }  }
 			rhl_lt_roleinfo5_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 5 }  }
+			rhl_lt_id_all6_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_person6_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_all6active_visible = { check_variable = { rhl_lt_tab = 2 } check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  }
+			rhl_lt_id_all6tag_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_quick6_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  }
+			rhl_lt_quick6_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  }
+			rhl_lt_id_quick6active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  }
+			rhl_lt_id_quick6tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  }
+			rhl_lt_choice6_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_hire6_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_hire6_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_skill6_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_skill6_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_roleinfo6_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 6 }  }
+			rhl_lt_id_all7_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_person7_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_all7active_visible = { check_variable = { rhl_lt_tab = 2 } check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  }
+			rhl_lt_id_all7tag_visible = { check_variable = { rhl_lt_tab = 2 }  }
+			rhl_lt_id_quick7_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  }
+			rhl_lt_quick7_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  }
+			rhl_lt_id_quick7active_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  }
+			rhl_lt_id_quick7tag_visible = { NOT = { AND = { check_variable = { rhl_lt_tab = 2 }  } } check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  }
+			rhl_lt_choice7_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
+			rhl_lt_hire7_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
+			rhl_lt_hire7_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
+			rhl_lt_skill7_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
+			rhl_lt_skill7_label_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
+			rhl_lt_roleinfo7_visible = { check_variable = { rhl_lt_tab = 5 } check_variable = { rhl_lt_person = 7 }  }
 			rhl_lt_crewback_visible = { check_variable = { rhl_lt_tab = 5 }  }
 			rhl_lt_crewback_label_visible = { check_variable = { rhl_lt_tab = 5 }  }
 			rhl_lt_archive_visible = { check_variable = { rhl_lt_tab = 3 }  }
@@ -3089,6 +3415,10 @@ scripted_gui = {
 			rhl_lt_resume_click_enabled = { rhl_lt_resume = yes  }
 			rhl_lt_nightshift_click_enabled = { check_variable = { rhl_lt_days > 7 } has_political_power > 24  }
 			rhl_lt_boost_click_enabled = { check_variable = { rhl_lt_days > 7 } has_political_power > 14  }
+			rhl_lt_desk0_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_desk1_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_desk2_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_desk3_click_enabled = { has_country_flag = rhl_lt_ready  }
 			rhl_lt_person0_click_enabled = { has_country_flag = rhl_lt_ready  }
 			rhl_lt_quick0_click_enabled = { has_country_flag = rhl_lt_ready  }
 			rhl_lt_hire0_click_enabled = { has_character = CLB_Kristen_Wright NOT = { AND = { check_variable = { rhl_lt_chief = 1 } has_character = CLB_Kristen_Wright  } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 }  }
@@ -3113,6 +3443,14 @@ scripted_gui = {
 			rhl_lt_quick5_click_enabled = { has_country_flag = rhl_lt_ready  }
 			rhl_lt_hire5_click_enabled = { always = yes NOT = { AND = { check_variable = { rhl_lt_analyst = 2 } always = yes  } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 }  }
 			rhl_lt_skill5_click_enabled = { check_variable = { rhl_lt_analyst = 2 } always = yes check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_intel = 0 } check_variable = { rhl_lt_lab = 0 }  }
+			rhl_lt_person6_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_quick6_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_hire6_click_enabled = { has_character = CLB_Nasti NOT = { AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti  } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 }  }
+			rhl_lt_skill6_click_enabled = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_ring = 6 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_tested = 0 } check_variable = { rhl_lt_hover = 0 }  }
+			rhl_lt_person7_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_quick7_click_enabled = { has_country_flag = rhl_lt_ready  }
+			rhl_lt_hire7_click_enabled = { has_character = CLB_Justin_Fitzroy NOT = { AND = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy  } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 }  }
+			rhl_lt_skill7_click_enabled = { check_variable = { rhl_lt_chief = 3 } has_character = CLB_Justin_Fitzroy check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_flight = 0 } OR = { AND = { check_variable = { rhl_lt_stage = 3 }  } AND = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_end = 0 }  } } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_spare = 0 } check_variable = { rhl_lt_verify = 0 } has_political_power > 14  }
 			rhl_lt_newer_click_enabled = { check_variable = { rhl_lt_offset > 0 }  }
 			rhl_lt_older_click_enabled = { check_variable = { rhl_lt_more > 3 }  }
 		}
