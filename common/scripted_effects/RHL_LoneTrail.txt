@@ -608,6 +608,7 @@ rhl_lt_resolve_trial = {
 		limit = {
 			check_variable = { RHL_r_last_outcome > 3 }
 		}
+		rhl_lt_show_launch = yes
 		add_to_variable = { rhl_lt_trial = 1 }
 		set_variable = { rhl_lt_retry = 0 }
 		set_variable = { RHL_rocket_failures = 0 }
@@ -896,7 +897,15 @@ rhl_lt_return = {
 	}
 }
 
+rhl_lt_show_launch = {
+	if = {
+		limit = { is_ai = no original_tag = RHL }
+		country_event = { id = rhllt.2 }
+	}
+}
+
 rhl_lt_pass = {
+	rhl_lt_show_launch = yes
 	rhl_lt_mark4 = yes
 	set_variable = { rhl_lt_stage = 5 }
 	set_variable = { rhl_lt_flight = 5 }
