@@ -1,0 +1,257 @@
+scripted_gui = {
+	YAN_nr_dock = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "YAN_nr_dock_window"
+		ai_enabled = { always = no }
+		visible = { tag = YAN is_ai = no NOT = { has_country_flag = YAN_nr_open } }
+		effects = {
+			YAN_nr_open_tab_click = {
+				YAN_nr_begin = yes
+			}
+		}
+	}
+	YAN_nr_book = {
+		context_type = player_context
+		window_name = "YAN_nr_book_window"
+		ai_enabled = { always = no }
+		visible = { tag = YAN is_ai = no has_country_flag = YAN_nr_open }
+		effects = {
+			YAN_nr_catalog_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+					set_country_flag = YAN_nr_index
+				}
+			}
+			YAN_nr_return_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index }
+					clr_country_flag = YAN_nr_index
+				}
+			}
+			YAN_nr_conceal_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+					set_country_flag = YAN_nr_hidden
+				}
+			}
+			YAN_nr_reveal_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_hidden }
+					clr_country_flag = YAN_nr_hidden
+				}
+			}
+			YAN_nr_silence_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_muted } }
+					set_country_flag = YAN_nr_muted
+				}
+			}
+			YAN_nr_unmute_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_muted }
+					clr_country_flag = YAN_nr_muted
+				}
+			}
+			YAN_nr_exit_click = {
+				YAN_nr_close = yes
+			}
+			YAN_nr_read_on_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 6 } } NOT = { check_variable = { YAN_nr_page = 14 } } }
+					YAN_nr_forward = yes
+				}
+			}
+			YAN_nr_replay_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { has_country_flag = YAN_nr_muted } }
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_prev_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 1 } } }
+					YAN_nr_back = yes
+				}
+			}
+			YAN_nr_next_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 6 } } NOT = { check_variable = { YAN_nr_page = 14 } } }
+					YAN_nr_forward = yes
+				}
+			}
+			YAN_nr_finish_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } }
+					YAN_nr_close = yes
+				}
+			}
+			YAN_nr_dispatch_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } NOT = { has_political_power < 25 } }
+					YAN_nr_dispatch = yes
+				}
+			}
+			YAN_nr_wait_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+					YAN_nr_wait = yes
+				}
+			}
+			YAN_nr_reply_6_0_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+					set_variable = { YAN_nr_reply_6 = 1 }
+					YAN_nr_forward = yes
+				}
+			}
+			YAN_nr_reply_6_1_click = {
+				if = {
+					limit = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+					set_variable = { YAN_nr_reply_6 = 2 }
+					YAN_nr_forward = yes
+				}
+			}
+			YAN_nr_jump_1_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_1 }
+					set_variable = { YAN_nr_page = 1 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_jump_2_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_2 }
+					set_variable = { YAN_nr_page = 3 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_jump_3_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_3 }
+					set_variable = { YAN_nr_page = 5 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_jump_4_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_4 }
+					set_variable = { YAN_nr_page = 8 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_jump_5_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_5 }
+					set_variable = { YAN_nr_page = 10 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+			YAN_nr_jump_6_click = {
+				if = {
+					limit = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_6 }
+					set_variable = { YAN_nr_page = 12 }
+					clr_country_flag = YAN_nr_index
+					clr_country_flag = YAN_nr_hidden
+					YAN_nr_play = yes
+				}
+			}
+		}
+		triggers = {
+			YAN_nr_chapter_visible = { NOT = { has_country_flag = YAN_nr_index } }
+			YAN_nr_bg_river_visible = { OR = { AND = { check_variable = { YAN_nr_page > 0 } check_variable = { YAN_nr_page < 5 } } AND = { check_variable = { YAN_nr_page > 9 } check_variable = { YAN_nr_page < 12 } } } }
+			YAN_nr_bg_pier_visible = { OR = { AND = { check_variable = { YAN_nr_page > 4 } check_variable = { YAN_nr_page < 10 } } AND = { check_variable = { YAN_nr_page > 11 } check_variable = { YAN_nr_page < 15 } } } }
+			YAN_nr_solo_left_visible = { OR = { AND = { check_variable = { YAN_nr_page > 2 } check_variable = { YAN_nr_page < 5 } } AND = { check_variable = { YAN_nr_page > 9 } check_variable = { YAN_nr_page < 12 } } } }
+			YAN_nr_solo_right_visible = { OR = { check_variable = { YAN_nr_page = 5 } check_variable = { YAN_nr_page = 7 } } }
+			YAN_nr_left_left_visible = { AND = { check_variable = { YAN_nr_page > 7 } check_variable = { YAN_nr_page < 10 } } }
+			YAN_nr_right_right_visible = { AND = { check_variable = { YAN_nr_page > 7 } check_variable = { YAN_nr_page < 10 } } }
+			YAN_nr_aside_right_visible = { check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_catalog_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_return_visible = { has_country_flag = YAN_nr_index }
+			YAN_nr_conceal_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_reveal_visible = { has_country_flag = YAN_nr_hidden }
+			YAN_nr_silence_visible = { NOT = { has_country_flag = YAN_nr_muted } }
+			YAN_nr_unmute_visible = { has_country_flag = YAN_nr_muted }
+			YAN_nr_box_visible = { NOT = { has_country_flag = YAN_nr_hidden } NOT = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 6 } } NOT = { check_variable = { YAN_nr_page = 14 } } } }
+			YAN_nr_read_on_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 6 } } NOT = { check_variable = { YAN_nr_page = 14 } } }
+			YAN_nr_speaker_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_who_0_visible = { NOT = { has_country_flag = YAN_nr_hidden } OR = { AND = { check_variable = { YAN_nr_page > 0 } check_variable = { YAN_nr_page < 3 } } AND = { check_variable = { YAN_nr_page > 11 } check_variable = { YAN_nr_page < 14 } } } }
+			YAN_nr_who_1_visible = { NOT = { has_country_flag = YAN_nr_hidden } OR = { AND = { check_variable = { YAN_nr_page > 2 } check_variable = { YAN_nr_page < 5 } } check_variable = { YAN_nr_page = 8 } AND = { check_variable = { YAN_nr_page > 9 } check_variable = { YAN_nr_page < 12 } } } }
+			YAN_nr_who_2_visible = { NOT = { has_country_flag = YAN_nr_hidden } OR = { AND = { check_variable = { YAN_nr_page > 4 } check_variable = { YAN_nr_page < 8 } } check_variable = { YAN_nr_page = 9 } } }
+			YAN_nr_who_3_visible = { NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } }
+			YAN_nr_body_visible = { NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 14 } } }
+			YAN_nr_settle_ask_visible = { NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_settle_paid_visible = { NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } has_country_flag = YAN_nr_paid }
+			YAN_nr_settle_free_visible = { NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } has_country_flag = YAN_nr_free }
+			YAN_nr_point_0_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_0_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 0 } check_variable = { YAN_nr_page < 3 } } }
+			YAN_nr_point_1_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_1_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 2 } check_variable = { YAN_nr_page < 5 } } }
+			YAN_nr_point_2_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_2_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 4 } check_variable = { YAN_nr_page < 8 } } }
+			YAN_nr_point_3_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_3_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 7 } check_variable = { YAN_nr_page < 10 } } }
+			YAN_nr_point_4_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_4_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 9 } check_variable = { YAN_nr_page < 12 } } }
+			YAN_nr_point_5_visible = { NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_lit_5_visible = { NOT = { has_country_flag = YAN_nr_hidden } AND = { check_variable = { YAN_nr_page > 11 } check_variable = { YAN_nr_page < 15 } } }
+			YAN_nr_num_visible = { NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 14 } } }
+			YAN_nr_archive_visible = { NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } }
+			YAN_nr_replay_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_replay_click_enabled = { NOT = { has_country_flag = YAN_nr_muted } }
+			YAN_nr_prev_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } }
+			YAN_nr_prev_click_enabled = { NOT = { check_variable = { YAN_nr_page = 1 } } }
+			YAN_nr_next_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } NOT = { check_variable = { YAN_nr_page = 6 } } NOT = { check_variable = { YAN_nr_page = 14 } } }
+			YAN_nr_finish_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } }
+			YAN_nr_decision_bg_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_prompt_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_dispatch_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_dispatch_click_enabled = { NOT = { has_political_power < 25 } }
+			YAN_nr_dispatch_label_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } NOT = { has_political_power < 25 } }
+			YAN_nr_insufficient_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } NOT = { NOT = { has_political_power < 25 } } }
+			YAN_nr_wait_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_wait_label_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_confirm_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+			YAN_nr_options_0_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } always = no }
+			YAN_nr_choose_0_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } always = no }
+			YAN_nr_note_0_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } always = no }
+			YAN_nr_options_198_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_choose_198_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_note_198_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_reply_6_0_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_reply_6_0_label_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_reply_6_1_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_reply_6_1_label_visible = { NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 6 } }
+			YAN_nr_index_panel_visible = { has_country_flag = YAN_nr_index }
+			YAN_nr_index_title_visible = { has_country_flag = YAN_nr_index }
+			YAN_nr_jump_1_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_1 }
+			YAN_nr_row_0_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_1 }
+			YAN_nr_lock_0_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_1 } }
+			YAN_nr_jump_2_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_2 }
+			YAN_nr_row_1_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_2 }
+			YAN_nr_lock_1_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_2 } }
+			YAN_nr_jump_3_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_3 }
+			YAN_nr_row_2_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_3 }
+			YAN_nr_lock_2_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_3 } }
+			YAN_nr_jump_4_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_4 }
+			YAN_nr_row_3_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_4 }
+			YAN_nr_lock_3_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_4 } }
+			YAN_nr_jump_5_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_5 }
+			YAN_nr_row_4_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_5 }
+			YAN_nr_lock_4_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_5 } }
+			YAN_nr_jump_6_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_6 }
+			YAN_nr_row_5_visible = { has_country_flag = YAN_nr_index has_country_flag = YAN_nr_read_6 }
+			YAN_nr_lock_5_visible = { has_country_flag = YAN_nr_index NOT = { has_country_flag = YAN_nr_read_6 } }
+		}
+	}
+}

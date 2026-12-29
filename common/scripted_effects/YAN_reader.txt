@@ -1,0 +1,81 @@
+YAN_nr_play = {
+	if = {
+		limit = { NOT = { has_country_flag = YAN_nr_muted } }
+		if = {
+			limit = { OR = { check_variable = { YAN_nr_page = 1 } check_variable = { YAN_nr_page = 5 } check_variable = { YAN_nr_page = 10 } check_variable = { YAN_nr_page = 12 } check_variable = { YAN_nr_page = 14 } } }
+			scoped_sound_effect = click_ok
+		}
+		else_if = {
+			limit = { OR = { AND = { check_variable = { YAN_nr_page > 1 } check_variable = { YAN_nr_page < 5 } } AND = { check_variable = { YAN_nr_page > 5 } check_variable = { YAN_nr_page < 10 } } check_variable = { YAN_nr_page = 11 } check_variable = { YAN_nr_page = 13 } } }
+			scoped_sound_effect = click_default
+		}
+	}
+}
+
+YAN_nr_begin = {
+	set_country_flag = YAN_nr_open
+	clr_country_flag = YAN_nr_index
+	clr_country_flag = YAN_nr_hidden
+	if = {
+		limit = { OR = { NOT = { has_variable = YAN_nr_page } check_variable = { YAN_nr_page < 1 } check_variable = { YAN_nr_page > 14 } } }
+		set_variable = { YAN_nr_page = 1 }
+	}
+	set_country_flag = YAN_nr_read_1
+	YAN_nr_play = yes
+}
+
+YAN_nr_close = {
+	clr_country_flag = YAN_nr_open
+	clr_country_flag = YAN_nr_index
+	clr_country_flag = YAN_nr_hidden
+}
+
+YAN_nr_forward = {
+	add_to_variable = { YAN_nr_page = 1 }
+	if = {
+		limit = { check_variable = { YAN_nr_page = 1 } }
+		set_country_flag = YAN_nr_read_1
+	}
+	if = {
+		limit = { check_variable = { YAN_nr_page = 3 } }
+		set_country_flag = YAN_nr_read_2
+	}
+	if = {
+		limit = { check_variable = { YAN_nr_page = 5 } }
+		set_country_flag = YAN_nr_read_3
+	}
+	if = {
+		limit = { check_variable = { YAN_nr_page = 8 } }
+		set_country_flag = YAN_nr_read_4
+	}
+	if = {
+		limit = { check_variable = { YAN_nr_page = 10 } }
+		set_country_flag = YAN_nr_read_5
+	}
+	if = {
+		limit = { check_variable = { YAN_nr_page = 12 } }
+		set_country_flag = YAN_nr_read_6
+	}
+	YAN_nr_play = yes
+}
+
+YAN_nr_back = {
+	subtract_from_variable = { YAN_nr_page = 1 }
+	YAN_nr_play = yes
+}
+
+YAN_nr_dispatch = {
+	if = {
+		limit = { tag = YAN is_ai = no has_country_flag = YAN_nr_open NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } NOT = { has_political_power < 25 } }
+		set_country_flag = YAN_nr_paid
+		add_political_power = -25
+		add_stability = 0.01
+	}
+}
+
+YAN_nr_wait = {
+	if = {
+		limit = { tag = YAN is_ai = no has_country_flag = YAN_nr_open NOT = { has_country_flag = YAN_nr_index } NOT = { has_country_flag = YAN_nr_hidden } check_variable = { YAN_nr_page = 14 } NOT = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } }
+		set_country_flag = YAN_nr_free
+	}
+}
