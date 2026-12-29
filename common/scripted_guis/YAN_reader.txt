@@ -1,0 +1,238 @@
+scripted_gui = {
+  ys_yan_reader_dock = {
+    context_type = player_context
+    parent_window_token = top_bar
+    window_name = "ys_yan_reader_dock_window"
+    ai_enabled = { always = no }
+    visible = { tag = YAN is_ai = no NOT = { has_country_flag = ys_yan_reader_book } }
+    effects = {
+      ys_yan_reader_dock_start_click = { set_country_flag = ys_yan_reader_book set_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden if = { limit = { NOT = { has_country_flag = ys_yan_reader_c_afst1_started } NOT = { has_country_flag = ys_yan_reader_c_afst1_done } } if = { limit = { OR = { has_country_flag = YAN_nr_paid has_country_flag = YAN_nr_free } } set_country_flag = ys_yan_reader_c_afst1_done set_variable = { ys_yan_reader_c_afst1_page = 1 } } else_if = { limit = { has_variable = YAN_nr_page check_variable = { YAN_nr_page > 1 } } set_country_flag = ys_yan_reader_c_afst1_started set_variable = { ys_yan_reader_c_afst1_page = YAN_nr_page } } } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_index } check_variable = { ys_yan_reader_index > 1 } check_variable = { ys_yan_reader_index < 1 } } } set_variable = { ys_yan_reader_index = 1 } } }
+    }
+  }
+  ys_yan_reader_c_afst1 = {
+    context_type = player_context
+    window_name = "ys_yan_reader_c_afst1_window"
+    ai_enabled = { always = no }
+    visible = { tag = YAN is_ai = no has_country_flag = ys_yan_reader_book NOT = { has_country_flag = ys_yan_reader_catalog } check_variable = { ys_yan_reader_current = 1 } }
+    effects = {
+      ys_yan_reader_c_afst1_list_click = { set_country_flag = ys_yan_reader_book set_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_afst1_hide_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } } set_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_afst1_show_click = { if = { limit = { has_country_flag = ys_yan_reader_hidden } clr_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_afst1_audio_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_silent } } set_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_afst1_mute_click = { if = { limit = { has_country_flag = ys_yan_reader_silent } clr_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_afst1_exit_click = { clr_country_flag = ys_yan_reader_book clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_afst1_read_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } } ys_yan_reader_c_afst1_next = yes } }
+      ys_yan_reader_c_afst1_prev_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page > 1 } } ys_yan_reader_c_afst1_back = yes } }
+      ys_yan_reader_c_afst1_next_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } NOT = { check_variable = { ys_yan_reader_c_afst1_page = 347 } } } ys_yan_reader_c_afst1_next = yes } }
+      ys_yan_reader_c_afst1_finish_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } check_variable = { ys_yan_reader_c_afst1_page = 347 } } ys_yan_reader_c_afst1_finish = yes } }
+      ys_yan_reader_c_afst1_choice_234_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } } set_variable = { ys_yan_reader_c_afst1_choice_234 = 1 } set_variable = { ys_yan_reader_c_afst1_page = 235 }  } }
+      ys_yan_reader_c_afst1_choice_234_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } } set_variable = { ys_yan_reader_c_afst1_choice_234 = 2 } set_variable = { ys_yan_reader_c_afst1_page = 235 }  } }
+      ys_yan_reader_c_afst1_choice_234_2_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } } set_variable = { ys_yan_reader_c_afst1_choice_234 = 3 } set_variable = { ys_yan_reader_c_afst1_page = 235 }  } }
+      ys_yan_reader_c_afst1_choice_236_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } } set_variable = { ys_yan_reader_c_afst1_choice_236 = 1 } set_variable = { ys_yan_reader_c_afst1_page = 237 }  } }
+      ys_yan_reader_c_afst1_choice_236_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } } set_variable = { ys_yan_reader_c_afst1_choice_236 = 2 } set_variable = { ys_yan_reader_c_afst1_page = 237 }  } }
+      ys_yan_reader_c_afst1_choice_236_2_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } } set_variable = { ys_yan_reader_c_afst1_choice_236 = 3 } set_variable = { ys_yan_reader_c_afst1_page = 237 }  } }
+      ys_yan_reader_c_afst1_choice_239_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } } set_variable = { ys_yan_reader_c_afst1_choice_239 = 1 } set_variable = { ys_yan_reader_c_afst1_page = 240 }  } }
+      ys_yan_reader_c_afst1_choice_239_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } } set_variable = { ys_yan_reader_c_afst1_choice_239 = 2 } set_variable = { ys_yan_reader_c_afst1_page = 240 }  } }
+      ys_yan_reader_c_afst1_choice_239_2_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } } set_variable = { ys_yan_reader_c_afst1_choice_239 = 3 } set_variable = { ys_yan_reader_c_afst1_page = 240 }  } }
+      ys_yan_reader_c_afst1_choice_243_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } } set_variable = { ys_yan_reader_c_afst1_choice_243 = 1 } set_variable = { ys_yan_reader_c_afst1_page = 244 }  } }
+      ys_yan_reader_c_afst1_choice_243_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } } set_variable = { ys_yan_reader_c_afst1_choice_243 = 2 } set_variable = { ys_yan_reader_c_afst1_page = 244 }  } }
+      ys_yan_reader_c_afst1_choice_243_2_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } } set_variable = { ys_yan_reader_c_afst1_choice_243 = 3 } set_variable = { ys_yan_reader_c_afst1_page = 244 }  } }
+      ys_yan_reader_c_afst1_choice_334_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } } set_variable = { ys_yan_reader_c_afst1_choice_334 = 1 } set_variable = { ys_yan_reader_c_afst1_page = 335 }  } }
+      ys_yan_reader_c_afst1_choice_334_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } } set_variable = { ys_yan_reader_c_afst1_choice_334 = 2 } set_variable = { ys_yan_reader_c_afst1_page = 335 }  } }
+      ys_yan_reader_c_afst1_choice_334_2_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } } set_variable = { ys_yan_reader_c_afst1_choice_334 = 3 } set_variable = { ys_yan_reader_c_afst1_page = 335 }  } }
+      ys_yan_reader_c_afst1_choice_347_0_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } NOT = { has_country_flag = ys_yan_reader_c_afst1_done } NOT = { has_political_power < 25  } } set_country_flag = YAN_nr_paid add_political_power = -25 add_stability = 0.01 ys_yan_reader_c_afst1_finish = yes } }
+      ys_yan_reader_c_afst1_choice_347_1_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } } set_country_flag = YAN_nr_free ys_yan_reader_c_afst1_finish = yes } }
+    }
+    triggers = {
+      ys_yan_reader_c_afst1_layer1_0_visible = { check_variable = { ys_yan_reader_c_afst1_page = 1 } }
+      ys_yan_reader_c_afst1_layer2_0_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 1 } check_variable = { ys_yan_reader_c_afst1_page < 15 } } }
+      ys_yan_reader_c_afst1_layer15_0_visible = { check_variable = { ys_yan_reader_c_afst1_page = 15 } }
+      ys_yan_reader_c_afst1_layer16_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 15 } check_variable = { ys_yan_reader_c_afst1_page < 24 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 97 } check_variable = { ys_yan_reader_c_afst1_page < 128 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 326 } check_variable = { ys_yan_reader_c_afst1_page < 341 } } } }
+      ys_yan_reader_c_afst1_layer24_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 23 } check_variable = { ys_yan_reader_c_afst1_page < 60 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 293 } check_variable = { ys_yan_reader_c_afst1_page < 302 } } } }
+      ys_yan_reader_c_afst1_layer60_0_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 59 } check_variable = { ys_yan_reader_c_afst1_page < 71 } } }
+      ys_yan_reader_c_afst1_layer71_0_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 70 } check_variable = { ys_yan_reader_c_afst1_page < 98 } } }
+      ys_yan_reader_c_afst1_layer128_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 127 } check_variable = { ys_yan_reader_c_afst1_page < 143 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 301 } check_variable = { ys_yan_reader_c_afst1_page < 309 } } } }
+      ys_yan_reader_c_afst1_layer143_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 142 } check_variable = { ys_yan_reader_c_afst1_page < 190 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 247 } check_variable = { ys_yan_reader_c_afst1_page < 279 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 285 } check_variable = { ys_yan_reader_c_afst1_page < 294 } } } }
+      ys_yan_reader_c_afst1_layer190_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 189 } check_variable = { ys_yan_reader_c_afst1_page < 233 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 278 } check_variable = { ys_yan_reader_c_afst1_page < 286 } } } }
+      ys_yan_reader_c_afst1_layer233_0_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 232 } check_variable = { ys_yan_reader_c_afst1_page < 248 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 308 } check_variable = { ys_yan_reader_c_afst1_page < 327 } } } }
+      ys_yan_reader_c_afst1_layer341_0_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 340 } check_variable = { ys_yan_reader_c_afst1_page < 348 } } }
+      ys_yan_reader_c_afst1_layer49_1_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 48 } check_variable = { ys_yan_reader_c_afst1_page < 57 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 336 } check_variable = { ys_yan_reader_c_afst1_page < 341 } } } }
+      ys_yan_reader_c_afst1_layer61_1_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 60 } check_variable = { ys_yan_reader_c_afst1_page < 103 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 103 } check_variable = { ys_yan_reader_c_afst1_page < 110 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 127 } check_variable = { ys_yan_reader_c_afst1_page < 143 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 151 } check_variable = { ys_yan_reader_c_afst1_page < 178 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 247 } check_variable = { ys_yan_reader_c_afst1_page < 279 } } } }
+      ys_yan_reader_c_afst1_layer103_1_visible = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 103 } AND = { check_variable = { ys_yan_reader_c_afst1_page > 109 } check_variable = { ys_yan_reader_c_afst1_page < 128 } } } }
+      ys_yan_reader_c_afst1_layer178_1_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 177 } check_variable = { ys_yan_reader_c_afst1_page < 190 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 285 } check_variable = { ys_yan_reader_c_afst1_page < 294 } } } }
+      ys_yan_reader_c_afst1_layer190_1_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 189 } check_variable = { ys_yan_reader_c_afst1_page < 233 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 278 } check_variable = { ys_yan_reader_c_afst1_page < 286 } } } }
+      ys_yan_reader_c_afst1_layer234_1_visible = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } AND = { check_variable = { ys_yan_reader_c_afst1_page > 242 } check_variable = { ys_yan_reader_c_afst1_page < 248 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 326 } check_variable = { ys_yan_reader_c_afst1_page < 337 } } } }
+      ys_yan_reader_c_afst1_layer49_2_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 48 } check_variable = { ys_yan_reader_c_afst1_page < 57 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 60 } check_variable = { ys_yan_reader_c_afst1_page < 98 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 127 } check_variable = { ys_yan_reader_c_afst1_page < 143 } } } }
+      ys_yan_reader_c_afst1_layer98_2_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 97 } check_variable = { ys_yan_reader_c_afst1_page < 128 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 326 } check_variable = { ys_yan_reader_c_afst1_page < 341 } } } }
+      ys_yan_reader_c_afst1_layer152_2_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 151 } check_variable = { ys_yan_reader_c_afst1_page < 178 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 247 } check_variable = { ys_yan_reader_c_afst1_page < 279 } } } }
+      ys_yan_reader_c_afst1_layer178_2_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 177 } check_variable = { ys_yan_reader_c_afst1_page < 190 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 285 } check_variable = { ys_yan_reader_c_afst1_page < 294 } } } }
+      ys_yan_reader_c_afst1_layer190_2_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 189 } check_variable = { ys_yan_reader_c_afst1_page < 233 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 278 } check_variable = { ys_yan_reader_c_afst1_page < 286 } } } }
+      ys_yan_reader_c_afst1_layer244_2_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 243 } check_variable = { ys_yan_reader_c_afst1_page < 248 } } }
+      ys_yan_reader_c_afst1_layer24_3_visible = { OR = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 23 } check_variable = { ys_yan_reader_c_afst1_page < 49 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 56 } check_variable = { ys_yan_reader_c_afst1_page < 60 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 293 } check_variable = { ys_yan_reader_c_afst1_page < 302 } } } }
+      ys_yan_reader_c_afst1_layer60_3_visible = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 60 } AND = { check_variable = { ys_yan_reader_c_afst1_page > 308 } check_variable = { ys_yan_reader_c_afst1_page < 327 } } } }
+      ys_yan_reader_c_afst1_layer144_3_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 143 } check_variable = { ys_yan_reader_c_afst1_page < 152 } } }
+      ys_yan_reader_c_afst1_layer235_3_visible = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 235 } AND = { check_variable = { ys_yan_reader_c_afst1_page > 236 } check_variable = { ys_yan_reader_c_afst1_page < 239 } } AND = { check_variable = { ys_yan_reader_c_afst1_page > 239 } check_variable = { ys_yan_reader_c_afst1_page < 243 } } } }
+      ys_yan_reader_c_afst1_layer302_3_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 301 } check_variable = { ys_yan_reader_c_afst1_page < 309 } } }
+      ys_yan_reader_c_afst1_layer341_3_visible = { AND = { check_variable = { ys_yan_reader_c_afst1_page > 340 } check_variable = { ys_yan_reader_c_afst1_page < 347 } } }
+      ys_yan_reader_c_afst1_hide_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_afst1_show_visible = { has_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_afst1_audio_visible = { NOT = { has_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_afst1_mute_visible = { has_country_flag = ys_yan_reader_silent }
+      ys_yan_reader_c_afst1_read_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } }
+      ys_yan_reader_c_afst1_panel_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } }
+      ys_yan_reader_c_afst1_name_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_afst1_ink_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_afst1_prev_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page > 1 } }
+      ys_yan_reader_c_afst1_next_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } NOT = { check_variable = { ys_yan_reader_c_afst1_page = 347 } } }
+      ys_yan_reader_c_afst1_finish_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { OR = { check_variable = { ys_yan_reader_c_afst1_page = 234 } check_variable = { ys_yan_reader_c_afst1_page = 236 } check_variable = { ys_yan_reader_c_afst1_page = 239 } check_variable = { ys_yan_reader_c_afst1_page = 243 } check_variable = { ys_yan_reader_c_afst1_page = 334 } check_variable = { ys_yan_reader_c_afst1_page = 347 } } } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_choices_234_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_question_234_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_2_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choice_234_2_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 234 } }
+      ys_yan_reader_c_afst1_choices_236_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_question_236_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_2_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choice_236_2_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 236 } }
+      ys_yan_reader_c_afst1_choices_239_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_question_239_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_2_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choice_239_2_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 239 } }
+      ys_yan_reader_c_afst1_choices_243_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_question_243_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_2_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choice_243_2_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 243 } }
+      ys_yan_reader_c_afst1_choices_334_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_question_334_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_2_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choice_334_2_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 334 } }
+      ys_yan_reader_c_afst1_choices_347_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_question_347_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_choice_347_0_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_choice_347_0_click_enabled = { NOT = { has_country_flag = ys_yan_reader_c_afst1_done } NOT = { has_political_power < 25  } }
+      ys_yan_reader_c_afst1_choice_347_0_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_choice_347_1_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+      ys_yan_reader_c_afst1_choice_347_1_label_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_afst1_page = 347 } }
+    }
+    properties = { ys_yan_reader_c_afst1_ink = { image = "[ys_yan_reader_c_afst1_GetInk]" } }
+  }
+  ys_yan_reader_c_letter = {
+    context_type = player_context
+    window_name = "ys_yan_reader_c_letter_window"
+    ai_enabled = { always = no }
+    visible = { tag = YAN is_ai = no has_country_flag = ys_yan_reader_book NOT = { has_country_flag = ys_yan_reader_catalog } check_variable = { ys_yan_reader_current = 2 } }
+    effects = {
+      ys_yan_reader_c_letter_list_click = { set_country_flag = ys_yan_reader_book set_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_letter_hide_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } } set_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_letter_show_click = { if = { limit = { has_country_flag = ys_yan_reader_hidden } clr_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_letter_audio_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_silent } } set_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_letter_mute_click = { if = { limit = { has_country_flag = ys_yan_reader_silent } clr_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_letter_exit_click = { clr_country_flag = ys_yan_reader_book clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_letter_read_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } } ys_yan_reader_c_letter_next = yes } }
+      ys_yan_reader_c_letter_prev_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_letter_page > 1 } } ys_yan_reader_c_letter_back = yes } }
+      ys_yan_reader_c_letter_next_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } NOT = { check_variable = { ys_yan_reader_c_letter_page = 2 } } } ys_yan_reader_c_letter_next = yes } }
+      ys_yan_reader_c_letter_finish_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } check_variable = { ys_yan_reader_c_letter_page = 2 } } ys_yan_reader_c_letter_finish = yes } }
+    }
+    triggers = {
+      ys_yan_reader_c_letter_layer1_0_visible = { AND = { check_variable = { ys_yan_reader_c_letter_page > 0 } check_variable = { ys_yan_reader_c_letter_page < 3 } } }
+      ys_yan_reader_c_letter_layer1_3_visible = { AND = { check_variable = { ys_yan_reader_c_letter_page > 0 } check_variable = { ys_yan_reader_c_letter_page < 3 } } }
+      ys_yan_reader_c_letter_hide_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_letter_show_visible = { has_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_letter_audio_visible = { NOT = { has_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_letter_mute_visible = { has_country_flag = ys_yan_reader_silent }
+      ys_yan_reader_c_letter_read_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } }
+      ys_yan_reader_c_letter_panel_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } always = no }
+      ys_yan_reader_c_letter_name_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_letter_ink_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_letter_prev_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_letter_page > 1 } }
+      ys_yan_reader_c_letter_next_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } NOT = { check_variable = { ys_yan_reader_c_letter_page = 2 } } }
+      ys_yan_reader_c_letter_finish_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } check_variable = { ys_yan_reader_c_letter_page = 2 } }
+    }
+    properties = { ys_yan_reader_c_letter_ink = { image = "[ys_yan_reader_c_letter_GetInk]" } }
+  }
+  ys_yan_reader_c_city = {
+    context_type = player_context
+    window_name = "ys_yan_reader_c_city_window"
+    ai_enabled = { always = no }
+    visible = { tag = YAN is_ai = no has_country_flag = ys_yan_reader_book NOT = { has_country_flag = ys_yan_reader_catalog } check_variable = { ys_yan_reader_current = 3 } }
+    effects = {
+      ys_yan_reader_c_city_list_click = { set_country_flag = ys_yan_reader_book set_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_city_hide_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } } set_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_city_show_click = { if = { limit = { has_country_flag = ys_yan_reader_hidden } clr_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_city_audio_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_silent } } set_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_city_mute_click = { if = { limit = { has_country_flag = ys_yan_reader_silent } clr_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_city_exit_click = { clr_country_flag = ys_yan_reader_book clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_city_read_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } } ys_yan_reader_c_city_next = yes } }
+      ys_yan_reader_c_city_prev_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_city_page > 1 } } ys_yan_reader_c_city_back = yes } }
+      ys_yan_reader_c_city_next_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } NOT = { check_variable = { ys_yan_reader_c_city_page = 2 } } } ys_yan_reader_c_city_next = yes } }
+      ys_yan_reader_c_city_finish_click = { if = { limit = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } check_variable = { ys_yan_reader_c_city_page = 2 } } ys_yan_reader_c_city_finish = yes } }
+    }
+    triggers = {
+      ys_yan_reader_c_city_layer1_0_visible = { AND = { check_variable = { ys_yan_reader_c_city_page > 0 } check_variable = { ys_yan_reader_c_city_page < 3 } } }
+      ys_yan_reader_c_city_layer1_3_visible = { check_variable = { ys_yan_reader_c_city_page = 1 } }
+      ys_yan_reader_c_city_hide_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_city_show_visible = { has_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_c_city_audio_visible = { NOT = { has_country_flag = ys_yan_reader_silent } }
+      ys_yan_reader_c_city_mute_visible = { has_country_flag = ys_yan_reader_silent }
+      ys_yan_reader_c_city_read_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } }
+      ys_yan_reader_c_city_panel_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } always = no }
+      ys_yan_reader_c_city_name_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_city_ink_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } }
+      ys_yan_reader_c_city_prev_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } check_variable = { ys_yan_reader_c_city_page > 1 } }
+      ys_yan_reader_c_city_next_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } NOT = { check_variable = { ys_yan_reader_c_city_page = 2 } } }
+      ys_yan_reader_c_city_finish_visible = { NOT = { has_country_flag = ys_yan_reader_hidden } NOT = { always = no } check_variable = { ys_yan_reader_c_city_page = 2 } }
+    }
+    properties = { ys_yan_reader_c_city_ink = { image = "[ys_yan_reader_c_city_GetInk]" } }
+  }
+  ys_yan_reader_catalog = {
+    context_type = player_context
+    window_name = "ys_yan_reader_catalog_window"
+    ai_enabled = { always = no }
+    visible = { tag = YAN is_ai = no has_country_flag = ys_yan_reader_book has_country_flag = ys_yan_reader_catalog }
+    effects = {
+      ys_yan_reader_catalog_exit_click = { clr_country_flag = ys_yan_reader_book clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden }
+      ys_yan_reader_catalog_c_afst1_tab_open_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } always = yes NOT = { has_country_flag = ys_yan_reader_c_afst1_done } NOT = { has_country_flag = ys_yan_reader_c_afst1_started } } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_afst1_started set_variable = { ys_yan_reader_current = 1 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_afst1_page } check_variable = { ys_yan_reader_c_afst1_page < 1 } check_variable = { ys_yan_reader_c_afst1_page > 347 } } } set_variable = { ys_yan_reader_c_afst1_page = 1 } }  } }
+      ys_yan_reader_catalog_c_afst1_tab_resume_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } always = yes NOT = { has_country_flag = ys_yan_reader_c_afst1_done } has_country_flag = ys_yan_reader_c_afst1_started } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_afst1_started set_variable = { ys_yan_reader_current = 1 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_afst1_page } check_variable = { ys_yan_reader_c_afst1_page < 1 } check_variable = { ys_yan_reader_c_afst1_page > 347 } } } set_variable = { ys_yan_reader_c_afst1_page = 1 } }  } }
+      ys_yan_reader_catalog_c_afst1_tab_done_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } always = yes has_country_flag = ys_yan_reader_c_afst1_done } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_afst1_started set_variable = { ys_yan_reader_current = 1 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_afst1_page } check_variable = { ys_yan_reader_c_afst1_page < 1 } check_variable = { ys_yan_reader_c_afst1_page > 347 } } } set_variable = { ys_yan_reader_c_afst1_page = 1 } }  } }
+      ys_yan_reader_catalog_c_letter_tab_open_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } NOT = { has_country_flag = ys_yan_reader_c_letter_done } NOT = { has_country_flag = ys_yan_reader_c_letter_started } } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_letter_started set_variable = { ys_yan_reader_current = 2 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_letter_page } check_variable = { ys_yan_reader_c_letter_page < 1 } check_variable = { ys_yan_reader_c_letter_page > 2 } } } set_variable = { ys_yan_reader_c_letter_page = 1 } }  } }
+      ys_yan_reader_catalog_c_letter_tab_resume_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } NOT = { has_country_flag = ys_yan_reader_c_letter_done } has_country_flag = ys_yan_reader_c_letter_started } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_letter_started set_variable = { ys_yan_reader_current = 2 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_letter_page } check_variable = { ys_yan_reader_c_letter_page < 1 } check_variable = { ys_yan_reader_c_letter_page > 2 } } } set_variable = { ys_yan_reader_c_letter_page = 1 } }  } }
+      ys_yan_reader_catalog_c_letter_tab_done_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } has_country_flag = ys_yan_reader_c_letter_done } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_letter_started set_variable = { ys_yan_reader_current = 2 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_letter_page } check_variable = { ys_yan_reader_c_letter_page < 1 } check_variable = { ys_yan_reader_c_letter_page > 2 } } } set_variable = { ys_yan_reader_c_letter_page = 1 } }  } }
+      ys_yan_reader_catalog_c_city_tab_open_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 NOT = { has_country_flag = ys_yan_reader_c_city_done } NOT = { has_country_flag = ys_yan_reader_c_city_started } } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_city_started set_variable = { ys_yan_reader_current = 3 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_city_page } check_variable = { ys_yan_reader_c_city_page < 1 } check_variable = { ys_yan_reader_c_city_page > 2 } } } set_variable = { ys_yan_reader_c_city_page = 1 } }  } }
+      ys_yan_reader_catalog_c_city_tab_resume_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 NOT = { has_country_flag = ys_yan_reader_c_city_done } has_country_flag = ys_yan_reader_c_city_started } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_city_started set_variable = { ys_yan_reader_current = 3 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_city_page } check_variable = { ys_yan_reader_c_city_page < 1 } check_variable = { ys_yan_reader_c_city_page > 2 } } } set_variable = { ys_yan_reader_c_city_page = 1 } }  } }
+      ys_yan_reader_catalog_c_city_tab_done_click = { if = { limit = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 has_country_flag = ys_yan_reader_c_city_done } clr_country_flag = ys_yan_reader_catalog clr_country_flag = ys_yan_reader_hidden set_country_flag = ys_yan_reader_c_city_started set_variable = { ys_yan_reader_current = 3 } if = { limit = { OR = { NOT = { has_variable = ys_yan_reader_c_city_page } check_variable = { ys_yan_reader_c_city_page < 1 } check_variable = { ys_yan_reader_c_city_page > 2 } } } set_variable = { ys_yan_reader_c_city_page = 1 } }  } }
+    }
+    triggers = {
+      ys_yan_reader_catalog_shelf_1_visible = { check_variable = { ys_yan_reader_index = 1 } }
+      ys_yan_reader_catalog_c_afst1_tab_open_visible = { check_variable = { ys_yan_reader_index = 1 } always = yes NOT = { has_country_flag = ys_yan_reader_c_afst1_done } NOT = { has_country_flag = ys_yan_reader_c_afst1_started } }
+      ys_yan_reader_catalog_c_afst1_tab_resume_visible = { check_variable = { ys_yan_reader_index = 1 } always = yes NOT = { has_country_flag = ys_yan_reader_c_afst1_done } has_country_flag = ys_yan_reader_c_afst1_started }
+      ys_yan_reader_catalog_c_afst1_tab_done_visible = { check_variable = { ys_yan_reader_index = 1 } always = yes has_country_flag = ys_yan_reader_c_afst1_done }
+      ys_yan_reader_catalog_c_letter_tab_locked_visible = { check_variable = { ys_yan_reader_index = 1 } NOT = { NOT = { date < 1094.6.15 } } }
+      ys_yan_reader_catalog_c_letter_tab_open_visible = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } NOT = { has_country_flag = ys_yan_reader_c_letter_done } NOT = { has_country_flag = ys_yan_reader_c_letter_started } }
+      ys_yan_reader_catalog_c_letter_tab_resume_visible = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } NOT = { has_country_flag = ys_yan_reader_c_letter_done } has_country_flag = ys_yan_reader_c_letter_started }
+      ys_yan_reader_catalog_c_letter_tab_done_visible = { check_variable = { ys_yan_reader_index = 1 } NOT = { date < 1094.6.15 } has_country_flag = ys_yan_reader_c_letter_done }
+      ys_yan_reader_catalog_c_city_tab_locked_visible = { check_variable = { ys_yan_reader_index = 1 } NOT = { has_completed_focus = YAN_reform_1 } }
+      ys_yan_reader_catalog_c_city_tab_open_visible = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 NOT = { has_country_flag = ys_yan_reader_c_city_done } NOT = { has_country_flag = ys_yan_reader_c_city_started } }
+      ys_yan_reader_catalog_c_city_tab_resume_visible = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 NOT = { has_country_flag = ys_yan_reader_c_city_done } has_country_flag = ys_yan_reader_c_city_started }
+      ys_yan_reader_catalog_c_city_tab_done_visible = { check_variable = { ys_yan_reader_index = 1 } has_completed_focus = YAN_reform_1 has_country_flag = ys_yan_reader_c_city_done }
+    }
+  }
+}

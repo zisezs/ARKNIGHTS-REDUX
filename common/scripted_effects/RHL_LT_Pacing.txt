@@ -1,0 +1,89 @@
+# Project timeline display; no costs, no independent daily counter.
+rhl_lt_pace_update = {
+    if = {
+        limit = { NOT = { has_variable = rhl_lt_pace_credit } }
+        set_variable = { rhl_lt_pace_credit = 0 }
+    }
+    if = {
+        limit = { NOT = { has_variable = rhl_lt_priority_next } }
+        set_variable = { rhl_lt_priority_next = 0 }
+    }
+    set_variable = { rhl_lt_pace_clock = 0 }
+    if = {
+        limit = { has_variable = rhl_lt_day }
+        set_variable = { rhl_lt_pace_clock = rhl_lt_day }
+    }
+    add_to_variable = { rhl_lt_pace_clock = rhl_lt_pace_credit }
+    set_variable = { rhl_lt_pace_left = 0 }
+    set_variable = { rhl_lt_pace_kind = 0 }
+    set_variable = { rhl_lt_review_left = 1080 }
+    subtract_from_variable = { rhl_lt_review_left = rhl_lt_pace_clock }
+    if = { limit = { check_variable = { rhl_lt_review_left < 0 } } set_variable = { rhl_lt_review_left = 0 } }
+    if = {
+        limit = { has_country_flag = rhl_lt_ready check_variable = { rhl_lt_end = 0 } }
+        if = {
+            limit = { check_variable = { rhl_lt_stage = 2 } check_variable = { rhl_lt_pace_clock < 250 } }
+            set_variable = { rhl_lt_pace_left = 250 }
+            set_variable = { rhl_lt_pace_kind = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_pace_clock < 510 } }
+            set_variable = { rhl_lt_pace_left = 510 }
+            set_variable = { rhl_lt_pace_kind = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_pace_clock < 780 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_window = 0 } }
+            set_variable = { rhl_lt_pace_left = 780 }
+            set_variable = { rhl_lt_pace_kind = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_pace_clock < 1080 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_window = 0 } check_variable = { rhl_lt_load > 0 } check_variable = { rhl_lt_seal = 1 } check_variable = { rhl_lt_link = 1 } check_variable = { rhl_lt_verify = 1 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_lab = 0 } }
+            set_variable = { rhl_lt_pace_left = 1080 }
+            set_variable = { rhl_lt_pace_kind = 2 }
+        }
+        if = {
+            limit = { check_variable = { rhl_lt_pace_kind > 0 } }
+            subtract_from_variable = { rhl_lt_pace_left = rhl_lt_pace_clock }
+        }
+    }
+}
+# One-time retrofit: future competitor milestones are moved to new dates.
+# Preserve old saved results and archives; never rewind a finished milestone.
+rhl_lt_pace_rival_migrate = {
+    if = {
+        limit = { NOT = { has_country_flag = rhl_lt_pace_v137 } }
+        set_country_flag = rhl_lt_pace_v137
+        if = { limit = { check_variable = { rhl_lt_foe = 0 } } set_variable = { rhl_lt_left = 36 } }
+        else_if = { limit = { check_variable = { rhl_lt_foe = 1 } } set_variable = { rhl_lt_left = 342 } }
+        else_if = { limit = { check_variable = { rhl_lt_foe = 2 } } set_variable = { rhl_lt_left = 635 } }
+        else_if = { limit = { check_variable = { rhl_lt_foe = 3 } } set_variable = { rhl_lt_left = 1105 } }
+        else_if = { limit = { check_variable = { rhl_lt_foe = 4 } } set_variable = { rhl_lt_left = 1122 } }
+        if = {
+            limit = { check_variable = { rhl_lt_foe < 5 } }
+            subtract_from_variable = { rhl_lt_left = rhl_lt_day }
+            if = { limit = { check_variable = { rhl_lt_left < 1 } } set_variable = { rhl_lt_left = 1 } }
+        }
+    }
+}
+
+# Called only from the native 50-PP decision; never debit political power twice.
+rhl_lt_priority_support = {
+    rhl_lt_pace_update = yes
+    if = {
+        limit = { rhl_lt_priority_available = yes }
+        set_variable = { rhl_lt_priority_discount = rhl_lt_pace_left }
+        if = {
+            limit = { check_variable = { rhl_lt_priority_discount > 30 } }
+            set_variable = { rhl_lt_priority_discount = 30 }
+        }
+        add_to_variable = { rhl_lt_pace_credit = rhl_lt_priority_discount }
+        set_variable = { rhl_lt_priority_next = rhl_lt_day }
+        add_to_variable = { rhl_lt_priority_next = 30 }
+        rhl_lt_pace_update = yes
+        set_variable = { rhl_lt_ui_notice = 7 }
+        # If the player already authorized the stage, start it immediately on reaching zero.
+        rhl_lt_auto_step = yes
+        rhl_lt_pace_update = yes
+        add_to_variable = { rhl_lt_ui_revision = 1 }
+    }
+}

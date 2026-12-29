@@ -1,0 +1,209 @@
+# KZM · 单届试办场。每轮由 on_daily_KZM 推进，签发后开赛项隐藏。
+KZM_major_cup = {
+    KZM_major_open = {
+        icon = GFX_decision_KZM_major_row_open
+        fire_only_once = yes
+        cost = 15
+        visible = { NOT = { has_country_flag = KZM_major_started } }
+        available = {
+            has_war = no
+            is_subject = no
+            controls_state = 304
+            hidden_trigger = { NOT = { has_country_flag = KZM_major_started } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = KZM_major_open_tt
+            hidden_effect = {
+                set_country_flag = KZM_major_started
+                set_country_flag = KZM_major_live
+                set_variable = { KZM_major_slots = 2 }
+                set_variable = { KZM_major_round = 1 }
+                set_variable = { KZM_major_days = 30 }
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_tape = {
+        icon = GFX_decision_KZM_major_row_tape
+        fire_only_once = yes
+        cost = 10
+        visible = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_tape_signed } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = KZM_major_room_tt
+                check_variable = { KZM_major_slots > 0 }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = KZM_major_sign_tt
+            hidden_effect = {
+                subtract_from_variable = { KZM_major_slots = 1 }
+                set_country_flag = KZM_major_tape_signed
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_judge = {
+        icon = GFX_decision_KZM_major_row_judge
+        fire_only_once = yes
+        cost = 10
+        visible = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_judge_signed } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = KZM_major_room_tt
+                check_variable = { KZM_major_slots > 0 }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = KZM_major_sign_tt
+            hidden_effect = {
+                subtract_from_variable = { KZM_major_slots = 1 }
+                set_country_flag = KZM_major_judge_signed
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_sponsor = {
+        icon = GFX_decision_KZM_major_row_sponsor
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_sponsor_signed } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = KZM_major_room_tt
+                check_variable = { KZM_major_slots > 0 }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = KZM_major_sign_tt
+            hidden_effect = {
+                subtract_from_variable = { KZM_major_slots = 1 }
+                set_country_flag = KZM_major_sponsor_signed
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_train = {
+        icon = GFX_decision_KZM_major_row_train
+        fire_only_once = yes
+        cost = 10
+        visible = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_train_signed } }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = KZM_major_room_tt
+                check_variable = { KZM_major_slots > 0 }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = KZM_major_sign_tt
+            hidden_effect = {
+                subtract_from_variable = { KZM_major_slots = 1 }
+                set_country_flag = KZM_major_train_signed
+            }
+            add_stability = 0.02
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_uphold = {
+        icon = GFX_decision_KZM_major_row_uphold
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_final NOT = { has_country_flag = KZM_major_closed } }
+        available = { always = yes }
+        complete_effect = {
+            add_political_power = 25
+            add_stability = -0.02
+            if = {
+                limit = { custom_trigger_tooltip = { tooltip = KZM_major_sponsor_tt has_country_flag = KZM_major_sponsor_signed } }
+                add_political_power = 30
+            }
+            add_timed_idea = { idea = KZM_major_spirit_uphold days = 120 }
+            hidden_effect = {
+                set_country_flag = KZM_major_closed
+                set_country_flag = KZM_major_won_uphold
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_replay = {
+        icon = GFX_decision_KZM_major_row_replay
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_final NOT = { has_country_flag = KZM_major_closed } }
+        available = {
+            custom_trigger_tooltip = { tooltip = KZM_major_judge_tt has_country_flag = KZM_major_judge_signed }
+        }
+        complete_effect = {
+            army_experience = 25
+            add_war_support = 0.05
+            add_timed_idea = { idea = KZM_major_spirit_replay days = 120 }
+            hidden_effect = {
+                set_country_flag = KZM_major_closed
+                random_list = { 50 = { KZM_major_left_wins = yes } 50 = { KZM_major_right_wins = yes } }
+                set_country_flag = KZM_major_won_replay
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_publish = {
+        icon = GFX_decision_KZM_major_row_publish
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_final NOT = { has_country_flag = KZM_major_closed } }
+        available = {
+            custom_trigger_tooltip = { tooltip = KZM_major_tape_tt has_country_flag = KZM_major_tape_signed }
+        }
+        complete_effect = {
+            add_stability = 0.05
+            add_timed_idea = { idea = KZM_major_spirit_publish days = 120 }
+            hidden_effect = {
+                set_country_flag = KZM_major_closed
+                set_country_flag = KZM_major_won_publish
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_reverse = {
+        icon = GFX_decision_KZM_major_row_reverse
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_final NOT = { has_country_flag = KZM_major_closed } }
+        available = {
+            custom_trigger_tooltip = { tooltip = KZM_major_tape_tt has_country_flag = KZM_major_tape_signed }
+            custom_trigger_tooltip = { tooltip = KZM_major_judge_tt has_country_flag = KZM_major_judge_signed }
+        }
+        complete_effect = {
+            add_stability = 0.04
+            add_war_support = 0.04
+            army_experience = 15
+            add_timed_idea = { idea = KZM_major_spirit_reverse days = 120 }
+            hidden_effect = {
+                set_country_flag = KZM_major_closed
+                if = { limit = { has_country_flag = KZM_major_right_victory } KZM_major_left_wins = yes }
+                else = { KZM_major_right_wins = yes }
+                set_country_flag = KZM_major_won_reverse
+            }
+        }
+        ai_will_do = { base = 0 }
+    }
+
+    KZM_major_archive = {
+        icon = GFX_decision_KZM_major_row_archive
+        fire_only_once = yes
+        cost = 0
+        visible = { has_country_flag = KZM_major_closed }
+        available = { always = yes }
+        complete_effect = {
+            hidden_effect = { set_country_flag = KZM_major_archived }
+        }
+        ai_will_do = { base = 0 }
+    }
+}

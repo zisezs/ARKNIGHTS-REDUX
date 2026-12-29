@@ -1,430 +1,740 @@
-# ============================================================================
-# 本文件由 docs/gen_arf_warship_design.py 生成，手改会被覆盖。
-# ============================================================================
-# 高速战舰设计台 · 动态文字链
-# ⚠️ defined_text 取第一条命中：兜底项必须放最后。
-
 defined_text = {
-	name = ARF_WSd_GetName_gun
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 1 compare = equals } } localization_key = arf_wsd_gb_gun_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 2 compare = equals } } localization_key = arf_wsd_gb_gun_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 3 compare = equals } } localization_key = arf_wsd_gb_gun_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 4 compare = equals } } localization_key = arf_wsd_gb_gun_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 5 compare = equals } } localization_key = arf_wsd_gb_gun_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 1 compare = equals } } localization_key = arf_wsd_as_gun_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 2 compare = equals } } localization_key = arf_wsd_as_gun_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 3 compare = equals } } localization_key = arf_wsd_as_gun_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 4 compare = equals } } localization_key = arf_wsd_as_gun_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 5 compare = equals } } localization_key = arf_wsd_as_gun_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 6 compare = equals } } localization_key = arf_wsd_as_gun_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 1 compare = equals } } localization_key = arf_wsd_dr_gun_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 2 compare = equals } } localization_key = arf_wsd_dr_gun_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 3 compare = equals } } localization_key = arf_wsd_dr_gun_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 4 compare = equals } } localization_key = arf_wsd_dr_gun_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 5 compare = equals } } localization_key = arf_wsd_dr_gun_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 6 compare = equals } } localization_key = arf_wsd_dr_gun_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 7 compare = equals } } localization_key = arf_wsd_dr_gun_7 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 1 compare = equals } } localization_key = arf_wsd_ax_gun_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 2 compare = equals } } localization_key = arf_wsd_ax_gun_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 3 compare = equals } } localization_key = arf_wsd_ax_gun_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_state_gb
+	text = { trigger = { has_country_flag = ary_gb_shed } localization_key = ARY_status_gb0 }
+	text = { trigger = { check_variable = { ary_gb_run = 2 compare = equals } } localization_key = ARY_status_gb1 }
+	text = { trigger = { check_variable = { ary_crew = 1 compare = equals } } localization_key = ARY_status_gb2 }
+	text = { trigger = { check_variable = { ary_gb_run = 1 compare = equals } } localization_key = ARY_status_gb3 }
+	text = { trigger = { check_variable = { ary_gb_count > 0 } } localization_key = ARY_status_gb4 }
+	text = { localization_key = ARY_idle }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_gun
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 1 compare = equals } } localization_key = arf_wsd_gb_gun_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 2 compare = equals } } localization_key = arf_wsd_gb_gun_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 3 compare = equals } } localization_key = arf_wsd_gb_gun_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 4 compare = equals } } localization_key = arf_wsd_gb_gun_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 5 compare = equals } } localization_key = arf_wsd_gb_gun_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 1 compare = equals } } localization_key = arf_wsd_as_gun_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 2 compare = equals } } localization_key = arf_wsd_as_gun_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 3 compare = equals } } localization_key = arf_wsd_as_gun_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 4 compare = equals } } localization_key = arf_wsd_as_gun_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 5 compare = equals } } localization_key = arf_wsd_as_gun_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 6 compare = equals } } localization_key = arf_wsd_as_gun_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 1 compare = equals } } localization_key = arf_wsd_dr_gun_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 2 compare = equals } } localization_key = arf_wsd_dr_gun_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 3 compare = equals } } localization_key = arf_wsd_dr_gun_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 4 compare = equals } } localization_key = arf_wsd_dr_gun_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 5 compare = equals } } localization_key = arf_wsd_dr_gun_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 6 compare = equals } } localization_key = arf_wsd_dr_gun_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 7 compare = equals } } localization_key = arf_wsd_dr_gun_7_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 1 compare = equals } } localization_key = arf_wsd_ax_gun_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 2 compare = equals } } localization_key = arf_wsd_ax_gun_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 3 compare = equals } } localization_key = arf_wsd_ax_gun_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_state_as
+	text = { trigger = { has_country_flag = ary_as_shed } localization_key = ARY_status_as0 }
+	text = { trigger = { check_variable = { ary_as_run = 2 compare = equals } } localization_key = ARY_status_as1 }
+	text = { trigger = { check_variable = { ary_crew = 2 compare = equals } } localization_key = ARY_status_as2 }
+	text = { trigger = { check_variable = { ary_as_run = 1 compare = equals } } localization_key = ARY_status_as3 }
+	text = { trigger = { check_variable = { ary_as_count > 0 } } localization_key = ARY_status_as4 }
+	text = { localization_key = ARY_idle }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_sec
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 1 compare = equals } } localization_key = arf_wsd_gb_sec_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 2 compare = equals } } localization_key = arf_wsd_gb_sec_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 3 compare = equals } } localization_key = arf_wsd_gb_sec_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 4 compare = equals } } localization_key = arf_wsd_gb_sec_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 5 compare = equals } } localization_key = arf_wsd_gb_sec_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 1 compare = equals } } localization_key = arf_wsd_as_sec_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 2 compare = equals } } localization_key = arf_wsd_as_sec_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 3 compare = equals } } localization_key = arf_wsd_as_sec_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 4 compare = equals } } localization_key = arf_wsd_as_sec_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 5 compare = equals } } localization_key = arf_wsd_as_sec_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 1 compare = equals } } localization_key = arf_wsd_dr_sec_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 2 compare = equals } } localization_key = arf_wsd_dr_sec_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 3 compare = equals } } localization_key = arf_wsd_dr_sec_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 4 compare = equals } } localization_key = arf_wsd_dr_sec_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 5 compare = equals } } localization_key = arf_wsd_dr_sec_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 1 compare = equals } } localization_key = arf_wsd_ax_sec_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 2 compare = equals } } localization_key = arf_wsd_ax_sec_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 3 compare = equals } } localization_key = arf_wsd_ax_sec_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_state_dr
+	text = { trigger = { has_country_flag = ary_dr_shed } localization_key = ARY_status_dr0 }
+	text = { trigger = { check_variable = { ary_dr_run = 2 compare = equals } } localization_key = ARY_status_dr1 }
+	text = { trigger = { check_variable = { ary_crew = 3 compare = equals } } localization_key = ARY_status_dr2 }
+	text = { trigger = { check_variable = { ary_dr_run = 1 compare = equals } } localization_key = ARY_status_dr3 }
+	text = { trigger = { check_variable = { ary_dr_count > 0 } } localization_key = ARY_status_dr4 }
+	text = { localization_key = ARY_idle }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_sec
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 1 compare = equals } } localization_key = arf_wsd_gb_sec_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 2 compare = equals } } localization_key = arf_wsd_gb_sec_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 3 compare = equals } } localization_key = arf_wsd_gb_sec_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 4 compare = equals } } localization_key = arf_wsd_gb_sec_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 5 compare = equals } } localization_key = arf_wsd_gb_sec_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 1 compare = equals } } localization_key = arf_wsd_as_sec_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 2 compare = equals } } localization_key = arf_wsd_as_sec_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 3 compare = equals } } localization_key = arf_wsd_as_sec_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 4 compare = equals } } localization_key = arf_wsd_as_sec_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 5 compare = equals } } localization_key = arf_wsd_as_sec_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 1 compare = equals } } localization_key = arf_wsd_dr_sec_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 2 compare = equals } } localization_key = arf_wsd_dr_sec_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 3 compare = equals } } localization_key = arf_wsd_dr_sec_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 4 compare = equals } } localization_key = arf_wsd_dr_sec_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 5 compare = equals } } localization_key = arf_wsd_dr_sec_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 1 compare = equals } } localization_key = arf_wsd_ax_sec_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 2 compare = equals } } localization_key = arf_wsd_ax_sec_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 3 compare = equals } } localization_key = arf_wsd_ax_sec_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_state_ax
+	text = { trigger = { has_country_flag = ary_ax_shed } localization_key = ARY_status_ax0 }
+	text = { trigger = { check_variable = { ary_ax_run = 2 compare = equals } } localization_key = ARY_status_ax1 }
+	text = { trigger = { check_variable = { ary_crew = 4 compare = equals } } localization_key = ARY_status_ax2 }
+	text = { trigger = { check_variable = { ary_ax_run = 1 compare = equals } } localization_key = ARY_status_ax3 }
+	text = { trigger = { check_variable = { ary_ax_count > 0 } } localization_key = ARY_status_ax4 }
+	text = { localization_key = ARY_idle }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_arm
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 1 compare = equals } } localization_key = arf_wsd_gb_arm_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 2 compare = equals } } localization_key = arf_wsd_gb_arm_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 3 compare = equals } } localization_key = arf_wsd_gb_arm_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 4 compare = equals } } localization_key = arf_wsd_gb_arm_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 1 compare = equals } } localization_key = arf_wsd_as_arm_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 2 compare = equals } } localization_key = arf_wsd_as_arm_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 3 compare = equals } } localization_key = arf_wsd_as_arm_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 4 compare = equals } } localization_key = arf_wsd_as_arm_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 5 compare = equals } } localization_key = arf_wsd_as_arm_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 1 compare = equals } } localization_key = arf_wsd_dr_arm_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 2 compare = equals } } localization_key = arf_wsd_dr_arm_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 3 compare = equals } } localization_key = arf_wsd_dr_arm_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 4 compare = equals } } localization_key = arf_wsd_dr_arm_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 5 compare = equals } } localization_key = arf_wsd_dr_arm_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 6 compare = equals } } localization_key = arf_wsd_dr_arm_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 1 compare = equals } } localization_key = arf_wsd_ax_arm_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 2 compare = equals } } localization_key = arf_wsd_ax_arm_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 3 compare = equals } } localization_key = arf_wsd_ax_arm_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_ec0
+	text = { trigger = { has_country_flag = ary_ready } localization_key = ARY_count0 }
+	text = { localization_key = ARY_zero0 }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_arm
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 1 compare = equals } } localization_key = arf_wsd_gb_arm_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 2 compare = equals } } localization_key = arf_wsd_gb_arm_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 3 compare = equals } } localization_key = arf_wsd_gb_arm_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 4 compare = equals } } localization_key = arf_wsd_gb_arm_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 1 compare = equals } } localization_key = arf_wsd_as_arm_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 2 compare = equals } } localization_key = arf_wsd_as_arm_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 3 compare = equals } } localization_key = arf_wsd_as_arm_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 4 compare = equals } } localization_key = arf_wsd_as_arm_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 5 compare = equals } } localization_key = arf_wsd_as_arm_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 1 compare = equals } } localization_key = arf_wsd_dr_arm_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 2 compare = equals } } localization_key = arf_wsd_dr_arm_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 3 compare = equals } } localization_key = arf_wsd_dr_arm_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 4 compare = equals } } localization_key = arf_wsd_dr_arm_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 5 compare = equals } } localization_key = arf_wsd_dr_arm_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 6 compare = equals } } localization_key = arf_wsd_dr_arm_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 1 compare = equals } } localization_key = arf_wsd_ax_arm_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 2 compare = equals } } localization_key = arf_wsd_ax_arm_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 3 compare = equals } } localization_key = arf_wsd_ax_arm_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_ec1
+	text = { trigger = { has_country_flag = ary_ready } localization_key = ARY_count1 }
+	text = { localization_key = ARY_zero1 }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_eng
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 1 compare = equals } } localization_key = arf_wsd_gb_eng_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 2 compare = equals } } localization_key = arf_wsd_gb_eng_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 3 compare = equals } } localization_key = arf_wsd_gb_eng_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 1 compare = equals } } localization_key = arf_wsd_as_eng_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 2 compare = equals } } localization_key = arf_wsd_as_eng_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 3 compare = equals } } localization_key = arf_wsd_as_eng_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 4 compare = equals } } localization_key = arf_wsd_as_eng_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 1 compare = equals } } localization_key = arf_wsd_dr_eng_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 2 compare = equals } } localization_key = arf_wsd_dr_eng_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 3 compare = equals } } localization_key = arf_wsd_dr_eng_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 4 compare = equals } } localization_key = arf_wsd_dr_eng_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 5 compare = equals } } localization_key = arf_wsd_dr_eng_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 1 compare = equals } } localization_key = arf_wsd_ax_eng_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 2 compare = equals } } localization_key = arf_wsd_ax_eng_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 3 compare = equals } } localization_key = arf_wsd_ax_eng_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 4 compare = equals } } localization_key = arf_wsd_ax_eng_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_ec2
+	text = { trigger = { has_country_flag = ary_ready } localization_key = ARY_count2 }
+	text = { localization_key = ARY_zero2 }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_eng
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 1 compare = equals } } localization_key = arf_wsd_gb_eng_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 2 compare = equals } } localization_key = arf_wsd_gb_eng_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 3 compare = equals } } localization_key = arf_wsd_gb_eng_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 1 compare = equals } } localization_key = arf_wsd_as_eng_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 2 compare = equals } } localization_key = arf_wsd_as_eng_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 3 compare = equals } } localization_key = arf_wsd_as_eng_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 4 compare = equals } } localization_key = arf_wsd_as_eng_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 1 compare = equals } } localization_key = arf_wsd_dr_eng_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 2 compare = equals } } localization_key = arf_wsd_dr_eng_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 3 compare = equals } } localization_key = arf_wsd_dr_eng_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 4 compare = equals } } localization_key = arf_wsd_dr_eng_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 5 compare = equals } } localization_key = arf_wsd_dr_eng_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 1 compare = equals } } localization_key = arf_wsd_ax_eng_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 2 compare = equals } } localization_key = arf_wsd_ax_eng_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 3 compare = equals } } localization_key = arf_wsd_ax_eng_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 4 compare = equals } } localization_key = arf_wsd_ax_eng_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_phase
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } } localization_key = ARY_phase_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } has_country_flag = ary_gb_shed } } localization_key = ARY_phase_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 2 compare = equals } } } localization_key = ARY_phase_gb2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_stage = 1 compare = equals } } } localization_key = ARY_phase_gb3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_stage = 2 compare = equals } } } localization_key = ARY_phase_gb4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_stage = 3 compare = equals } } } localization_key = ARY_phase_gb5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } } localization_key = ARY_phase_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } has_country_flag = ary_as_shed } } localization_key = ARY_phase_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 2 compare = equals } } } localization_key = ARY_phase_as2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_stage = 1 compare = equals } } } localization_key = ARY_phase_as3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_stage = 2 compare = equals } } } localization_key = ARY_phase_as4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_stage = 3 compare = equals } } } localization_key = ARY_phase_as5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } } localization_key = ARY_phase_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } has_country_flag = ary_dr_shed } } localization_key = ARY_phase_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 2 compare = equals } } } localization_key = ARY_phase_dr2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_stage = 1 compare = equals } } } localization_key = ARY_phase_dr3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_stage = 2 compare = equals } } } localization_key = ARY_phase_dr4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_stage = 3 compare = equals } } } localization_key = ARY_phase_dr5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } localization_key = ARY_phase_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } has_country_flag = ary_ax_shed } } localization_key = ARY_phase_ax1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 2 compare = equals } } } localization_key = ARY_phase_ax2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_stage = 1 compare = equals } } } localization_key = ARY_phase_ax3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_stage = 2 compare = equals } } } localization_key = ARY_phase_ax4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_stage = 3 compare = equals } } } localization_key = ARY_phase_ax5 }
+	text = { localization_key = ARY_phase_default }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_fc
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 1 compare = equals } } localization_key = arf_wsd_gb_fc_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 2 compare = equals } } localization_key = arf_wsd_gb_fc_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 3 compare = equals } } localization_key = arf_wsd_gb_fc_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 1 compare = equals } } localization_key = arf_wsd_as_fc_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 2 compare = equals } } localization_key = arf_wsd_as_fc_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 3 compare = equals } } localization_key = arf_wsd_as_fc_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 4 compare = equals } } localization_key = arf_wsd_as_fc_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 5 compare = equals } } localization_key = arf_wsd_as_fc_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 6 compare = equals } } localization_key = arf_wsd_as_fc_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 1 compare = equals } } localization_key = arf_wsd_dr_fc_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 2 compare = equals } } localization_key = arf_wsd_dr_fc_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 3 compare = equals } } localization_key = arf_wsd_dr_fc_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 4 compare = equals } } localization_key = arf_wsd_dr_fc_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 5 compare = equals } } localization_key = arf_wsd_dr_fc_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 6 compare = equals } } localization_key = arf_wsd_dr_fc_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 7 compare = equals } } localization_key = arf_wsd_dr_fc_7 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 1 compare = equals } } localization_key = arf_wsd_ax_fc_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 2 compare = equals } } localization_key = arf_wsd_ax_fc_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 3 compare = equals } } localization_key = arf_wsd_ax_fc_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 4 compare = equals } } localization_key = arf_wsd_ax_fc_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 5 compare = equals } } localization_key = arf_wsd_ax_fc_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_mills
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } } localization_key = ARY_mills_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run > 0 } } } localization_key = ARY_mills_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } } localization_key = ARY_mills_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run > 0 } } } localization_key = ARY_mills_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } } localization_key = ARY_mills_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run > 0 } } } localization_key = ARY_mills_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } localization_key = ARY_mills_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run > 0 } } } localization_key = ARY_mills_ax1 }
+	text = { localization_key = ARY_mills_default }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_fc
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 1 compare = equals } } localization_key = arf_wsd_gb_fc_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 2 compare = equals } } localization_key = arf_wsd_gb_fc_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 3 compare = equals } } localization_key = arf_wsd_gb_fc_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 1 compare = equals } } localization_key = arf_wsd_as_fc_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 2 compare = equals } } localization_key = arf_wsd_as_fc_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 3 compare = equals } } localization_key = arf_wsd_as_fc_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 4 compare = equals } } localization_key = arf_wsd_as_fc_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 5 compare = equals } } localization_key = arf_wsd_as_fc_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 6 compare = equals } } localization_key = arf_wsd_as_fc_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 1 compare = equals } } localization_key = arf_wsd_dr_fc_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 2 compare = equals } } localization_key = arf_wsd_dr_fc_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 3 compare = equals } } localization_key = arf_wsd_dr_fc_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 4 compare = equals } } localization_key = arf_wsd_dr_fc_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 5 compare = equals } } localization_key = arf_wsd_dr_fc_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 6 compare = equals } } localization_key = arf_wsd_dr_fc_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 7 compare = equals } } localization_key = arf_wsd_dr_fc_7_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 1 compare = equals } } localization_key = arf_wsd_ax_fc_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 2 compare = equals } } localization_key = arf_wsd_ax_fc_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 3 compare = equals } } localization_key = arf_wsd_ax_fc_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 4 compare = equals } } localization_key = arf_wsd_ax_fc_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 5 compare = equals } } localization_key = arf_wsd_ax_fc_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_eta
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_eta0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_eta1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_eta2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_eta3 }
+	text = { localization_key = ARY_blank }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_ammo
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 1 compare = equals } } localization_key = arf_wsd_gb_ammo_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 2 compare = equals } } localization_key = arf_wsd_gb_ammo_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 3 compare = equals } } localization_key = arf_wsd_gb_ammo_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 4 compare = equals } } localization_key = arf_wsd_gb_ammo_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 5 compare = equals } } localization_key = arf_wsd_gb_ammo_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 1 compare = equals } } localization_key = arf_wsd_as_ammo_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 2 compare = equals } } localization_key = arf_wsd_as_ammo_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 3 compare = equals } } localization_key = arf_wsd_as_ammo_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 4 compare = equals } } localization_key = arf_wsd_as_ammo_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 5 compare = equals } } localization_key = arf_wsd_as_ammo_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 1 compare = equals } } localization_key = arf_wsd_dr_ammo_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 2 compare = equals } } localization_key = arf_wsd_dr_ammo_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 3 compare = equals } } localization_key = arf_wsd_dr_ammo_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 4 compare = equals } } localization_key = arf_wsd_dr_ammo_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 5 compare = equals } } localization_key = arf_wsd_dr_ammo_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 1 compare = equals } } localization_key = arf_wsd_ax_ammo_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 2 compare = equals } } localization_key = arf_wsd_ax_ammo_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 3 compare = equals } } localization_key = arf_wsd_ax_ammo_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 4 compare = equals } } localization_key = arf_wsd_ax_ammo_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_slot_gun
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 1 compare = equals } } } localization_key = ARY_part_gb_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 2 compare = equals } } } localization_key = ARY_part_gb_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 3 compare = equals } } } localization_key = ARY_part_gb_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 4 compare = equals } } } localization_key = ARY_part_gb_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 5 compare = equals } } } localization_key = ARY_part_gb_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 1 compare = equals } } } localization_key = ARY_part_as_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 2 compare = equals } } } localization_key = ARY_part_as_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 3 compare = equals } } } localization_key = ARY_part_as_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 4 compare = equals } } } localization_key = ARY_part_as_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 5 compare = equals } } } localization_key = ARY_part_as_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 6 compare = equals } } } localization_key = ARY_part_as_gun_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 1 compare = equals } } } localization_key = ARY_part_dr_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 2 compare = equals } } } localization_key = ARY_part_dr_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 3 compare = equals } } } localization_key = ARY_part_dr_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 4 compare = equals } } } localization_key = ARY_part_dr_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 5 compare = equals } } } localization_key = ARY_part_dr_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 6 compare = equals } } } localization_key = ARY_part_dr_gun_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 7 compare = equals } } } localization_key = ARY_part_dr_gun_7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 1 compare = equals } } } localization_key = ARY_part_ax_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 2 compare = equals } } } localization_key = ARY_part_ax_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 3 compare = equals } } } localization_key = ARY_part_ax_gun_3 }
+	text = { localization_key = ARY_notset }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_ammo
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 1 compare = equals } } localization_key = arf_wsd_gb_ammo_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 2 compare = equals } } localization_key = arf_wsd_gb_ammo_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 3 compare = equals } } localization_key = arf_wsd_gb_ammo_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 4 compare = equals } } localization_key = arf_wsd_gb_ammo_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 5 compare = equals } } localization_key = arf_wsd_gb_ammo_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 1 compare = equals } } localization_key = arf_wsd_as_ammo_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 2 compare = equals } } localization_key = arf_wsd_as_ammo_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 3 compare = equals } } localization_key = arf_wsd_as_ammo_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 4 compare = equals } } localization_key = arf_wsd_as_ammo_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 5 compare = equals } } localization_key = arf_wsd_as_ammo_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 1 compare = equals } } localization_key = arf_wsd_dr_ammo_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 2 compare = equals } } localization_key = arf_wsd_dr_ammo_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 3 compare = equals } } localization_key = arf_wsd_dr_ammo_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 4 compare = equals } } localization_key = arf_wsd_dr_ammo_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 5 compare = equals } } localization_key = arf_wsd_dr_ammo_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 1 compare = equals } } localization_key = arf_wsd_ax_ammo_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 2 compare = equals } } localization_key = arf_wsd_ax_ammo_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 3 compare = equals } } localization_key = arf_wsd_ax_ammo_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 4 compare = equals } } localization_key = arf_wsd_ax_ammo_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_eff_gun
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 1 compare = equals } } } localization_key = ARY_spec_gb_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 2 compare = equals } } } localization_key = ARY_spec_gb_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 3 compare = equals } } } localization_key = ARY_spec_gb_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 4 compare = equals } } } localization_key = ARY_spec_gb_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun = 5 compare = equals } } } localization_key = ARY_spec_gb_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 1 compare = equals } } } localization_key = ARY_spec_as_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 2 compare = equals } } } localization_key = ARY_spec_as_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 3 compare = equals } } } localization_key = ARY_spec_as_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 4 compare = equals } } } localization_key = ARY_spec_as_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 5 compare = equals } } } localization_key = ARY_spec_as_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun = 6 compare = equals } } } localization_key = ARY_spec_as_gun_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 1 compare = equals } } } localization_key = ARY_spec_dr_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 2 compare = equals } } } localization_key = ARY_spec_dr_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 3 compare = equals } } } localization_key = ARY_spec_dr_gun_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 4 compare = equals } } } localization_key = ARY_spec_dr_gun_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 5 compare = equals } } } localization_key = ARY_spec_dr_gun_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 6 compare = equals } } } localization_key = ARY_spec_dr_gun_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun = 7 compare = equals } } } localization_key = ARY_spec_dr_gun_7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 1 compare = equals } } } localization_key = ARY_spec_ax_gun_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 2 compare = equals } } } localization_key = ARY_spec_ax_gun_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun = 3 compare = equals } } } localization_key = ARY_spec_ax_gun_3 }
+	text = { localization_key = ARY_empty }
 }
 
 defined_text = {
-	name = ARF_WSd_GetName_sp
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 1 compare = equals } } localization_key = arf_wsd_gb_sp_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 2 compare = equals } } localization_key = arf_wsd_gb_sp_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 3 compare = equals } } localization_key = arf_wsd_gb_sp_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 4 compare = equals } } localization_key = arf_wsd_gb_sp_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 1 compare = equals } } localization_key = arf_wsd_as_sp_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 2 compare = equals } } localization_key = arf_wsd_as_sp_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 3 compare = equals } } localization_key = arf_wsd_as_sp_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 4 compare = equals } } localization_key = arf_wsd_as_sp_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 5 compare = equals } } localization_key = arf_wsd_as_sp_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 1 compare = equals } } localization_key = arf_wsd_dr_sp_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 2 compare = equals } } localization_key = arf_wsd_dr_sp_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 3 compare = equals } } localization_key = arf_wsd_dr_sp_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 4 compare = equals } } localization_key = arf_wsd_dr_sp_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 5 compare = equals } } localization_key = arf_wsd_dr_sp_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 6 compare = equals } } localization_key = arf_wsd_dr_sp_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 1 compare = equals } } localization_key = arf_wsd_ax_sp_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 2 compare = equals } } localization_key = arf_wsd_ax_sp_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 3 compare = equals } } localization_key = arf_wsd_ax_sp_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 4 compare = equals } } localization_key = arf_wsd_ax_sp_4 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 5 compare = equals } } localization_key = arf_wsd_ax_sp_5 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 6 compare = equals } } localization_key = arf_wsd_ax_sp_6 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_NAME }
+	name = ARY_fee_gun
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_gun0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_gun1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_gun2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_gun3 }
+	text = { localization_key = ARY_blank }
 }
 
 defined_text = {
-	name = ARF_WSd_GetEff_sp
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 1 compare = equals } } localization_key = arf_wsd_gb_sp_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 2 compare = equals } } localization_key = arf_wsd_gb_sp_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 3 compare = equals } } localization_key = arf_wsd_gb_sp_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 4 compare = equals } } localization_key = arf_wsd_gb_sp_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 1 compare = equals } } localization_key = arf_wsd_as_sp_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 2 compare = equals } } localization_key = arf_wsd_as_sp_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 3 compare = equals } } localization_key = arf_wsd_as_sp_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 4 compare = equals } } localization_key = arf_wsd_as_sp_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 5 compare = equals } } localization_key = arf_wsd_as_sp_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 1 compare = equals } } localization_key = arf_wsd_dr_sp_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 2 compare = equals } } localization_key = arf_wsd_dr_sp_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 3 compare = equals } } localization_key = arf_wsd_dr_sp_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 4 compare = equals } } localization_key = arf_wsd_dr_sp_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 5 compare = equals } } localization_key = arf_wsd_dr_sp_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 6 compare = equals } } localization_key = arf_wsd_dr_sp_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 1 compare = equals } } localization_key = arf_wsd_ax_sp_1_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 2 compare = equals } } localization_key = arf_wsd_ax_sp_2_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 3 compare = equals } } localization_key = arf_wsd_ax_sp_3_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 4 compare = equals } } localization_key = arf_wsd_ax_sp_4_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 5 compare = equals } } localization_key = arf_wsd_ax_sp_5_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 6 compare = equals } } localization_key = arf_wsd_ax_sp_6_e }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_EMPTY_EFF }
+	name = ARY_slot_sec
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 1 compare = equals } } } localization_key = ARY_part_gb_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 2 compare = equals } } } localization_key = ARY_part_gb_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 3 compare = equals } } } localization_key = ARY_part_gb_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 4 compare = equals } } } localization_key = ARY_part_gb_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 5 compare = equals } } } localization_key = ARY_part_gb_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 1 compare = equals } } } localization_key = ARY_part_as_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 2 compare = equals } } } localization_key = ARY_part_as_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 3 compare = equals } } } localization_key = ARY_part_as_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 4 compare = equals } } } localization_key = ARY_part_as_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 5 compare = equals } } } localization_key = ARY_part_as_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 1 compare = equals } } } localization_key = ARY_part_dr_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 2 compare = equals } } } localization_key = ARY_part_dr_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 3 compare = equals } } } localization_key = ARY_part_dr_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 4 compare = equals } } } localization_key = ARY_part_dr_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 5 compare = equals } } } localization_key = ARY_part_dr_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 1 compare = equals } } } localization_key = ARY_part_ax_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 2 compare = equals } } } localization_key = ARY_part_ax_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 3 compare = equals } } } localization_key = ARY_part_ax_sec_3 }
+	text = { localization_key = ARY_notset }
 }
 
 defined_text = {
-	name = ARF_WSd_GetTitle
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_SUM_TITLE_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_SUM_TITLE_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_SUM_TITLE_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_SUM_TITLE_4 }
-	text = { localization_key = ARF_WSD_SUM_TITLE_1 }
+	name = ARY_eff_sec
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 1 compare = equals } } } localization_key = ARY_spec_gb_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 2 compare = equals } } } localization_key = ARY_spec_gb_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 3 compare = equals } } } localization_key = ARY_spec_gb_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 4 compare = equals } } } localization_key = ARY_spec_gb_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec = 5 compare = equals } } } localization_key = ARY_spec_gb_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 1 compare = equals } } } localization_key = ARY_spec_as_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 2 compare = equals } } } localization_key = ARY_spec_as_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 3 compare = equals } } } localization_key = ARY_spec_as_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 4 compare = equals } } } localization_key = ARY_spec_as_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec = 5 compare = equals } } } localization_key = ARY_spec_as_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 1 compare = equals } } } localization_key = ARY_spec_dr_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 2 compare = equals } } } localization_key = ARY_spec_dr_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 3 compare = equals } } } localization_key = ARY_spec_dr_sec_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 4 compare = equals } } } localization_key = ARY_spec_dr_sec_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec = 5 compare = equals } } } localization_key = ARY_spec_dr_sec_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 1 compare = equals } } } localization_key = ARY_spec_ax_sec_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 2 compare = equals } } } localization_key = ARY_spec_ax_sec_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec = 3 compare = equals } } } localization_key = ARY_spec_ax_sec_3 }
+	text = { localization_key = ARY_empty }
 }
 
 defined_text = {
-	name = ARF_WSd_GetDesc
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_SUM_DESC_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_SUM_DESC_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_SUM_DESC_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_SUM_DESC_4 }
-	text = { localization_key = ARF_WSD_SUM_DESC_1 }
+	name = ARY_fee_sec
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_sec0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_sec1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_sec2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_sec3 }
+	text = { localization_key = ARY_blank }
 }
 
 defined_text = {
-	name = ARF_WSd_GetCost
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_SUM_COST_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_SUM_COST_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_SUM_COST_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_SUM_COST_4 }
-	text = { localization_key = ARF_WSD_SUM_COST_1 }
+	name = ARY_slot_arm
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 1 compare = equals } } } localization_key = ARY_part_gb_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 2 compare = equals } } } localization_key = ARY_part_gb_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 3 compare = equals } } } localization_key = ARY_part_gb_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 4 compare = equals } } } localization_key = ARY_part_gb_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 1 compare = equals } } } localization_key = ARY_part_as_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 2 compare = equals } } } localization_key = ARY_part_as_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 3 compare = equals } } } localization_key = ARY_part_as_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 4 compare = equals } } } localization_key = ARY_part_as_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 5 compare = equals } } } localization_key = ARY_part_as_arm_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 1 compare = equals } } } localization_key = ARY_part_dr_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 2 compare = equals } } } localization_key = ARY_part_dr_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 3 compare = equals } } } localization_key = ARY_part_dr_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 4 compare = equals } } } localization_key = ARY_part_dr_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 5 compare = equals } } } localization_key = ARY_part_dr_arm_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 6 compare = equals } } } localization_key = ARY_part_dr_arm_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 1 compare = equals } } } localization_key = ARY_part_ax_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 2 compare = equals } } } localization_key = ARY_part_ax_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 3 compare = equals } } } localization_key = ARY_part_ax_arm_3 }
+	text = { localization_key = ARY_notset }
 }
 
 defined_text = {
-	name = ARF_WSd_GetDays
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_SUM_DAYS_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_SUM_DAYS_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_SUM_DAYS_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_SUM_DAYS_4 }
-	text = { localization_key = ARF_WSD_SUM_DAYS_1 }
+	name = ARY_eff_arm
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 1 compare = equals } } } localization_key = ARY_spec_gb_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 2 compare = equals } } } localization_key = ARY_spec_gb_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 3 compare = equals } } } localization_key = ARY_spec_gb_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm = 4 compare = equals } } } localization_key = ARY_spec_gb_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 1 compare = equals } } } localization_key = ARY_spec_as_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 2 compare = equals } } } localization_key = ARY_spec_as_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 3 compare = equals } } } localization_key = ARY_spec_as_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 4 compare = equals } } } localization_key = ARY_spec_as_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm = 5 compare = equals } } } localization_key = ARY_spec_as_arm_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 1 compare = equals } } } localization_key = ARY_spec_dr_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 2 compare = equals } } } localization_key = ARY_spec_dr_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 3 compare = equals } } } localization_key = ARY_spec_dr_arm_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 4 compare = equals } } } localization_key = ARY_spec_dr_arm_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 5 compare = equals } } } localization_key = ARY_spec_dr_arm_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm = 6 compare = equals } } } localization_key = ARY_spec_dr_arm_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 1 compare = equals } } } localization_key = ARY_spec_ax_arm_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 2 compare = equals } } } localization_key = ARY_spec_ax_arm_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm = 3 compare = equals } } } localization_key = ARY_spec_ax_arm_3 }
+	text = { localization_key = ARY_empty }
 }
 
 defined_text = {
-	name = ARF_WSd_GetStats
-	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARF_WSD_SUM_STATS_1 }
-	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARF_WSD_SUM_STATS_2 }
-	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARF_WSD_SUM_STATS_3 }
-	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARF_WSD_SUM_STATS_4 }
-	text = { localization_key = ARF_WSD_SUM_STATS_1 }
+	name = ARY_fee_arm
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_arm0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_arm1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_arm2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_arm3 }
+	text = { localization_key = ARY_blank }
+}
+
+defined_text = {
+	name = ARY_slot_eng
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 1 compare = equals } } } localization_key = ARY_part_gb_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 2 compare = equals } } } localization_key = ARY_part_gb_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 3 compare = equals } } } localization_key = ARY_part_gb_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 1 compare = equals } } } localization_key = ARY_part_as_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 2 compare = equals } } } localization_key = ARY_part_as_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 3 compare = equals } } } localization_key = ARY_part_as_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 4 compare = equals } } } localization_key = ARY_part_as_eng_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 1 compare = equals } } } localization_key = ARY_part_dr_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 2 compare = equals } } } localization_key = ARY_part_dr_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 3 compare = equals } } } localization_key = ARY_part_dr_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 4 compare = equals } } } localization_key = ARY_part_dr_eng_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 5 compare = equals } } } localization_key = ARY_part_dr_eng_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 1 compare = equals } } } localization_key = ARY_part_ax_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 2 compare = equals } } } localization_key = ARY_part_ax_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 3 compare = equals } } } localization_key = ARY_part_ax_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 4 compare = equals } } } localization_key = ARY_part_ax_eng_4 }
+	text = { localization_key = ARY_notset }
+}
+
+defined_text = {
+	name = ARY_eff_eng
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 1 compare = equals } } } localization_key = ARY_spec_gb_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 2 compare = equals } } } localization_key = ARY_spec_gb_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng = 3 compare = equals } } } localization_key = ARY_spec_gb_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 1 compare = equals } } } localization_key = ARY_spec_as_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 2 compare = equals } } } localization_key = ARY_spec_as_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 3 compare = equals } } } localization_key = ARY_spec_as_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng = 4 compare = equals } } } localization_key = ARY_spec_as_eng_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 1 compare = equals } } } localization_key = ARY_spec_dr_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 2 compare = equals } } } localization_key = ARY_spec_dr_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 3 compare = equals } } } localization_key = ARY_spec_dr_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 4 compare = equals } } } localization_key = ARY_spec_dr_eng_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng = 5 compare = equals } } } localization_key = ARY_spec_dr_eng_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 1 compare = equals } } } localization_key = ARY_spec_ax_eng_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 2 compare = equals } } } localization_key = ARY_spec_ax_eng_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 3 compare = equals } } } localization_key = ARY_spec_ax_eng_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng = 4 compare = equals } } } localization_key = ARY_spec_ax_eng_4 }
+	text = { localization_key = ARY_empty }
+}
+
+defined_text = {
+	name = ARY_fee_eng
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_eng0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_eng1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_eng2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_eng3 }
+	text = { localization_key = ARY_blank }
+}
+
+defined_text = {
+	name = ARY_slot_fc
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 1 compare = equals } } } localization_key = ARY_part_gb_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 2 compare = equals } } } localization_key = ARY_part_gb_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 3 compare = equals } } } localization_key = ARY_part_gb_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 1 compare = equals } } } localization_key = ARY_part_as_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 2 compare = equals } } } localization_key = ARY_part_as_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 3 compare = equals } } } localization_key = ARY_part_as_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 4 compare = equals } } } localization_key = ARY_part_as_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 5 compare = equals } } } localization_key = ARY_part_as_fc_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 6 compare = equals } } } localization_key = ARY_part_as_fc_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 1 compare = equals } } } localization_key = ARY_part_dr_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 2 compare = equals } } } localization_key = ARY_part_dr_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 3 compare = equals } } } localization_key = ARY_part_dr_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 4 compare = equals } } } localization_key = ARY_part_dr_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 5 compare = equals } } } localization_key = ARY_part_dr_fc_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 6 compare = equals } } } localization_key = ARY_part_dr_fc_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 7 compare = equals } } } localization_key = ARY_part_dr_fc_7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 1 compare = equals } } } localization_key = ARY_part_ax_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 2 compare = equals } } } localization_key = ARY_part_ax_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 3 compare = equals } } } localization_key = ARY_part_ax_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 4 compare = equals } } } localization_key = ARY_part_ax_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 5 compare = equals } } } localization_key = ARY_part_ax_fc_5 }
+	text = { localization_key = ARY_notset }
+}
+
+defined_text = {
+	name = ARY_eff_fc
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 1 compare = equals } } } localization_key = ARY_spec_gb_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 2 compare = equals } } } localization_key = ARY_spec_gb_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc = 3 compare = equals } } } localization_key = ARY_spec_gb_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 1 compare = equals } } } localization_key = ARY_spec_as_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 2 compare = equals } } } localization_key = ARY_spec_as_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 3 compare = equals } } } localization_key = ARY_spec_as_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 4 compare = equals } } } localization_key = ARY_spec_as_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 5 compare = equals } } } localization_key = ARY_spec_as_fc_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc = 6 compare = equals } } } localization_key = ARY_spec_as_fc_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 1 compare = equals } } } localization_key = ARY_spec_dr_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 2 compare = equals } } } localization_key = ARY_spec_dr_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 3 compare = equals } } } localization_key = ARY_spec_dr_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 4 compare = equals } } } localization_key = ARY_spec_dr_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 5 compare = equals } } } localization_key = ARY_spec_dr_fc_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 6 compare = equals } } } localization_key = ARY_spec_dr_fc_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc = 7 compare = equals } } } localization_key = ARY_spec_dr_fc_7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 1 compare = equals } } } localization_key = ARY_spec_ax_fc_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 2 compare = equals } } } localization_key = ARY_spec_ax_fc_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 3 compare = equals } } } localization_key = ARY_spec_ax_fc_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 4 compare = equals } } } localization_key = ARY_spec_ax_fc_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc = 5 compare = equals } } } localization_key = ARY_spec_ax_fc_5 }
+	text = { localization_key = ARY_empty }
+}
+
+defined_text = {
+	name = ARY_fee_fc
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_fc0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_fc1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_fc2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_fc3 }
+	text = { localization_key = ARY_blank }
+}
+
+defined_text = {
+	name = ARY_slot_ammo
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 1 compare = equals } } } localization_key = ARY_part_gb_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 2 compare = equals } } } localization_key = ARY_part_gb_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 3 compare = equals } } } localization_key = ARY_part_gb_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 4 compare = equals } } } localization_key = ARY_part_gb_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 5 compare = equals } } } localization_key = ARY_part_gb_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 1 compare = equals } } } localization_key = ARY_part_as_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 2 compare = equals } } } localization_key = ARY_part_as_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 3 compare = equals } } } localization_key = ARY_part_as_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 4 compare = equals } } } localization_key = ARY_part_as_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 5 compare = equals } } } localization_key = ARY_part_as_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 1 compare = equals } } } localization_key = ARY_part_dr_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 2 compare = equals } } } localization_key = ARY_part_dr_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 3 compare = equals } } } localization_key = ARY_part_dr_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 4 compare = equals } } } localization_key = ARY_part_dr_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 5 compare = equals } } } localization_key = ARY_part_dr_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 1 compare = equals } } } localization_key = ARY_part_ax_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 2 compare = equals } } } localization_key = ARY_part_ax_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 3 compare = equals } } } localization_key = ARY_part_ax_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 4 compare = equals } } } localization_key = ARY_part_ax_ammo_4 }
+	text = { localization_key = ARY_notset }
+}
+
+defined_text = {
+	name = ARY_eff_ammo
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 1 compare = equals } } } localization_key = ARY_spec_gb_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 2 compare = equals } } } localization_key = ARY_spec_gb_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 3 compare = equals } } } localization_key = ARY_spec_gb_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 4 compare = equals } } } localization_key = ARY_spec_gb_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo = 5 compare = equals } } } localization_key = ARY_spec_gb_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 1 compare = equals } } } localization_key = ARY_spec_as_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 2 compare = equals } } } localization_key = ARY_spec_as_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 3 compare = equals } } } localization_key = ARY_spec_as_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 4 compare = equals } } } localization_key = ARY_spec_as_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo = 5 compare = equals } } } localization_key = ARY_spec_as_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 1 compare = equals } } } localization_key = ARY_spec_dr_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 2 compare = equals } } } localization_key = ARY_spec_dr_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 3 compare = equals } } } localization_key = ARY_spec_dr_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 4 compare = equals } } } localization_key = ARY_spec_dr_ammo_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo = 5 compare = equals } } } localization_key = ARY_spec_dr_ammo_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 1 compare = equals } } } localization_key = ARY_spec_ax_ammo_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 2 compare = equals } } } localization_key = ARY_spec_ax_ammo_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 3 compare = equals } } } localization_key = ARY_spec_ax_ammo_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo = 4 compare = equals } } } localization_key = ARY_spec_ax_ammo_4 }
+	text = { localization_key = ARY_empty }
+}
+
+defined_text = {
+	name = ARY_fee_ammo
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_ammo0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_ammo1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_ammo2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_ammo3 }
+	text = { localization_key = ARY_blank }
+}
+
+defined_text = {
+	name = ARY_slot_sp
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 1 compare = equals } } } localization_key = ARY_part_gb_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 2 compare = equals } } } localization_key = ARY_part_gb_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 3 compare = equals } } } localization_key = ARY_part_gb_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 4 compare = equals } } } localization_key = ARY_part_gb_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 1 compare = equals } } } localization_key = ARY_part_as_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 2 compare = equals } } } localization_key = ARY_part_as_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 3 compare = equals } } } localization_key = ARY_part_as_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 4 compare = equals } } } localization_key = ARY_part_as_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 5 compare = equals } } } localization_key = ARY_part_as_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 1 compare = equals } } } localization_key = ARY_part_dr_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 2 compare = equals } } } localization_key = ARY_part_dr_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 3 compare = equals } } } localization_key = ARY_part_dr_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 4 compare = equals } } } localization_key = ARY_part_dr_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 5 compare = equals } } } localization_key = ARY_part_dr_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 6 compare = equals } } } localization_key = ARY_part_dr_sp_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 1 compare = equals } } } localization_key = ARY_part_ax_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 2 compare = equals } } } localization_key = ARY_part_ax_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 3 compare = equals } } } localization_key = ARY_part_ax_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 4 compare = equals } } } localization_key = ARY_part_ax_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 5 compare = equals } } } localization_key = ARY_part_ax_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 6 compare = equals } } } localization_key = ARY_part_ax_sp_6 }
+	text = { localization_key = ARY_notset }
+}
+
+defined_text = {
+	name = ARY_eff_sp
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 1 compare = equals } } } localization_key = ARY_spec_gb_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 2 compare = equals } } } localization_key = ARY_spec_gb_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 3 compare = equals } } } localization_key = ARY_spec_gb_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp = 4 compare = equals } } } localization_key = ARY_spec_gb_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 1 compare = equals } } } localization_key = ARY_spec_as_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 2 compare = equals } } } localization_key = ARY_spec_as_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 3 compare = equals } } } localization_key = ARY_spec_as_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 4 compare = equals } } } localization_key = ARY_spec_as_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp = 5 compare = equals } } } localization_key = ARY_spec_as_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 1 compare = equals } } } localization_key = ARY_spec_dr_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 2 compare = equals } } } localization_key = ARY_spec_dr_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 3 compare = equals } } } localization_key = ARY_spec_dr_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 4 compare = equals } } } localization_key = ARY_spec_dr_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 5 compare = equals } } } localization_key = ARY_spec_dr_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp = 6 compare = equals } } } localization_key = ARY_spec_dr_sp_6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 1 compare = equals } } } localization_key = ARY_spec_ax_sp_1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 2 compare = equals } } } localization_key = ARY_spec_ax_sp_2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 3 compare = equals } } } localization_key = ARY_spec_ax_sp_3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 4 compare = equals } } } localization_key = ARY_spec_ax_sp_4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 5 compare = equals } } } localization_key = ARY_spec_ax_sp_5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp = 6 compare = equals } } } localization_key = ARY_spec_ax_sp_6 }
+	text = { localization_key = ARY_empty }
+}
+
+defined_text = {
+	name = ARY_fee_sp
+	text = { trigger = { check_variable = { arf_ws_cur = 1 compare = equals } } localization_key = ARY_fee_sp0 }
+	text = { trigger = { check_variable = { arf_ws_cur = 2 compare = equals } } localization_key = ARY_fee_sp1 }
+	text = { trigger = { check_variable = { arf_ws_cur = 3 compare = equals } } localization_key = ARY_fee_sp2 }
+	text = { trigger = { check_variable = { arf_ws_cur = 4 compare = equals } } localization_key = ARY_fee_sp3 }
+	text = { localization_key = ARY_blank }
+}
+
+defined_text = {
+	name = ARY_fig_soft
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_soft > 0 } } } localization_key = ARY_fig_soft_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_soft < 0 } } } localization_key = ARY_fig_soft_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_soft > 0 } } } localization_key = ARY_fig_soft_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_soft < 0 } } } localization_key = ARY_fig_soft_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_soft > 0 } } } localization_key = ARY_fig_soft_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_soft < 0 } } } localization_key = ARY_fig_soft_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_soft > 0 } } } localization_key = ARY_fig_soft_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_soft < 0 } } } localization_key = ARY_fig_soft_ax1 }
+	text = { localization_key = ARY_fig_soft_default }
+}
+
+defined_text = {
+	name = ARY_fig_hard
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_hard > 0 } } } localization_key = ARY_fig_hard_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_hard < 0 } } } localization_key = ARY_fig_hard_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_hard > 0 } } } localization_key = ARY_fig_hard_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_hard < 0 } } } localization_key = ARY_fig_hard_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_hard > 0 } } } localization_key = ARY_fig_hard_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_hard < 0 } } } localization_key = ARY_fig_hard_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_hard > 0 } } } localization_key = ARY_fig_hard_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_hard < 0 } } } localization_key = ARY_fig_hard_ax1 }
+	text = { localization_key = ARY_fig_hard_default }
+}
+
+defined_text = {
+	name = ARY_fig_ap
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ap > 0 } } } localization_key = ARY_fig_ap_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ap < 0 } } } localization_key = ARY_fig_ap_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ap > 0 } } } localization_key = ARY_fig_ap_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ap < 0 } } } localization_key = ARY_fig_ap_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ap > 0 } } } localization_key = ARY_fig_ap_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ap < 0 } } } localization_key = ARY_fig_ap_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ap > 0 } } } localization_key = ARY_fig_ap_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ap < 0 } } } localization_key = ARY_fig_ap_ax1 }
+	text = { localization_key = ARY_fig_ap_default }
+}
+
+defined_text = {
+	name = ARY_fig_armor
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_armor > 0 } } } localization_key = ARY_fig_armor_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_armor < 0 } } } localization_key = ARY_fig_armor_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_armor > 0 } } } localization_key = ARY_fig_armor_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_armor < 0 } } } localization_key = ARY_fig_armor_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_armor > 0 } } } localization_key = ARY_fig_armor_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_armor < 0 } } } localization_key = ARY_fig_armor_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_armor > 0 } } } localization_key = ARY_fig_armor_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_armor < 0 } } } localization_key = ARY_fig_armor_ax1 }
+	text = { localization_key = ARY_fig_armor_default }
+}
+
+defined_text = {
+	name = ARY_fig_def
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_def > 0 } } } localization_key = ARY_fig_def_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_def < 0 } } } localization_key = ARY_fig_def_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_def > 0 } } } localization_key = ARY_fig_def_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_def < 0 } } } localization_key = ARY_fig_def_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_def > 0 } } } localization_key = ARY_fig_def_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_def < 0 } } } localization_key = ARY_fig_def_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_def > 0 } } } localization_key = ARY_fig_def_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_def < 0 } } } localization_key = ARY_fig_def_ax1 }
+	text = { localization_key = ARY_fig_def_default }
+}
+
+defined_text = {
+	name = ARY_fig_brk
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_brk > 0 } } } localization_key = ARY_fig_brk_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_brk < 0 } } } localization_key = ARY_fig_brk_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_brk > 0 } } } localization_key = ARY_fig_brk_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_brk < 0 } } } localization_key = ARY_fig_brk_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_brk > 0 } } } localization_key = ARY_fig_brk_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_brk < 0 } } } localization_key = ARY_fig_brk_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_brk > 0 } } } localization_key = ARY_fig_brk_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_brk < 0 } } } localization_key = ARY_fig_brk_ax1 }
+	text = { localization_key = ARY_fig_brk_default }
+}
+
+defined_text = {
+	name = ARY_fig_air
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_air > 0 } } } localization_key = ARY_fig_air_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_air < 0 } } } localization_key = ARY_fig_air_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_air > 0 } } } localization_key = ARY_fig_air_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_air < 0 } } } localization_key = ARY_fig_air_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_air > 0 } } } localization_key = ARY_fig_air_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_air < 0 } } } localization_key = ARY_fig_air_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_air > 0 } } } localization_key = ARY_fig_air_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_air < 0 } } } localization_key = ARY_fig_air_ax1 }
+	text = { localization_key = ARY_fig_air_default }
+}
+
+defined_text = {
+	name = ARY_fig_hardness
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_hardness > 0 } } } localization_key = ARY_fig_hardness_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_hardness < 0 } } } localization_key = ARY_fig_hardness_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_hardness > 0 } } } localization_key = ARY_fig_hardness_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_hardness < 0 } } } localization_key = ARY_fig_hardness_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_hardness > 0 } } } localization_key = ARY_fig_hardness_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_hardness < 0 } } } localization_key = ARY_fig_hardness_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_hardness > 0 } } } localization_key = ARY_fig_hardness_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_hardness < 0 } } } localization_key = ARY_fig_hardness_ax1 }
+	text = { localization_key = ARY_fig_hardness_default }
+}
+
+defined_text = {
+	name = ARY_fig_rel
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_rel > 0 } } } localization_key = ARY_fig_rel_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_rel < 0 } } } localization_key = ARY_fig_rel_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_rel > 0 } } } localization_key = ARY_fig_rel_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_rel < 0 } } } localization_key = ARY_fig_rel_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_rel > 0 } } } localization_key = ARY_fig_rel_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_rel < 0 } } } localization_key = ARY_fig_rel_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_rel > 0 } } } localization_key = ARY_fig_rel_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_rel < 0 } } } localization_key = ARY_fig_rel_ax1 }
+	text = { localization_key = ARY_fig_rel_default }
+}
+
+defined_text = {
+	name = ARY_fig_bnatk
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnatk > 0 } } } localization_key = ARY_fig_bnatk_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnatk < 0 } } } localization_key = ARY_fig_bnatk_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnatk > 0 } } } localization_key = ARY_fig_bnatk_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnatk < 0 } } } localization_key = ARY_fig_bnatk_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnatk > 0 } } } localization_key = ARY_fig_bnatk_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnatk < 0 } } } localization_key = ARY_fig_bnatk_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnatk > 0 } } } localization_key = ARY_fig_bnatk_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnatk < 0 } } } localization_key = ARY_fig_bnatk_ax1 }
+	text = { localization_key = ARY_fig_bnatk_default }
+}
+
+defined_text = {
+	name = ARY_fig_bndef
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bndef > 0 } } } localization_key = ARY_fig_bndef_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bndef < 0 } } } localization_key = ARY_fig_bndef_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bndef > 0 } } } localization_key = ARY_fig_bndef_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bndef < 0 } } } localization_key = ARY_fig_bndef_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bndef > 0 } } } localization_key = ARY_fig_bndef_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bndef < 0 } } } localization_key = ARY_fig_bndef_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bndef > 0 } } } localization_key = ARY_fig_bndef_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bndef < 0 } } } localization_key = ARY_fig_bndef_ax1 }
+	text = { localization_key = ARY_fig_bndef_default }
+}
+
+defined_text = {
+	name = ARY_fig_bnspd
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnspd > 0 } } } localization_key = ARY_fig_bnspd_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnspd < 0 } } } localization_key = ARY_fig_bnspd_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnspd > 0 } } } localization_key = ARY_fig_bnspd_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnspd < 0 } } } localization_key = ARY_fig_bnspd_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnspd > 0 } } } localization_key = ARY_fig_bnspd_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnspd < 0 } } } localization_key = ARY_fig_bnspd_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnspd > 0 } } } localization_key = ARY_fig_bnspd_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnspd < 0 } } } localization_key = ARY_fig_bnspd_ax1 }
+	text = { localization_key = ARY_fig_bnspd_default }
+}
+
+defined_text = {
+	name = ARY_fig_bnorg
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnorg > 0 } } } localization_key = ARY_fig_bnorg_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnorg < 0 } } } localization_key = ARY_fig_bnorg_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnorg > 0 } } } localization_key = ARY_fig_bnorg_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnorg < 0 } } } localization_key = ARY_fig_bnorg_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnorg > 0 } } } localization_key = ARY_fig_bnorg_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnorg < 0 } } } localization_key = ARY_fig_bnorg_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnorg > 0 } } } localization_key = ARY_fig_bnorg_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnorg < 0 } } } localization_key = ARY_fig_bnorg_ax1 }
+	text = { localization_key = ARY_fig_bnorg_default }
+}
+
+defined_text = {
+	name = ARY_fig_bnhp
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnhp > 0 } } } localization_key = ARY_fig_bnhp_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_bnhp < 0 } } } localization_key = ARY_fig_bnhp_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnhp > 0 } } } localization_key = ARY_fig_bnhp_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_bnhp < 0 } } } localization_key = ARY_fig_bnhp_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnhp > 0 } } } localization_key = ARY_fig_bnhp_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_bnhp < 0 } } } localization_key = ARY_fig_bnhp_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnhp > 0 } } } localization_key = ARY_fig_bnhp_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_bnhp < 0 } } } localization_key = ARY_fig_bnhp_ax1 }
+	text = { localization_key = ARY_fig_bnhp_default }
+}
+
+defined_text = {
+	name = ARY_message
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } ARY_legacy = yes } } localization_key = ARY_message_gb0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_confirm = 1 compare = equals } } } localization_key = ARY_message_gb1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 0 compare = equals } NOT = { ARY_room_gb = yes } } } } localization_key = ARY_message_gb2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } } localization_key = ARY_message_gb3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 2 compare = equals } NOT = { ARY_room_gb = yes } } } } localization_key = ARY_message_gb4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 2 compare = equals } } } localization_key = ARY_message_gb5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_queue = 1 compare = equals } } } localization_key = ARY_message_gb6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } ARY_batch_gb = yes } } localization_key = ARY_message_gb7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_crew = 1 compare = equals } } } localization_key = ARY_message_gb8 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_crew > 0 } } } localization_key = ARY_message_gb9 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_cost > ary_free } } } localization_key = ARY_message_gb10 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } ARY_legacy = yes } } localization_key = ARY_message_as0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_confirm = 2 compare = equals } } } localization_key = ARY_message_as1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 0 compare = equals } NOT = { ARY_room_as = yes } } } } localization_key = ARY_message_as2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } } localization_key = ARY_message_as3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 2 compare = equals } NOT = { ARY_room_as = yes } } } } localization_key = ARY_message_as4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 2 compare = equals } } } localization_key = ARY_message_as5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_queue = 1 compare = equals } } } localization_key = ARY_message_as6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } ARY_batch_as = yes } } localization_key = ARY_message_as7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_crew = 2 compare = equals } } } localization_key = ARY_message_as8 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_crew > 0 } } } localization_key = ARY_message_as9 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_cost > ary_free } } } localization_key = ARY_message_as10 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } ARY_legacy = yes } } localization_key = ARY_message_dr0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_confirm = 3 compare = equals } } } localization_key = ARY_message_dr1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 0 compare = equals } NOT = { ARY_room_dr = yes } } } } localization_key = ARY_message_dr2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } } localization_key = ARY_message_dr3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 2 compare = equals } NOT = { ARY_room_dr = yes } } } } localization_key = ARY_message_dr4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 2 compare = equals } } } localization_key = ARY_message_dr5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_queue = 1 compare = equals } } } localization_key = ARY_message_dr6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } ARY_batch_dr = yes } } localization_key = ARY_message_dr7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_crew = 3 compare = equals } } } localization_key = ARY_message_dr8 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_crew > 0 } } } localization_key = ARY_message_dr9 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_cost > ary_free } } } localization_key = ARY_message_dr10 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } ARY_legacy = yes } } localization_key = ARY_message_ax0 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_confirm = 4 compare = equals } } } localization_key = ARY_message_ax1 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 0 compare = equals } NOT = { ARY_room_ax = yes } } } } localization_key = ARY_message_ax2 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } localization_key = ARY_message_ax3 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 2 compare = equals } NOT = { ARY_room_ax = yes } } } } localization_key = ARY_message_ax4 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 2 compare = equals } } } localization_key = ARY_message_ax5 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_queue = 1 compare = equals } } } localization_key = ARY_message_ax6 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } ARY_batch_ax = yes } } localization_key = ARY_message_ax7 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_crew = 4 compare = equals } } } localization_key = ARY_message_ax8 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_crew > 0 } } } localization_key = ARY_message_ax9 }
+	text = { trigger = { AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_cost > ary_free } } } localization_key = ARY_message_ax10 }
+	text = { localization_key = ARY_message_default }
 }

@@ -1,0 +1,115 @@
+ARY_legacy = {
+	OR = { has_dynamic_modifier = { modifier = arf_gunboat_under_construction } has_dynamic_modifier = { modifier = arf_assault_ship_under_construction } has_dynamic_modifier = { modifier = arf_dreadnought_under_construction } has_dynamic_modifier = { modifier = arf_auxiliary_ship_under_construction } }
+}
+
+ARY_edit_gb = {
+	AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } NOT = { ARY_legacy = yes } }
+}
+
+ARY_room_gb = {
+	AND = { NOT = { ARY_legacy = yes } NOT = { check_variable = { arf_ws_gb_cost > ary_free } } check_variable = { arf_ws_gb_cost > 0 } }
+}
+
+ARY_start_gb = {
+	AND = { ARY_edit_gb = yes ARY_room_gb = yes }
+}
+
+ARY_resume_gb = {
+	AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 2 compare = equals } ARY_room_gb = yes }
+}
+
+ARY_boost_gb = {
+	AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 1 compare = equals } check_variable = { ary_crew = 0 compare = equals } ARY_room_gb = yes check_variable = { ary_gb_left > 1 } }
+}
+
+ARY_batch_gb = {
+	AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 1 compare = equals } check_variable = { ary_gb_stage = 2 compare = equals } check_variable = { ary_gb_queue = 0 compare = equals } }
+}
+
+ARY_unbatch_gb = {
+	AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run > 0 } check_variable = { ary_gb_queue = 1 compare = equals } }
+}
+
+ARY_edit_as = {
+	AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } NOT = { ARY_legacy = yes } }
+}
+
+ARY_room_as = {
+	AND = { NOT = { ARY_legacy = yes } NOT = { check_variable = { arf_ws_as_cost > ary_free } } check_variable = { arf_ws_as_cost > 0 } }
+}
+
+ARY_start_as = {
+	AND = { ARY_edit_as = yes ARY_room_as = yes }
+}
+
+ARY_resume_as = {
+	AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 2 compare = equals } ARY_room_as = yes }
+}
+
+ARY_boost_as = {
+	AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 1 compare = equals } check_variable = { ary_crew = 0 compare = equals } ARY_room_as = yes check_variable = { ary_as_left > 1 } }
+}
+
+ARY_batch_as = {
+	AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 1 compare = equals } check_variable = { ary_as_stage = 2 compare = equals } check_variable = { ary_as_queue = 0 compare = equals } }
+}
+
+ARY_unbatch_as = {
+	AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run > 0 } check_variable = { ary_as_queue = 1 compare = equals } }
+}
+
+ARY_edit_dr = {
+	AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } NOT = { ARY_legacy = yes } }
+}
+
+ARY_room_dr = {
+	AND = { NOT = { ARY_legacy = yes } NOT = { check_variable = { arf_ws_dr_cost > ary_free } } check_variable = { arf_ws_dr_cost > 0 } }
+}
+
+ARY_start_dr = {
+	AND = { ARY_edit_dr = yes ARY_room_dr = yes }
+}
+
+ARY_resume_dr = {
+	AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 2 compare = equals } ARY_room_dr = yes }
+}
+
+ARY_boost_dr = {
+	AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 1 compare = equals } check_variable = { ary_crew = 0 compare = equals } ARY_room_dr = yes check_variable = { ary_dr_left > 1 } }
+}
+
+ARY_batch_dr = {
+	AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 1 compare = equals } check_variable = { ary_dr_stage = 2 compare = equals } check_variable = { ary_dr_queue = 0 compare = equals } }
+}
+
+ARY_unbatch_dr = {
+	AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run > 0 } check_variable = { ary_dr_queue = 1 compare = equals } }
+}
+
+ARY_edit_ax = {
+	AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } NOT = { ARY_legacy = yes } }
+}
+
+ARY_room_ax = {
+	AND = { NOT = { ARY_legacy = yes } NOT = { check_variable = { arf_ws_ax_cost > ary_free } } check_variable = { arf_ws_ax_cost > 0 } }
+}
+
+ARY_start_ax = {
+	AND = { ARY_edit_ax = yes ARY_room_ax = yes }
+}
+
+ARY_resume_ax = {
+	AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 2 compare = equals } ARY_room_ax = yes }
+}
+
+ARY_boost_ax = {
+	AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 1 compare = equals } check_variable = { ary_crew = 0 compare = equals } ARY_room_ax = yes check_variable = { ary_ax_left > 1 } }
+}
+
+ARY_batch_ax = {
+	AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 1 compare = equals } check_variable = { ary_ax_stage = 2 compare = equals } check_variable = { ary_ax_queue = 0 compare = equals } }
+}
+
+ARY_unbatch_ax = {
+	AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run > 0 } check_variable = { ary_ax_queue = 1 compare = equals } }
+}

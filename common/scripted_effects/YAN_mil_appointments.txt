@@ -1,0 +1,1097 @@
+# 陆军 · 重岳
+YAN_MR_post_army_yue = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_army_chief_yue_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_yue_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_yue_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_army_chief_yue_appointed
+		clr_country_flag = YAN_MR_army_chief_nian_appointed
+		clr_country_flag = YAN_MR_army_chief_wang_appointed
+		clr_country_flag = YAN_MR_army_chief_shi_appointed
+		clr_country_flag = YAN_MR_army_chief_chen_appointed
+		set_country_flag = YAN_MR_army_chief_yue_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 陆军 · 重岳 · 玉门授拳
+YAN_MR_army_yue_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_yue_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_army_tactics = 10 }
+		add_to_variable = { YAN_MR_army_doctrine = 30 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 重岳 · 演武定阵
+YAN_MR_army_yue_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_yue_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_army_gear < 100 } } subtract_from_variable = { YAN_MR_army_gear = 10 } }
+		add_to_variable = { YAN_MR_army_tactics = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 重岳 · 行营百炼
+YAN_MR_army_yue_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_yue_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_army_gear = 20 }
+		if = { limit = { check_variable = { YAN_MR_army_tactics < 100 } } subtract_from_variable = { YAN_MR_army_tactics = 10 } }
+		add_to_variable = { YAN_MR_army_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 年
+YAN_MR_post_army_nian = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_army_chief_nian_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_nian_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_nian_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_army_chief_yue_appointed
+		clr_country_flag = YAN_MR_army_chief_nian_appointed
+		clr_country_flag = YAN_MR_army_chief_wang_appointed
+		clr_country_flag = YAN_MR_army_chief_shi_appointed
+		clr_country_flag = YAN_MR_army_chief_chen_appointed
+		set_country_flag = YAN_MR_army_chief_nian_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 陆军 · 年 · 开炉试铸
+YAN_MR_army_nian_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_nian_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_army_gear = 40 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 年 · 百工合造
+YAN_MR_army_nian_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_nian_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_army_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_army_doctrine < 100 } } subtract_from_variable = { YAN_MR_army_doctrine = 10 } }
+		add_to_variable = { YAN_MR_army_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 年 · 以器演法
+YAN_MR_army_nian_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_nian_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		if = { limit = { check_variable = { YAN_MR_army_gear < 100 } } subtract_from_variable = { YAN_MR_army_gear = 10 } }
+		add_to_variable = { YAN_MR_army_tactics = 20 }
+		add_to_variable = { YAN_MR_army_doctrine = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 望
+YAN_MR_post_army_wang = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_army_chief_wang_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_wang_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_wang_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_army_chief_yue_appointed
+		clr_country_flag = YAN_MR_army_chief_nian_appointed
+		clr_country_flag = YAN_MR_army_chief_wang_appointed
+		clr_country_flag = YAN_MR_army_chief_shi_appointed
+		clr_country_flag = YAN_MR_army_chief_chen_appointed
+		set_country_flag = YAN_MR_army_chief_wang_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 陆军 · 望 · 落子争先
+YAN_MR_army_wang_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_wang_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_army_gear < 100 } } subtract_from_variable = { YAN_MR_army_gear = 10 } }
+		add_to_variable = { YAN_MR_army_tactics = 30 }
+		add_to_variable = { YAN_MR_army_doctrine = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 望 · 通盘筹算
+YAN_MR_army_wang_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_wang_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_army_tactics < 100 } } subtract_from_variable = { YAN_MR_army_tactics = 10 } }
+		add_to_variable = { YAN_MR_army_doctrine = 10 }
+		add_to_variable = { YAN_MR_army_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 望 · 弃子取势
+YAN_MR_army_wang_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_wang_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_army_gear = 30 }
+		add_to_variable = { YAN_MR_army_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 20 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 老天师
+YAN_MR_post_army_shi = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_army_chief_shi_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_shi_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_shi_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_army_chief_yue_appointed
+		clr_country_flag = YAN_MR_army_chief_nian_appointed
+		clr_country_flag = YAN_MR_army_chief_wang_appointed
+		clr_country_flag = YAN_MR_army_chief_shi_appointed
+		clr_country_flag = YAN_MR_army_chief_chen_appointed
+		set_country_flag = YAN_MR_army_chief_shi_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 陆军 · 老天师 · 传箓授业
+YAN_MR_army_shi_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_shi_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_army_gear < 100 } } subtract_from_variable = { YAN_MR_army_gear = 10 } }
+		add_to_variable = { YAN_MR_army_doctrine = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 老天师 · 观象布阵
+YAN_MR_army_shi_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_shi_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_army_tactics = 20 }
+		if = { limit = { check_variable = { YAN_MR_army_doctrine < 100 } } subtract_from_variable = { YAN_MR_army_doctrine = 10 } }
+		add_to_variable = { YAN_MR_army_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 老天师 · 符器合参
+YAN_MR_army_shi_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_shi_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_army_gear = 30 }
+		add_to_variable = { YAN_MR_army_tactics = 10 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 陈晖洁
+YAN_MR_post_army_chen = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_army_chief_chen_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_chen_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_chen_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_army_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_army_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+		}
+		clr_country_flag = YAN_MR_army_chief_yue_appointed
+		clr_country_flag = YAN_MR_army_chief_nian_appointed
+		clr_country_flag = YAN_MR_army_chief_wang_appointed
+		clr_country_flag = YAN_MR_army_chief_shi_appointed
+		clr_country_flag = YAN_MR_army_chief_chen_appointed
+		set_country_flag = YAN_MR_army_chief_chen_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 陆军 · 陈晖洁 · 清点军资
+YAN_MR_army_chen_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_chen_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_army_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_army_tactics < 100 } } subtract_from_variable = { YAN_MR_army_tactics = 10 } }
+		add_to_variable = { YAN_MR_army_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 陈晖洁 · 联合巡防
+YAN_MR_army_chen_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_chen_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_army_tactics = 30 }
+		add_to_variable = { YAN_MR_army_supply = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 陆军 · 陈晖洁 · 整饬军纪
+YAN_MR_army_chen_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_chen_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_army_gear = 20 }
+		add_to_variable = { YAN_MR_army_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 重岳
+YAN_MR_post_air_yue = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_air_chief_yue_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_yue_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_yue_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_air_chief_yue_appointed
+		clr_country_flag = YAN_MR_air_chief_nian_appointed
+		clr_country_flag = YAN_MR_air_chief_wang_appointed
+		clr_country_flag = YAN_MR_air_chief_shi_appointed
+		clr_country_flag = YAN_MR_air_chief_chen_appointed
+		set_country_flag = YAN_MR_air_chief_yue_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 空军 · 重岳 · 玉门授拳
+YAN_MR_air_yue_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_yue_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_air_tactics = 10 }
+		add_to_variable = { YAN_MR_air_doctrine = 30 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 重岳 · 演武定阵
+YAN_MR_air_yue_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_yue_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_air_gear < 100 } } subtract_from_variable = { YAN_MR_air_gear = 10 } }
+		add_to_variable = { YAN_MR_air_tactics = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 重岳 · 行营百炼
+YAN_MR_air_yue_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_yue_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_air_gear = 20 }
+		if = { limit = { check_variable = { YAN_MR_air_tactics < 100 } } subtract_from_variable = { YAN_MR_air_tactics = 10 } }
+		add_to_variable = { YAN_MR_air_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 年
+YAN_MR_post_air_nian = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_air_chief_nian_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_nian_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_nian_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_air_chief_yue_appointed
+		clr_country_flag = YAN_MR_air_chief_nian_appointed
+		clr_country_flag = YAN_MR_air_chief_wang_appointed
+		clr_country_flag = YAN_MR_air_chief_shi_appointed
+		clr_country_flag = YAN_MR_air_chief_chen_appointed
+		set_country_flag = YAN_MR_air_chief_nian_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 空军 · 年 · 开炉试铸
+YAN_MR_air_nian_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_nian_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_air_gear = 40 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 年 · 百工合造
+YAN_MR_air_nian_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_nian_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_air_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_air_doctrine < 100 } } subtract_from_variable = { YAN_MR_air_doctrine = 10 } }
+		add_to_variable = { YAN_MR_air_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 年 · 以器演法
+YAN_MR_air_nian_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_nian_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		if = { limit = { check_variable = { YAN_MR_air_gear < 100 } } subtract_from_variable = { YAN_MR_air_gear = 10 } }
+		add_to_variable = { YAN_MR_air_tactics = 20 }
+		add_to_variable = { YAN_MR_air_doctrine = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 望
+YAN_MR_post_air_wang = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_air_chief_wang_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_wang_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_wang_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_air_chief_yue_appointed
+		clr_country_flag = YAN_MR_air_chief_nian_appointed
+		clr_country_flag = YAN_MR_air_chief_wang_appointed
+		clr_country_flag = YAN_MR_air_chief_shi_appointed
+		clr_country_flag = YAN_MR_air_chief_chen_appointed
+		set_country_flag = YAN_MR_air_chief_wang_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 空军 · 望 · 落子争先
+YAN_MR_air_wang_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_wang_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_air_gear < 100 } } subtract_from_variable = { YAN_MR_air_gear = 10 } }
+		add_to_variable = { YAN_MR_air_tactics = 30 }
+		add_to_variable = { YAN_MR_air_doctrine = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 望 · 通盘筹算
+YAN_MR_air_wang_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_wang_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_air_tactics < 100 } } subtract_from_variable = { YAN_MR_air_tactics = 10 } }
+		add_to_variable = { YAN_MR_air_doctrine = 10 }
+		add_to_variable = { YAN_MR_air_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 望 · 弃子取势
+YAN_MR_air_wang_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_wang_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_air_gear = 30 }
+		add_to_variable = { YAN_MR_air_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 20 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 老天师
+YAN_MR_post_air_shi = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_air_chief_shi_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_shi_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_shi_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_chen_appointed } set_country_flag = YAN_MR_support_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_air_chief_yue_appointed
+		clr_country_flag = YAN_MR_air_chief_nian_appointed
+		clr_country_flag = YAN_MR_air_chief_wang_appointed
+		clr_country_flag = YAN_MR_air_chief_shi_appointed
+		clr_country_flag = YAN_MR_air_chief_chen_appointed
+		set_country_flag = YAN_MR_air_chief_shi_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 空军 · 老天师 · 传箓授业
+YAN_MR_air_shi_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_shi_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_air_gear < 100 } } subtract_from_variable = { YAN_MR_air_gear = 10 } }
+		add_to_variable = { YAN_MR_air_doctrine = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 老天师 · 观象布阵
+YAN_MR_air_shi_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_shi_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_air_tactics = 20 }
+		if = { limit = { check_variable = { YAN_MR_air_doctrine < 100 } } subtract_from_variable = { YAN_MR_air_doctrine = 10 } }
+		add_to_variable = { YAN_MR_air_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 老天师 · 符器合参
+YAN_MR_air_shi_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_shi_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_air_gear = 30 }
+		add_to_variable = { YAN_MR_air_tactics = 10 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 陈晖洁
+YAN_MR_post_air_chen = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_air_chief_chen_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_chen_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_support_chief_chen_appointed }
+			clr_country_flag = YAN_MR_support_chief_yue_appointed
+			clr_country_flag = YAN_MR_support_chief_nian_appointed
+			clr_country_flag = YAN_MR_support_chief_wang_appointed
+			clr_country_flag = YAN_MR_support_chief_shi_appointed
+			clr_country_flag = YAN_MR_support_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_air_chief_yue_appointed } set_country_flag = YAN_MR_support_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_nian_appointed } set_country_flag = YAN_MR_support_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_wang_appointed } set_country_flag = YAN_MR_support_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_air_chief_shi_appointed } set_country_flag = YAN_MR_support_chief_shi_appointed }
+		}
+		clr_country_flag = YAN_MR_air_chief_yue_appointed
+		clr_country_flag = YAN_MR_air_chief_nian_appointed
+		clr_country_flag = YAN_MR_air_chief_wang_appointed
+		clr_country_flag = YAN_MR_air_chief_shi_appointed
+		clr_country_flag = YAN_MR_air_chief_chen_appointed
+		set_country_flag = YAN_MR_air_chief_chen_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 空军 · 陈晖洁 · 清点军资
+YAN_MR_air_chen_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_chen_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_air_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_air_tactics < 100 } } subtract_from_variable = { YAN_MR_air_tactics = 10 } }
+		add_to_variable = { YAN_MR_air_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 陈晖洁 · 联合巡防
+YAN_MR_air_chen_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_chen_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_air_tactics = 30 }
+		add_to_variable = { YAN_MR_air_supply = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 空军 · 陈晖洁 · 整饬军纪
+YAN_MR_air_chen_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_chen_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_air_gear = 20 }
+		add_to_variable = { YAN_MR_air_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 重岳
+YAN_MR_post_support_yue = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_support_chief_yue_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_yue_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_yue_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_support_chief_yue_appointed
+		clr_country_flag = YAN_MR_support_chief_nian_appointed
+		clr_country_flag = YAN_MR_support_chief_wang_appointed
+		clr_country_flag = YAN_MR_support_chief_shi_appointed
+		clr_country_flag = YAN_MR_support_chief_chen_appointed
+		set_country_flag = YAN_MR_support_chief_yue_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 支援连 · 重岳 · 玉门授拳
+YAN_MR_support_yue_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_yue_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_support_tactics = 10 }
+		add_to_variable = { YAN_MR_support_doctrine = 30 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 重岳 · 演武定阵
+YAN_MR_support_yue_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_yue_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_support_gear < 100 } } subtract_from_variable = { YAN_MR_support_gear = 10 } }
+		add_to_variable = { YAN_MR_support_tactics = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 重岳 · 行营百炼
+YAN_MR_support_yue_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_yue_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_support_gear = 20 }
+		if = { limit = { check_variable = { YAN_MR_support_tactics < 100 } } subtract_from_variable = { YAN_MR_support_tactics = 10 } }
+		add_to_variable = { YAN_MR_support_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 年
+YAN_MR_post_support_nian = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_support_chief_nian_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_nian_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_nian_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_support_chief_yue_appointed
+		clr_country_flag = YAN_MR_support_chief_nian_appointed
+		clr_country_flag = YAN_MR_support_chief_wang_appointed
+		clr_country_flag = YAN_MR_support_chief_shi_appointed
+		clr_country_flag = YAN_MR_support_chief_chen_appointed
+		set_country_flag = YAN_MR_support_chief_nian_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 支援连 · 年 · 开炉试铸
+YAN_MR_support_nian_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_nian_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_support_gear = 40 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 年 · 百工合造
+YAN_MR_support_nian_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_nian_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_support_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_support_doctrine < 100 } } subtract_from_variable = { YAN_MR_support_doctrine = 10 } }
+		add_to_variable = { YAN_MR_support_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 年 · 以器演法
+YAN_MR_support_nian_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_nian_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		if = { limit = { check_variable = { YAN_MR_support_gear < 100 } } subtract_from_variable = { YAN_MR_support_gear = 10 } }
+		add_to_variable = { YAN_MR_support_tactics = 20 }
+		add_to_variable = { YAN_MR_support_doctrine = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 望
+YAN_MR_post_support_wang = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_support_chief_wang_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_wang_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_wang_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_support_chief_yue_appointed
+		clr_country_flag = YAN_MR_support_chief_nian_appointed
+		clr_country_flag = YAN_MR_support_chief_wang_appointed
+		clr_country_flag = YAN_MR_support_chief_shi_appointed
+		clr_country_flag = YAN_MR_support_chief_chen_appointed
+		set_country_flag = YAN_MR_support_chief_wang_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 支援连 · 望 · 落子争先
+YAN_MR_support_wang_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_wang_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_support_gear < 100 } } subtract_from_variable = { YAN_MR_support_gear = 10 } }
+		add_to_variable = { YAN_MR_support_tactics = 30 }
+		add_to_variable = { YAN_MR_support_doctrine = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 望 · 通盘筹算
+YAN_MR_support_wang_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_wang_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_support_tactics < 100 } } subtract_from_variable = { YAN_MR_support_tactics = 10 } }
+		add_to_variable = { YAN_MR_support_doctrine = 10 }
+		add_to_variable = { YAN_MR_support_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 望 · 弃子取势
+YAN_MR_support_wang_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_wang_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_support_gear = 30 }
+		add_to_variable = { YAN_MR_support_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 20 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 老天师
+YAN_MR_post_support_shi = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_support_chief_shi_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_shi_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_army_chief_chen_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_shi_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_chen_appointed } set_country_flag = YAN_MR_air_chief_chen_appointed }
+		}
+		clr_country_flag = YAN_MR_support_chief_yue_appointed
+		clr_country_flag = YAN_MR_support_chief_nian_appointed
+		clr_country_flag = YAN_MR_support_chief_wang_appointed
+		clr_country_flag = YAN_MR_support_chief_shi_appointed
+		clr_country_flag = YAN_MR_support_chief_chen_appointed
+		set_country_flag = YAN_MR_support_chief_shi_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 支援连 · 老天师 · 传箓授业
+YAN_MR_support_shi_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_shi_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		if = { limit = { check_variable = { YAN_MR_support_gear < 100 } } subtract_from_variable = { YAN_MR_support_gear = 10 } }
+		add_to_variable = { YAN_MR_support_doctrine = 40 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 老天师 · 观象布阵
+YAN_MR_support_shi_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_shi_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_support_tactics = 20 }
+		if = { limit = { check_variable = { YAN_MR_support_doctrine < 100 } } subtract_from_variable = { YAN_MR_support_doctrine = 10 } }
+		add_to_variable = { YAN_MR_support_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 老天师 · 符器合参
+YAN_MR_support_shi_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_shi_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_support_gear = 30 }
+		add_to_variable = { YAN_MR_support_tactics = 10 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 陈晖洁
+YAN_MR_post_support_chen = {
+	if = {
+		limit = { has_country_flag = YAN_mil_reform_started NOT = { has_country_flag = YAN_MR_support_chief_chen_appointed } }
+		if = {
+			limit = { has_country_flag = YAN_MR_army_chief_chen_appointed }
+			clr_country_flag = YAN_MR_army_chief_yue_appointed
+			clr_country_flag = YAN_MR_army_chief_nian_appointed
+			clr_country_flag = YAN_MR_army_chief_wang_appointed
+			clr_country_flag = YAN_MR_army_chief_shi_appointed
+			clr_country_flag = YAN_MR_army_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_army_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_army_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_army_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_army_chief_shi_appointed }
+		}
+		if = {
+			limit = { has_country_flag = YAN_MR_air_chief_chen_appointed }
+			clr_country_flag = YAN_MR_air_chief_yue_appointed
+			clr_country_flag = YAN_MR_air_chief_nian_appointed
+			clr_country_flag = YAN_MR_air_chief_wang_appointed
+			clr_country_flag = YAN_MR_air_chief_shi_appointed
+			clr_country_flag = YAN_MR_air_chief_chen_appointed
+			if = { limit = { has_country_flag = YAN_MR_support_chief_yue_appointed } set_country_flag = YAN_MR_air_chief_yue_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_nian_appointed } set_country_flag = YAN_MR_air_chief_nian_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_wang_appointed } set_country_flag = YAN_MR_air_chief_wang_appointed }
+			if = { limit = { has_country_flag = YAN_MR_support_chief_shi_appointed } set_country_flag = YAN_MR_air_chief_shi_appointed }
+		}
+		clr_country_flag = YAN_MR_support_chief_yue_appointed
+		clr_country_flag = YAN_MR_support_chief_nian_appointed
+		clr_country_flag = YAN_MR_support_chief_wang_appointed
+		clr_country_flag = YAN_MR_support_chief_shi_appointed
+		clr_country_flag = YAN_MR_support_chief_chen_appointed
+		set_country_flag = YAN_MR_support_chief_chen_appointed
+	}
+	clr_country_flag = YAN_MR_nomination_pending
+}
+
+# 支援连 · 陈晖洁 · 清点军资
+YAN_MR_support_chen_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_chen_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_support_gear = 10 }
+		if = { limit = { check_variable = { YAN_MR_support_tactics < 100 } } subtract_from_variable = { YAN_MR_support_tactics = 10 } }
+		add_to_variable = { YAN_MR_support_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 陈晖洁 · 联合巡防
+YAN_MR_support_chen_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_chen_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_support_tactics = 30 }
+		add_to_variable = { YAN_MR_support_supply = 10 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 支援连 · 陈晖洁 · 整饬军纪
+YAN_MR_support_chen_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_chen_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_support_gear = 20 }
+		add_to_variable = { YAN_MR_support_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}

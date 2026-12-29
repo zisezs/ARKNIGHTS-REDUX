@@ -15,7 +15,7 @@ focus_tree = {
 		icon = GFX_focus_VCA_end_of_prologue
 		x = 13
 		y = 0
-		cost = 5
+		cost = 1
 		completion_reward = {
 			set_power_balance = {
 				id = VCA_power_balance
@@ -29,7 +29,8 @@ focus_tree = {
 	#清点军事力量
 	focus = {
 		id = VCA_count_military_strength
-		icon = GFX_focus_VCA_count_military_strength
+		#icon = GFX_focus_VCA_count_military_strength
+		icon = GFX_focus_SOV_mobilization_plan
 		relative_position_id = VCA_end_of_prologue
 		prerequisite = {focus = VCA_end_of_prologue}
 		x = -6
@@ -83,7 +84,8 @@ focus_tree = {
 	#维多利亚宇航集团
 	focus = {
 		id = VCA_victoria_aerospace
-		icon = GFX_focus_VCA_victoria_aerospace
+		#icon = GFX_focus_VCA_victoria_aerospace
+		icon = GFX_goal_generic_scientific_exchange
 		relative_position_id = VCA_count_military_strength
 		prerequisite = {focus = VCA_count_military_strength}
 		x = -6
@@ -133,7 +135,8 @@ focus_tree = {
 	#单一化指挥体系
 	focus = {
 		id = VCA_unified_command_system
-		icon = GFX_focus_VCA_unified_command_system
+		#icon = GFX_focus_VCA_unified_command_system
+		icon = GFX_focus_chi_army_reform
 		relative_position_id = VCA_count_military_strength
 		prerequisite = {focus = VCA_count_military_strength}
 		x = 0
@@ -171,7 +174,8 @@ focus_tree = {
 	#颁布征兵令
 	focus = {
 		id = VCA_promulgate_the_draft
-		icon = GFX_focus_VCA_promulgate_the_draft
+		#icon = GFX_focus_VCA_promulgate_the_draft
+		icon = GFX_focus_ETH_freedom_at_gunpoint
 		relative_position_id = VCA_count_military_strength
 		prerequisite = {focus = VCA_count_military_strength}
 		x = 2
@@ -195,7 +199,8 @@ focus_tree = {
 	#重组空军司令部
 	focus = {
 		id = VCA_reorganized_air_command
-		icon = GFX_focus_VCA_reorganized_air_command
+		#icon = GFX_focus_VCA_reorganized_air_command
+		icon = GFX_focus_generic_air_bases
 		relative_position_id = VCA_victoria_aerospace
 		prerequisite = {focus = VCA_victoria_aerospace}
 		x = 3
@@ -211,6 +216,8 @@ focus_tree = {
 			show_ideas_tooltip = VCA_Albert_Jones_high_command
 			show_ideas_tooltip = VCA_Helen_Dawn_high_command
 			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
 			air_experience = 50
 			random_core_state = {
 				limit = {
@@ -219,7 +226,7 @@ focus_tree = {
 				}
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -230,7 +237,7 @@ focus_tree = {
 				}
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -254,7 +261,8 @@ focus_tree = {
 	#重建军校
 	focus = {
 		id = VCA_reestablished_military_academy
-		icon = GFX_focus_VCA_reestablished_military_academy
+		#icon = GFX_focus_VCA_reestablished_military_academy
+		icon = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
 		relative_position_id = VCA_unified_command_system
 		prerequisite = {focus = VCA_unified_command_system}
 		prerequisite = {focus = VCA_promulgate_the_draft}
@@ -284,18 +292,25 @@ focus_tree = {
 				VIC_war_preparations_add = yes
 			}
 			army_experience = 50
-			add_doctrine_cost_reduction = {
-				cost_reduction = 0.5
-				uses = 2
-				category = cat_grand_battle_plan
+			add_mastery_bonus = {
+				bonus = 0.2
+				days = 365
+				grand_doctrine = grand_battleplan
+				name = VCA_reestablished_military_academy
 			}
+			# add_doctrine_cost_reduction = {
+			# 	cost_reduction = 0.5
+			# 	uses = 2
+			# 	category = cat_grand_battle_plan
+			# }
 		}
 	}
 	
 	#信任一线将领
 	focus = {
 		id = VCA_trust_the_front_line_generals
-		icon = GFX_focus_VCA_trust_the_front_line_generals
+		#icon = GFX_focus_VCA_trust_the_front_line_generals
+		icon = GFX_focus_AFG_royal_guard
 		relative_position_id = VCA_promulgate_the_draft
 		prerequisite = {focus = VCA_unified_command_system}
 		prerequisite = {focus = VCA_promulgate_the_draft}
@@ -331,7 +346,8 @@ focus_tree = {
 	#学院派总参谋部
 	focus = {
 		id = VCA_the_academic_general_staff
-		icon = GFX_focus_VCA_the_academic_general_staff
+		#icon = GFX_focus_VCA_the_academic_general_staff
+		icon = GFX_focus_generic_army_doctrines_2
 		relative_position_id = VCA_promulgate_the_draft
 		prerequisite = {focus = VCA_unified_command_system}
 		prerequisite = {focus = VCA_promulgate_the_draft}
@@ -371,7 +387,8 @@ focus_tree = {
 	#降本增量
 	focus = {
 		id = VCA_incremental_cost_reduction
-		icon = GFX_focus_VCA_incremental_cost_reduction
+		#icon = GFX_focus_VCA_incremental_cost_reduction
+		icon = GFX_focus_INS_fund_ml_knil
 		cost = 5
 		prerequisite = {
 			focus = VCA_victoria_aerospace
@@ -399,7 +416,8 @@ focus_tree = {
 	#高质量的死亡
 	focus = {
 		id = VCA_high_quality_death
-		icon = GFX_focus_VCA_high_quality_death
+		#icon = GFX_focus_VCA_high_quality_death
+		icon = GFX_focus_generic_daytime_bombing
 		cost = 5
 		prerequisite = {
 			focus = VCA_victoria_aerospace
@@ -413,7 +431,7 @@ focus_tree = {
 			add_tech_bonus = {
 				bonus = 1
 				uses = 1
-				category = infantry_weapons
+				category = air_equipment
 			}
 			add_ideas = VCA_high_quality_death_idea
 			if = {
@@ -431,7 +449,8 @@ focus_tree = {
 	#维多利亚空军学院
 	focus = {
 		id = VCA_victoria_air_force_college
-		icon = GFX_focus_VCA_victoria_air_force_college
+		#icon = GFX_focus_VCA_victoria_air_force_college
+		icon = GFX_focus_generic_military_academy
 		relative_position_id = VCA_reorganized_air_command
 		prerequisite = {focus = VCA_reorganized_air_command}
 		prerequisite = {focus = VCA_reestablished_military_academy}
@@ -476,7 +495,8 @@ focus_tree = {
 	#采取保守进攻战略
 	focus = {
 		id = VCA_adopt_conservative_offensive_strategy
-		icon = GFX_focus_VCA_adopt_conservative_offensive_strategy
+		#icon = GFX_focus_VCA_adopt_conservative_offensive_strategy
+		icon = GFX_focus_generic_army_attack
 		relative_position_id = VCA_reestablished_military_academy
 		prerequisite = {focus = VCA_reorganized_air_command}
 		prerequisite = {focus = VCA_reestablished_military_academy}
@@ -524,7 +544,9 @@ focus_tree = {
 	#灰礼帽情报网
 	focus = {
 		id = VCA_grey_hat_intelligence_network
-		icon = GFX_focus_VCA_grey_hat_intelligence_network
+		#icon = GFX_focus_VCA_grey_hat_intelligence_network
+		icon = GFX_focus_RAJ_red_in_the_shadows
+
 		cost = 5
 		prerequisite = {
 			focus = VCA_trust_the_front_line_generals
@@ -570,7 +592,8 @@ focus_tree = {
 	#扩大装甲车辆产能
 	focus = {
 		id = VCA_expanding_production_capacity_of_armored_vehicles
-		icon = GFX_focus_VCA_expanding_production_capacity_of_armored_vehicles
+		#icon = GFX_focus_VCA_expanding_production_capacity_of_armored_vehicles
+		icon = GFX_focus_generic_mass_production
 		cost = 5
 		prerequisite = {
 			focus = VCA_incremental_cost_reduction
@@ -597,7 +620,8 @@ focus_tree = {
 	#改进后勤流程
 	focus = {
 		id = VCA_improve_logistics_processes
-		icon = GFX_focus_VCA_improve_logistics_processes
+		#icon = GFX_focus_VCA_improve_logistics_processes
+		icon = GFX_focus_generic_reinforcing_the_supply_network
 		relative_position_id = VCA_victoria_air_force_college
 		prerequisite = {focus = VCA_victoria_air_force_college}
 		prerequisite = {focus = VCA_adopt_conservative_offensive_strategy}
@@ -641,7 +665,8 @@ focus_tree = {
 	#支援部队训练
 	focus = {
 		id = VCA_support_unit_training
-		icon = GFX_focus_VCA_support_unit_training
+		#icon = GFX_focus_VCA_support_unit_training
+		icon = GFX_focus_generic_military_mission
 		relative_position_id = VCA_adopt_conservative_offensive_strategy
 		prerequisite = {focus = VCA_victoria_air_force_college}
 		prerequisite = {focus = VCA_adopt_conservative_offensive_strategy}
@@ -675,6 +700,9 @@ focus_tree = {
 					add_idea = VCA_support_unit_training_idea
 				}
 			}
+			country_event = {
+				id = event_vca.1
+			}
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_military_dig_in_speed_factor_dynamic_var
@@ -691,7 +719,8 @@ focus_tree = {
 	#穿透式作战
 	focus = {
 		id = VCA_penetrative_operation
-		icon = GFX_focus_VCA_penetrative_operation
+		#icon = GFX_focus_VCA_penetrative_operation
+		icon = GFX_goal_generic_CAS
 		relative_position_id = VCA_expanding_production_capacity_of_armored_vehicles
 		prerequisite = {focus = VCA_expanding_production_capacity_of_armored_vehicles}
 		prerequisite = {focus = VCA_improve_logistics_processes}
@@ -730,7 +759,8 @@ focus_tree = {
 	#宏扬贵族责任精神
 	focus = {
 		id = VCA_the_spirit_of_noble_responsibility
-		icon = GFX_focus_VCA_the_spirit_of_noble_responsibility
+		#icon = GFX_focus_VCA_the_spirit_of_noble_responsibility
+		icon = GFX_focus_BRA_rio_protocol
 		relative_position_id = VCA_support_unit_training
 		prerequisite = {focus = VCA_support_unit_training}
 		x = 0
@@ -776,7 +806,8 @@ focus_tree = {
 	#准备“阿斯托尔福”攻势
 	focus = {
 		id = VCA_prepare_for_astolfo_offensive
-		icon = GFX_focus_VCA_prepare_for_astolfo_offensive
+		#icon = GFX_focus_VCA_prepare_for_astolfo_offensive
+		icon = GFX_goal_generic_more_territorial_claims
 		cost = 5
 		prerequisite = {
 			focus = VCA_penetrative_operation
@@ -787,14 +818,6 @@ focus_tree = {
 
 		available = {
 			has_global_flag = VIC_joint_march_II_end
-			OR = {
-				VWI = {
-					exists = yes
-				}
-				VGO = {
-					exists = yes
-				}
-			}
 		}
 
 		x = 2
@@ -803,6 +826,7 @@ focus_tree = {
 		
 		completion_reward = {
 			unlock_decision_tooltip = VIC_military_operation_against_VGO
+			unlock_decision_tooltip = VIC_military_operation_against_TAR
 			unlock_decision_tooltip = VIC_military_operation_against_VWI
 			set_country_flag = VIC_military_operation_flag
 		}
@@ -842,6 +866,11 @@ focus_tree = {
 				}
 				add_dynamic_modifier = {
 					modifier = VCA_politics_buff_dynamic_modifier
+				}
+
+				country_event = {
+					id = event_vca.5
+					days = 56
 				}
 			}
 		}
@@ -922,7 +951,8 @@ focus_tree = {
 	#最后一个阿斯兰
 	focus = {
 		id = VCA_the_last_aslan
-		icon = GFX_focus_VCA_the_last_aslan
+		#icon = GFX_focus_VCA_the_last_aslan
+		icon = GFX_focus_VWI_Aslan_reappears_world
 		relative_position_id = VCA_kaster_always_keeps_his_promises
 		prerequisite = {
 			focus = VCA_rebuild_botanical_garden_and_zoo
@@ -941,9 +971,13 @@ focus_tree = {
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_politics_political_power_gain_dynamic_var
+					value = 0.15
+				}
+				add_to_variable = {
+					var = VCA_politics_war_support_factor_dynamic_var
 					value = 0.05
 				}
-			}	
+			}
 		}
 	}
 
@@ -1037,8 +1071,8 @@ focus_tree = {
 			focus = VCA_crack_down_on_radical_ideology
 		}
 		x = 0
-		y = 2
-		cost = 5
+		y = 4
+		cost = 8
 		completion_reward = {	
 			effect_tooltip = {
 				swap_ideas = {
@@ -1046,6 +1080,7 @@ focus_tree = {
 					add_idea = VCA_proclaime_establishment_of_a_national_government_idea
 				}
 			}
+			add_research_slot = 1
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_politics_political_power_gain_dynamic_var
@@ -1082,7 +1117,8 @@ focus_tree = {
 	#修复经济系统
 	focus = {
 		id = VCA_repairing_the_economic_system
-		icon = GFX_focus_VCA_repairing_the_economic_system
+		#icon = GFX_focus_VCA_repairing_the_economic_system
+		icon = GFX_focus_DEN_limited_regulations
 		relative_position_id = VCA_end_of_prologue
 		prerequisite = {focus = VCA_end_of_prologue}
 		x = 7
@@ -1117,7 +1153,8 @@ focus_tree = {
 	#恢复能源产业区
 	focus = {
 		id = VCA_restore_the_energy_industrial_zone
-		icon = GFX_focus_VCA_restore_the_energy_industrial_zone
+		#icon = GFX_focus_VCA_restore_the_energy_industrial_zone
+		icon = GFX_focus_ARG_develop_the_electricity_sector
 		relative_position_id = VCA_repairing_the_economic_system
 		prerequisite = {focus = VCA_repairing_the_economic_system}
 		x = -2
@@ -1149,6 +1186,9 @@ focus_tree = {
 					add_idea = VCA_restore_the_energy_industrial_zone_idea
 				}
 			}
+			country_event = {
+				id = event_vca.2
+			}
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_economy_local_resources_factor_dynamic_var
@@ -1165,7 +1205,8 @@ focus_tree = {
 	#转移国家银行储备
 	focus = {
 		id = VCA_transfer_of_national_bank_reserves
-		icon = GFX_focus_VCA_transfer_of_national_bank_reserves
+		#icon = GFX_focus_VCA_transfer_of_national_bank_reserves
+		icon = GFX_focus_PER_national_bank
 		relative_position_id = VCA_repairing_the_economic_system
 		prerequisite = {focus = VCA_repairing_the_economic_system}
 		x = 1
@@ -1191,13 +1232,15 @@ focus_tree = {
 	#抛售不良资产
 	focus = {
 		id = VCA_dump_bad_assets
-		icon = GFX_focus_VCA_dump_bad_assets
+		#icon = GFX_focus_VCA_dump_bad_assets
+		icon = GFX_focus_ITA_devaluate_the_lire
 		relative_position_id = VCA_repairing_the_economic_system
 		prerequisite = {focus = VCA_repairing_the_economic_system}
 		x = 3
 		y = 1
 		cost = 5
-		completion_reward = {	
+		completion_reward = {
+			add_cic = 2000
 			effect_tooltip = {
 				swap_ideas = {
 					remove_idea = VCA_economy_buff_dummy_idea
@@ -1220,12 +1263,13 @@ focus_tree = {
 	#贵族们的交情
 	focus = {
 		id = VCA_the_friendship_of_the_nobles
-		icon = GFX_focus_VCA_the_friendship_of_the_nobles
+		#icon = GFX_focus_VCA_the_friendship_of_the_nobles
+		icon = GFX_focus_generic_home_defense
 		relative_position_id = VCA_repairing_the_economic_system
 		prerequisite = {focus = VCA_repairing_the_economic_system}
 		x = 5
 		y = 1
-		cost = 5
+		cost = 4
 		completion_reward = {
 			set_country_flag = VIC_add_group_support
 			unlock_decision_tooltip = VIC_add_Vina_support_VCA
@@ -1239,7 +1283,8 @@ focus_tree = {
 	#工业秩序重整
 	focus = {
 		id = VCA_industrial_restructuring
-		icon = GFX_focus_VCA_industrial_restructuring
+		#icon = GFX_focus_VCA_industrial_restructuring
+		icon = GFX_focus_CHI_demonstrate_our_resolve
 		relative_position_id = VCA_restore_the_energy_industrial_zone
 		prerequisite = {focus = VCA_restore_the_energy_industrial_zone}
 		x = -1
@@ -1294,7 +1339,8 @@ focus_tree = {
 	#重建运输网络
 	focus = {
 		id = VCA_rebuild_the_transport_network
-		icon = GFX_focus_VCA_rebuild_the_transport_network
+		#icon = GFX_focus_VCA_rebuild_the_transport_network
+		icon = GFX_focus_generic_road_investment
 		relative_position_id = VCA_restore_the_energy_industrial_zone
 		prerequisite = {focus = VCA_restore_the_energy_industrial_zone }
 		x = 1
@@ -1319,7 +1365,8 @@ focus_tree = {
 	#转移皇家科学院
 	focus = {
 		id = VCA_transfer_royal_academy
-		icon = GFX_focus_VCA_transfer_royal_academy
+		#icon = GFX_focus_VCA_transfer_royal_academy
+		icon = GFX_focus_research2
 		relative_position_id = VCA_transfer_of_national_bank_reserves
 		prerequisite = {focus = VCA_transfer_of_national_bank_reserves}
 		x = 0
@@ -1351,7 +1398,8 @@ focus_tree = {
 	#提供小额贷款
 	focus = {
 		id = VCA_provide_microcredit
-		icon = GFX_focus_VCA_provide_microcredit
+		#icon = GFX_focus_VCA_provide_microcredit
+		icon = GFX_focus_RAJ_special_economic_zones
 		relative_position_id = VCA_dump_bad_assets
 		prerequisite = {focus = VCA_dump_bad_assets}
 		x = 0
@@ -1369,7 +1417,8 @@ focus_tree = {
 	#军工设施扩建
 	focus = {
 		id = VCA_expand_military_facilities
-		icon = GFX_focus_VCA_expand_military_facilities
+		#icon = GFX_focus_VCA_expand_military_facilities
+		icon = GFX_focus_generic_reorient_production
 		relative_position_id = VCA_industrial_restructuring
 		prerequisite = {focus = VCA_industrial_restructuring}
 		x = -1
@@ -1439,7 +1488,8 @@ focus_tree = {
 	#确保工人积极性
 	focus = {
 		id = VCA_ensure_worker_motivation
-		icon = GFX_focus_VCA_ensure_worker_motivation
+		#icon = GFX_focus_VCA_ensure_worker_motivation
+		icon = GFX_focus_generic_worker_administration
 		relative_position_id = VCA_rebuild_the_transport_network
 		prerequisite = {focus = VCA_industrial_restructuring}
 		prerequisite = {focus = VCA_rebuild_the_transport_network}
@@ -1478,11 +1528,6 @@ focus_tree = {
 					var = VCA_economy_production_factory_max_efficiency_factor_dynamic_var
 					value = -0.05
 				}
-
-				country_event = {
-					id = event_vca.1
-					days = 15
-				}
 			}
 		}
 	}
@@ -1490,7 +1535,8 @@ focus_tree = {
 	#资助企业革新
 	focus = {
 		id = VCA_subsidize_enterprise_innovation
-		icon = GFX_focus_VCA_subsidize_enterprise_innovation
+		#icon = GFX_focus_VCA_subsidize_enterprise_innovation
+		icon = GFX_focus_RAJ_institutional_money_laundering
 		relative_position_id = VCA_rebuild_the_transport_network
 		prerequisite = {focus = VCA_rebuild_the_transport_network}
 		prerequisite = {focus = VCA_transfer_royal_academy}
@@ -1520,11 +1566,6 @@ focus_tree = {
 					var = VCA_economy_production_factory_max_efficiency_factor_dynamic_var
 					value = 0.05
 				}
-
-				country_event = {
-					id = event_vca.2
-					days = 15
-				}
 			}
 		}
 	}
@@ -1532,7 +1573,8 @@ focus_tree = {
 	#联络东方电子企业
 	focus = {
 		id = VCA_contact_oriental_electronics
-		icon = GFX_focus_VCA_contact_oriental_electronics
+		#icon = GFX_focus_VCA_contact_oriental_electronics
+		icon = GFX_focus_generic_electrification
 		relative_position_id = VCA_transfer_royal_academy
 		prerequisite = {focus = VCA_transfer_royal_academy}
 		x = 1
@@ -1566,7 +1608,8 @@ focus_tree = {
 	#支持乡村小企业
 	focus = {
 		id = VCA_support_small_rural_enterprises
-		icon = GFX_focus_VCA_support_small_rural_enterprises
+		#icon = GFX_focus_VCA_support_small_rural_enterprises
+		icon = GFX_focus_generic_agricultural_subsidies
 		relative_position_id = VCA_provide_microcredit
 		prerequisite = {focus = VCA_provide_microcredit}
 		x = 1
@@ -1607,6 +1650,9 @@ focus_tree = {
 					add_idea = VCA_support_small_rural_enterprises_idea
 				}
 			}
+			country_event = {
+				id = event_vca.6
+			}
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_economy_production_speed_buildings_factor_dynamic_var
@@ -1623,10 +1669,15 @@ focus_tree = {
 	#凯熙经济计划
 	focus = {
 		id = VCA_the_Casey_economic_plan
-		icon = GFX_focus_VCA_the_Casey_economic_plan
+		#icon = GFX_focus_VCA_the_Casey_economic_plan
+		icon = GFX_focus_CHI_planned_economy
 		relative_position_id = VCA_expand_military_facilities
-		prerequisite = {focus = VCA_expand_military_facilities}
-		prerequisite = {focus = VCA_ensure_worker_motivation}
+		prerequisite = {
+			focus = VCA_expand_military_facilities
+		}
+		prerequisite = {
+			focus = VCA_ensure_worker_motivation
+		}
 		x = 1
 		y = 1
 		cost = 5
@@ -1639,6 +1690,9 @@ focus_tree = {
 					remove_idea = VCA_economy_buff_dummy_idea
 					add_idea = VCA_the_Casey_economic_plan_idea
 				}
+			}
+			country_event = {
+				id = event_vca.4
 			}
 			hidden_effect = {
 				add_to_variable = {
@@ -1656,10 +1710,15 @@ focus_tree = {
 	#重获跨国巨企信任
 	focus = {
 		id = VCA_regain_the_trust_of_multinational_giants
-		icon = GFX_focus_VCA_regain_the_trust_of_multinational_giants
+		#icon = GFX_focus_VCA_regain_the_trust_of_multinational_giants
+		icon = GFX_focus_INS_economic_integration
 		relative_position_id = VCA_subsidize_enterprise_innovation
-		prerequisite = {focus = VCA_subsidize_enterprise_innovation}
-		prerequisite = {focus = VCA_contact_oriental_electronics}
+		prerequisite = {
+			focus = VCA_subsidize_enterprise_innovation
+		}
+		prerequisite = {
+			focus = VCA_contact_oriental_electronics
+		}
 		x = 1
 		y = 1
 		cost = 5
@@ -1689,7 +1748,8 @@ focus_tree = {
 	#提倡乡绅治理
 	focus = {
 		id = VCA_promote_gentry_governance
-		icon = GFX_focus_VCA_promote_gentry_governance
+		#icon = GFX_focus_VCA_promote_gentry_governance
+		icon = GFX_focus_PRC_rural_region_development
 		relative_position_id = VCA_support_small_rural_enterprises
 		prerequisite = {focus = VCA_support_small_rural_enterprises}
 		mutually_exclusive = { focus = VCA_ask_the_nobles_to_bleed}
@@ -1723,7 +1783,8 @@ focus_tree = {
 	#要求贵族放血
 	focus = {
 		id = VCA_ask_the_nobles_to_bleed
-		icon = GFX_focus_VCA_ask_the_nobles_to_bleed
+		#icon = GFX_focus_VCA_ask_the_nobles_to_bleed
+		icon = GFX_focus_INS_peg_indies_guilder_to_us_dollar
 		relative_position_id = VCA_support_small_rural_enterprises
 		prerequisite = {focus = VCA_support_small_rural_enterprises }
 		mutually_exclusive = { focus = VCA_promote_gentry_governance}
@@ -1757,7 +1818,8 @@ focus_tree = {
 	#难民住房计划
 	focus = {
 		id = VCA_refugee_housing_program
-		icon = GFX_focus_VCA_refugee_housing_program
+		#icon = GFX_focus_VCA_refugee_housing_program
+		icon = GFX_focus_PRC_urbanization
 		relative_position_id = VCA_the_Casey_economic_plan
 		prerequisite = {
 			focus = VCA_the_Casey_economic_plan
@@ -1856,6 +1918,9 @@ focus_tree = {
 					}
 				}
 			}
+			country_event = {
+				id = event_vca.3
+			}
 			hidden_effect = {
 				add_to_variable = {
 					var = VCA_economy_production_speed_infrastructure_factor_dynamic_var
@@ -1872,7 +1937,8 @@ focus_tree = {
 	#现代化庄园经济
 	focus = {
 		id = VCA_modern_manor_economy
-		icon = GFX_focus_VCA_modern_manor_economy
+		#icon = GFX_focus_VCA_modern_manor_economy
+		icon = GFX_focus_generic_farmland
 		relative_position_id = VCA_support_small_rural_enterprises
 		prerequisite = {
 			focus = VCA_promote_gentry_governance
@@ -1906,7 +1972,8 @@ focus_tree = {
 	#重现工业革命之荣光
 	focus = {
 		id = VCA_bring_back_the_glory_of_the_industrial_revolution
-		icon = GFX_focus_VCA_bring_back_the_glory_of_the_industrial_revolution
+		#icon = GFX_focus_VCA_bring_back_the_glory_of_the_industrial_revolution
+		icon = GFX_focus_RAJ_to_shake_the_world
 		relative_position_id = VCA_refugee_housing_program
 		prerequisite = {focus = VCA_refugee_housing_program}
 		prerequisite = {focus = VCA_modern_manor_economy}
@@ -1969,9 +2036,9 @@ focus_tree = {
 	#陨落帝国的最后一搏
 	focus = {
 		id = VCA_the_last_stand_of_fallen_empire
-		icon = GFX_focus_VCA_the_last_stand_of_fallen_empire
+		icon = GFX_focus_BRA_utilize_security_law
 		cost = 5
-		x = 40
+		x = 39
 		y = 0
 
 		allow_branch = {
@@ -1986,7 +2053,7 @@ focus_tree = {
 	#致维多利亚月亮
 	focus = {
 		id = VCA_to_the_Victorian_Moon
-		icon = GFX_focus_VCA_to_the_Victorian_Moon
+		icon = GFX_focus_generic_improve_the_administration_2
 		cost = 2
         prerequisite = {
 			focus = VCA_the_last_stand_of_fallen_empire
@@ -2009,7 +2076,7 @@ focus_tree = {
 	#临时赋权总参谋部
 	focus = {
 		id = VCA_temporary_delegation_of_authority_to_the_General_Staff
-		icon = GFX_focus_VCA_temporary_delegation_of_authority_to_the_General_Staff
+		icon = GFX_focus_generic_advanced_military_studies
 		cost = 5
         prerequisite = {
 			focus = VCA_to_the_Victorian_Moon
@@ -2042,7 +2109,7 @@ focus_tree = {
 	#维持紧急状态
 	focus = {
 		id = VCA_maintain_state_of_emergency
-		icon = GFX_focus_VCA_maintain_state_of_emergency
+		icon = GFX_focus_generic_military_dictatorship
 		cost = 5
         prerequisite = {
 			focus = VCA_to_the_Victorian_Moon
@@ -2079,7 +2146,7 @@ focus_tree = {
 	#承诺限制军队
 	focus = {
 		id = VCA_promised_to_limit_the_army
-		icon = GFX_focus_VCA_promised_to_limit_the_army
+		icon = GFX_focus_generic_crush_the_military
 		cost = 5
         prerequisite = {
 			focus = VCA_temporary_delegation_of_authority_to_the_General_Staff
@@ -2121,7 +2188,7 @@ focus_tree = {
 	#保持军队相对独立
 	focus = {
 		id = VCA_maintain_the_relative_independence_of_the_army
-		icon = GFX_focus_VCA_maintain_the_relative_independence_of_the_army
+		icon = GFX_focus_generic_commonwealth_build_infantry
 		cost = 5
         prerequisite = {
 			focus = VCA_temporary_delegation_of_authority_to_the_General_Staff
@@ -2155,7 +2222,7 @@ focus_tree = {
 	#组织救济机构
 	focus = {
 		id = VCA_organize_relief_agencies
-		icon = GFX_focus_VCA_organize_relief_agencies
+		icon = GFX_focus_generic_welfare
 		cost = 5
         prerequisite = {
 			focus = VCA_maintain_state_of_emergency
@@ -2188,7 +2255,7 @@ focus_tree = {
 	#承认民兵组织
 	focus = {
 		id = VCA_recognition_of_militia_groups
-		icon = GFX_focus_VCA_recognition_of_militia_groups
+		icon = GFX_goal_generic_military_sphere
 		cost = 2
         prerequisite = {
 			focus = VCA_promised_to_limit_the_army
@@ -2226,7 +2293,7 @@ focus_tree = {
 	#否认自发工会
 	focus = {
 		id = VCA_denial_of_spontaneous_unions
-		icon = GFX_focus_VCA_denial_of_spontaneous_unions
+		icon = GFX_focus_BRA_end_the_state_of_emergency
 		cost = 5
         prerequisite = {
 			focus = VCA_organize_relief_agencies
@@ -2264,7 +2331,7 @@ focus_tree = {
 	#确认工人权利
 	focus = {
 		id = VCA_recognition_of_workers_rights
-		icon = GFX_focus_VCA_recognition_of_workers_rights
+		icon = GFX_focus_generic_workers
 		cost = 5
         prerequisite = {
 			focus = VCA_organize_relief_agencies
@@ -2302,7 +2369,7 @@ focus_tree = {
 	#重振市场信心
 	focus = {
 		id = VCA_reinvigorate_market_confidence
-		icon = GFX_focus_VCA_reinvigorate_market_confidence
+		icon = GFX_focus_generic_devaluation
 		cost = 5
         prerequisite = {
 			focus = VCA_organize_relief_agencies
@@ -2339,7 +2406,7 @@ focus_tree = {
 	#清除激进左派
 	focus = {
 		id = VCA_purge_the_radical_left
-		icon = GFX_focus_VCA_purge_the_radical_left
+		icon = GFX_focus_GER_end_european_communism
 		cost = 5
         prerequisite = {
 			focus = VCA_recognition_of_militia_groups
@@ -2384,7 +2451,7 @@ focus_tree = {
 	#利用劳工党温和派
 	focus = {
 		id = VCA_take_advantage_of_the_moderates_of_Workers_Party
-		icon = GFX_focus_VCA_take_advantage_of_the_moderates_of_Workers_Party
+		icon = GFX_focus_generic_workers_and_farmers_rise
 		cost = 5
         prerequisite = {
 			focus = VCA_recognition_of_workers_rights
@@ -2418,7 +2485,7 @@ focus_tree = {
 	#与辉格党和解
 	focus = {
 		id = VCA_rapprochement_with_the_Whigs
-		icon = GFX_focus_VCA_rapprochement_with_the_Whigs
+		icon = GFX_goal_generic_intelligence_exchange
 		cost = 5
         prerequisite = {
 			focus = VCA_reinvigorate_market_confidence
@@ -2452,7 +2519,7 @@ focus_tree = {
 	#筹备战后选举
 	focus = {
 		id = VCA_preparing_for_post_war_elections
-		icon = GFX_focus_VCA_preparing_for_post_war_elections
+		icon = GFX_focus_generic_vote
 		cost = 5
         prerequisite = {
 			focus = VCA_purge_the_radical_left
@@ -2482,7 +2549,7 @@ focus_tree = {
 	#维系大篷车政府
 	focus = {
 		id = VCA_sustain_the_caravan_government
-		icon = GFX_focus_VCA_sustain_the_caravan_government
+		icon = GFX_focus_AST_under_the_rule_of_canberra
 		cost = 5
         prerequisite = {
 			focus = VCA_take_advantage_of_the_moderates_of_Workers_Party
@@ -2519,7 +2586,7 @@ focus_tree = {
 	#清点王室资产
 	focus = {
 		id = VCA_inventory_of_royal_assets
-		icon = GFX_focus_VCA_inventory_of_royal_assets
+		icon = GFX_focus_CONGO_gold_and_diamonds
 		cost = 2
         prerequisite = {
 			focus = VCA_to_the_Victorian_Moon
@@ -2541,7 +2608,7 @@ focus_tree = {
 	#重建皇家部队
 	focus = {
 		id = VCA_rebuilding_the_Royal_Army
-		icon = GFX_focus_VCA_rebuilding_the_Royal_Army
+		icon = GFX_focus_generic_combined_arms
 		cost = 5
         prerequisite = {
 			focus = VCA_inventory_of_royal_assets
@@ -2567,7 +2634,7 @@ focus_tree = {
 	#修正革命记忆
 	focus = {
 		id = VCA_corrected_Revolutionary_Memory
-		icon = GFX_focus_VCA_corrected_Revolutionary_Memory
+		icon = GFX_focus_generic_monarchist_sentiment
 		cost = 5
         prerequisite = {
 			focus = VCA_rebuilding_the_Royal_Army
@@ -2668,7 +2735,7 @@ focus_tree = {
 	#统治吧，维克托利亚
 	focus = {
 		id = VCA_Rule_Viktoria
-		icon = GFX_focus_VCA_Rule_Viktoria
+		icon = GFX_focus_generic_total_war
 		cost = 2
         prerequisite = {
 			focus = VCA_the_last_stand_of_fallen_empire
@@ -2691,7 +2758,7 @@ focus_tree = {
 	#加征战争税
 	focus = {
 		id = VCA_war_taxes_were_imposed
-		icon = GFX_focus_VCA_war_taxes_were_imposed
+		icon = GFX_focus_DEN_heavy_regulations
 		cost = 5
         prerequisite = {
 			focus = VCA_Rule_Viktoria
@@ -2728,7 +2795,7 @@ focus_tree = {
 	#强化后方秩序
 	focus = {
 		id = VCA_strengthen_order_in_the_rear
-		icon = GFX_focus_VCA_strengthen_order_in_the_rear
+		icon = GFX_goal_generic_propaganda
 		cost = 5
         prerequisite = {
 			focus = VCA_Rule_Viktoria
@@ -2761,7 +2828,7 @@ focus_tree = {
 	#扩大白厅权力
 	focus = {
 		id = VCA_expand_the_powers_of_Whitehall
-		icon = GFX_focus_VCA_expand_the_powers_of_Whitehall
+		icon = GFX_focus_CZE_coalition_building
 		cost = 5
         prerequisite = {
 			focus = VCA_war_taxes_were_imposed
@@ -2802,7 +2869,7 @@ focus_tree = {
 	#维系贵族政治
 	focus = {
 		id = VCA_maintain_the_aristocracy
-		icon = GFX_focus_VCA_maintain_the_aristocracy
+		icon = GFX_focus_generic_monarchy_1
 		cost = 5
         prerequisite = {
 			focus = VCA_expand_the_powers_of_Whitehall
@@ -2841,7 +2908,7 @@ focus_tree = {
 	#接纳工商巨头
 	focus = {
 		id = VCA_embrace_business_giants
-		icon = GFX_focus_VCA_embrace_business_giants
+		icon = GFX_focus_generic_industrialists
 		cost = 5
         prerequisite = {
 			focus = VCA_expand_the_powers_of_Whitehall
@@ -2880,7 +2947,7 @@ focus_tree = {
 	#限制地方自主权
 	focus = {
 		id = VCA_limit_local_autonomy
-		icon = GFX_focus_VCA_limit_local_autonomy
+		icon = GFX_focus_ARG_keep_it_in_the_party
 		cost = 5
         prerequisite = {
 			focus = VCA_expand_the_powers_of_Whitehall
@@ -2914,7 +2981,7 @@ focus_tree = {
 	#国有化新模式
 	focus = {
 		id = VCA_new_model_of_nationalization
-		icon = GFX_focus_VCA_new_model_of_nationalization
+		icon = GFX_focus_spa_the_spanish_miracle
 		cost = 5
         prerequisite = {
 			focus = VCA_maintain_the_aristocracy
@@ -2948,7 +3015,7 @@ focus_tree = {
 	#重建基础设施
 	focus = {
 		id = VCA_rebuild_infrastructure
-		icon = GFX_focus_VCA_rebuild_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
 		cost = 5
         prerequisite = {
 			focus = VCA_maintain_the_aristocracy
@@ -2978,7 +3045,7 @@ focus_tree = {
 	#亲托利党基层组织
 	focus = {
 		id = VCA_Pro_Tori_grassroots_organizations
-		icon = GFX_focus_VCA_Pro_Tori_grassroots_organizations
+		icon = GFX_focus_generic_self_management
 		cost = 5
         prerequisite = {
 			focus = VCA_limit_local_autonomy
@@ -3012,7 +3079,7 @@ focus_tree = {
 	#重组托利党中央
 	focus = {
 		id = VCA_reconstitution_of_the_Central_Committee_of_the_Tory
-		icon = GFX_focus_VCA_reconstitution_of_the_Central_Committee_of_the_Tory
+		icon = GFX_focus_BRA_reach_out_to_military_dem
 		cost = 5
         prerequisite = {
 			focus = VCA_new_model_of_nationalization
@@ -3045,7 +3112,7 @@ focus_tree = {
 	#希望与光荣的土地
 	focus = {
 		id = VCA_The_land_of_hope_and_glory
-		icon = GFX_focus_VCA_The_land_of_hope_and_glory
+		icon = GFX_focus_rom_royal_dictatorship
 		cost = 2
         prerequisite = {
 			focus = VCA_reconstitution_of_the_Central_Committee_of_the_Tory
@@ -3128,5 +3195,3 @@ focus_tree = {
 	shared_focus = DEV_pov_5
 	# ---- 发展度共享国策树（DEV）shared_focus 引用 自动生成 止 ----
 }
-
-

@@ -1,0 +1,60 @@
+scripted_gui = {
+    KZM_Major_Entry = {
+        context_type = decision_category
+        window_name = "KZM_Major_Entry_Window"
+        visible = { always = yes }
+        triggers = {
+            KZM_major_banner_intro_visible = { NOT = { has_country_flag = KZM_major_started } }
+            KZM_major_banner_opening_visible = { has_country_flag = KZM_major_live }
+            KZM_major_banner_arena_visible = { has_country_flag = KZM_major_final }
+            KZM_major_l_maria_visible = { NOT = { has_country_flag = KZM_major_flipped } }
+            KZM_major_l_margaret_visible = { has_country_flag = KZM_major_flipped }
+            KZM_major_r_maria_visible = { has_country_flag = KZM_major_flipped }
+            KZM_major_r_margaret_visible = { NOT = { has_country_flag = KZM_major_flipped } }
+            KZM_major_crown_l_visible = { has_country_flag = KZM_major_final NOT = { has_country_flag = KZM_major_right_victory } }
+            KZM_major_bet_l_click_enabled = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_political_power < 10 } }
+            KZM_major_mark_bet_l_visible = { has_country_flag = KZM_major_bet_l }
+            KZM_major_cut_l_click_enabled = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_political_power < 3 } }
+            KZM_major_mark_cut_l_visible = { has_country_flag = KZM_major_cut_l }
+            KZM_major_crown_r_visible = { has_country_flag = KZM_major_final has_country_flag = KZM_major_right_victory }
+            KZM_major_bet_r_click_enabled = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_political_power < 10 } }
+            KZM_major_mark_bet_r_visible = { has_country_flag = KZM_major_bet_r }
+            KZM_major_cut_r_click_enabled = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_political_power < 3 } }
+            KZM_major_mark_cut_r_visible = { has_country_flag = KZM_major_cut_r }
+            KZM_major_lit_tape_visible = { has_country_flag = KZM_major_tape_signed }
+            KZM_major_lit_judge_visible = { has_country_flag = KZM_major_judge_signed }
+            KZM_major_lit_sponsor_visible = { has_country_flag = KZM_major_sponsor_signed }
+            KZM_major_lit_train_visible = { has_country_flag = KZM_major_train_signed }
+        }
+        effects = {
+            KZM_major_bet_l_click = {
+                if = {
+                    limit = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_political_power < 10 } }
+                    add_political_power = -10
+                    set_country_flag = KZM_major_bet_l
+                }
+            }
+            KZM_major_cut_l_click = {
+                if = {
+                    limit = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_political_power < 3 } }
+                    add_political_power = -3
+                    set_country_flag = KZM_major_cut_l
+                }
+            }
+            KZM_major_bet_r_click = {
+                if = {
+                    limit = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_bet_l } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_political_power < 10 } }
+                    add_political_power = -10
+                    set_country_flag = KZM_major_bet_r
+                }
+            }
+            KZM_major_cut_r_click = {
+                if = {
+                    limit = { has_country_flag = KZM_major_live NOT = { has_country_flag = KZM_major_cut_l } NOT = { has_country_flag = KZM_major_cut_r } NOT = { has_country_flag = KZM_major_bet_r } NOT = { has_political_power < 3 } }
+                    add_political_power = -3
+                    set_country_flag = KZM_major_cut_r
+                }
+            }
+        }
+    }
+}

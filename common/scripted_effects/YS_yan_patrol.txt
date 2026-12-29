@@ -1,0 +1,17 @@
+ys_yan_patrol_c_f756yn0u_finish = {
+  if = { limit = { NOT = { has_country_flag = ys_yan_patrol_c_f756yn0u_done } } set_country_flag = ys_yan_patrol_c_f756yn0u_done }
+  set_variable = { ys_yan_patrol_c_f756yn0u_page = 1 } set_country_flag = ys_yan_patrol_book set_country_flag = ys_yan_patrol_catalog clr_country_flag = ys_yan_patrol_hidden
+}
+
+ys_yan_patrol_c_f756yn0u_next = {
+  if = { limit = { check_variable = { ys_yan_patrol_c_f756yn0u_page = 4 } } ys_yan_patrol_c_f756yn0u_finish = yes }
+  else = {
+    
+    add_to_variable = { ys_yan_patrol_c_f756yn0u_page = 1 } 
+  }
+}
+
+ys_yan_patrol_c_f756yn0u_back = {
+  subtract_from_variable = { ys_yan_patrol_c_f756yn0u_page = 1 }
+  
+}

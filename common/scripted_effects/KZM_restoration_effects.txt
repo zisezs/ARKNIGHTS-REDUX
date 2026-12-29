@@ -225,20 +225,32 @@ KZM_resto_muster = {
 #     连带把 promote_leader = yes 一起废掉（上一版的「本杰明」就是这么来的）
 # ----------------------------------------------------------------------------
 KZM_resto_great_uprising = {
-	# ---- 一、脱离附庸（has_overlord 这个触发符不存在，判附庸只能 is_subject）----
+	# ---- 一、脱离附庸（三道保险，照 YAN_donglu_parade_break_vassal 的实证写法）----
+	#   ① 普通傀儡（puppet = 创建）必须由宗主国 end_puppet 才确实解除；
+	#      只写 set_autonomy 时，autonomy_puppet 有时纹丝不动，后面宣战会被静默挡掉。
+	#   ② 自定义自治领（autonomy_ursus_dominion 等）可能不吃 end_puppet，
+	#      再由宗主国 set_autonomy 到 autonomy_free 兜底。
+	#   ③ 退出阵营，否则 declare_war_on 会被同阵营规则挡掉。
 	if = {
-		limit = {
-			is_subject = yes
-			OVERLORD = { exists = yes NOT = { tag = ROOT } }
-		}
+		limit = { is_subject = yes }
+		OVERLORD = { end_puppet = PREV }
+	}
+	if = {
+		limit = { is_subject = yes }
 		OVERLORD = {
 			set_autonomy = {
 				target = KZM
-				autonomy_state = autonomy_free
+				# 官方参数名是 autonomous_state；写成 autonomy_state 会被引擎静默忽略，
+				# 附庸实际上没有解除，后面的 declare_war_on 就会整句空转。
+				autonomous_state = autonomy_free
 				end_wars = no
 				end_civil_wars = no
 			}
 		}
+	}
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
 	}
 
 	# ---- 二、先把玛恩纳拉进国家 ----
@@ -317,13 +329,22 @@ KZM_resto_great_uprising = {
 	# ⚠ 不要为它自定义 wargoal 类型：原版每个 wargoal 类型都有一条同名本地化键
 	#   （localisation/*/goals_l_*.yml），自定义类型漏了那条键会让引擎在加载收尾直接闪退
 	#   （0xc0000409）。原版 take_core_state 在 localisation 里是齐的，直接用。
+	# ⚠ 这里不再用 is_subject = no 做闸门：解除附庸的 end_puppet / set_autonomy
+	#   即使在同一执行序列里生效，某些 tick 上触发器的读取也会滞后一拍，
+	#   留着闸门就会整段跳过、看起来像「不宣战」。直接尝试宣战，再按结果记录。
 	if = {
 		limit = {
-			is_subject = no
 			URS = { exists = yes }
 			NOT = { has_war_with = URS }
 		}
 		KZM = { declare_war_on = { target = URS type = take_core_state } }
+		if = {
+			limit = { has_war_with = URS }
+			log = "KZM_resto: 第十二次乌卡战争已爆发"
+		}
+		else = {
+			log = "KZM_resto: 对乌萨斯宣战被引擎拒绝（检查是否仍为附庸 / 外交规则）"
+		}
 	}
 
 	# ---- 九、起兵 ----

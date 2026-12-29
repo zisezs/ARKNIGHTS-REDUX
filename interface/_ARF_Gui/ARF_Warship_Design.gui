@@ -1,693 +1,1556 @@
-# ============================================================================
-# 高速战舰设计台 · 面板（1200x700）
-# 视觉：深空战术终端 / 冷青 HUD（贴图由 docs/gen_tactical_hud_panels.cjs 生成）
-#  · 显示条件：国家旗标 arf_ws_design_open
-#  · 后写的控件压在先写的上面：页签高亮块要写在页签按钮之后
-#  · iconType/buttonType 没有 size 键：显示尺寸 = 贴图原生尺寸
-#  · 三态按钮贴图 = 3 帧（常态 / 悬停 / 按下），必须带 noOfFrames = 3
-#  · 控件名与 common/scripted_guis/ARF_warship_design_gui.txt 严格一致
-# ============================================================================
 guiTypes = {
-
 	containerWindowType = {
-		name = "ARF_Warship_Design_Window"
+		name = "ARF_WS_Design_Entry_GUI"
 		position = { x = 0 y = 0 }
-		size = { width = 1200 height = 700 }
-		orientation = center
-		origo = center
-		moveable = no
-		click_to_front = yes
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_ARF_WSD_bg"
-		}
-
+		size = { width = 100% height = 332 }
 		iconType = {
-			name = "ARF_WSd_Seal"
-			position = { x = 1080 y = 18 }
-			spriteType = "GFX_ARF_WSD_seal"
+			name = "ary_ui_base"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ARY_entry"
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Title"
-			position = { x = 38 y = 22 }
-			font = "ARF_WSD_title24"
-			text = "ARF_WSD_TITLE"
-			maxWidth = 700 maxHeight = 32
-			format = left
+		
+		iconType = {
+			name = "ary_ui_pic1"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ARY_entry1"
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
-			name = "ARF_WSd_HudTag"
-			position = { x = 748 y = 31 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_HUD_TAG"
-			maxWidth = 312 maxHeight = 20
-			format = right
+		
+		iconType = {
+			name = "ary_ui_pic2"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ARY_entry2"
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Subtitle"
-			position = { x = 38 y = 60 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_SUBTITLE"
-			maxWidth = 760 maxHeight = 20
-			format = left
+		
+		iconType = {
+			name = "ary_ui_pic3"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ARY_entry3"
 			alwaystransparent = yes
 		}
-		buttonType = {
-			name = "ARF_WSd_Close"
-			position = { x = 1144 y = 26 }
-			quadTextureSprite = "GFX_ARF_WSD_close"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_CLOSE_TT
+		
+		iconType = {
+			name = "ary_ui_hud"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ARY_hud"
+			alwaystransparent = yes
 		}
-
-		# ---------------- 左侧舰型导航 ----------------
-		buttonType = {
-			name = "ARF_WSd_Tab_1"
-			position = { x = 30 y = 112 }
-			quadTextureSprite = "GFX_ARF_WSD_tab"
-			clicksound = click_default
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Tab_1_T"
-			position = { x = 58 y = 124 }
+			name = "ary_ui_entryname"
+			position = { x = 46 y = 167 }
 			font = "ARF_WSD_text20"
-			text = "ARF_WSD_TAB_1"
-			maxWidth = 156 maxHeight = 28
+			text = "ARY_ui_entryname"
+			maxWidth = 168 maxHeight = 37
 			fixedsize = yes
 			vertical_alignment = centre
 			format = left
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "ARF_WSd_Tab_1_Sel"
-			position = { x = 30 y = 112 }
-			spriteType = "GFX_ARF_WSD_tab_sel"
-			alwaystransparent = yes
-		}
-
-		buttonType = {
-			name = "ARF_WSd_Tab_2"
-			position = { x = 30 y = 168 }
-			quadTextureSprite = "GFX_ARF_WSD_tab"
-			clicksound = click_default
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Tab_2_T"
-			position = { x = 58 y = 180 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_TAB_2"
-			maxWidth = 156 maxHeight = 28
+			name = "ary_ui_entry_n0"
+			position = { x = 278 y = 168 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_ec0]"
+			maxWidth = 61 maxHeight = 35
 			fixedsize = yes
 			vertical_alignment = centre
 			format = left
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "ARF_WSd_Tab_2_Sel"
-			position = { x = 30 y = 168 }
-			spriteType = "GFX_ARF_WSD_tab_sel"
-			alwaystransparent = yes
-		}
-
-		buttonType = {
-			name = "ARF_WSd_Tab_3"
-			position = { x = 30 y = 224 }
-			quadTextureSprite = "GFX_ARF_WSD_tab"
-			clicksound = click_default
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Tab_3_T"
-			position = { x = 58 y = 236 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_TAB_3"
-			maxWidth = 156 maxHeight = 28
+			name = "ary_ui_entry_n1"
+			position = { x = 365 y = 168 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_ec1]"
+			maxWidth = 50 maxHeight = 35
 			fixedsize = yes
 			vertical_alignment = centre
 			format = left
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "ARF_WSd_Tab_3_Sel"
-			position = { x = 30 y = 224 }
-			spriteType = "GFX_ARF_WSD_tab_sel"
-			alwaystransparent = yes
-		}
-
-		buttonType = {
-			name = "ARF_WSd_Tab_4"
-			position = { x = 30 y = 280 }
-			quadTextureSprite = "GFX_ARF_WSD_tab"
-			clicksound = click_default
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Tab_4_T"
-			position = { x = 58 y = 292 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_TAB_4"
-			maxWidth = 156 maxHeight = 28
+			name = "ary_ui_entry_n2"
+			position = { x = 444 y = 168 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_ec2]"
+			maxWidth = 39 maxHeight = 35
 			fixedsize = yes
 			vertical_alignment = centre
 			format = left
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "ARF_WSd_Tab_4_Sel"
-			position = { x = 30 y = 280 }
-			spriteType = "GFX_ARF_WSD_tab_sel"
-			alwaystransparent = yes
-		}
-
-		instantTextBoxType = {
-			name = "ARF_WSd_LeftNote"
-			position = { x = 34 y = 352 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_LEFT_NOTE"
-			maxWidth = 204 maxHeight = 320
-			format = left
-			alwaystransparent = yes
-		}
-
-		# ---------------- 舰型摘要 ----------------
-		iconType = {
-			name = "ARF_WSd_SumBg"
-			position = { x = 262 y = 100 }
-			spriteType = "GFX_ARF_WSD_summary"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumKicker"
-			position = { x = 286 y = 111 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_SUM_KICKER"
-			maxWidth = 330 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumTitle"
-			position = { x = 286 y = 131 }
-			font = "ARF_WSD_title24"
-			text = "[ARF_WSd_GetTitle]"
-			maxWidth = 470 maxHeight = 30
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumDesc"
-			position = { x = 286 y = 166 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetDesc]"
-			maxWidth = 460 maxHeight = 74
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumStats"
-			position = { x = 780 y = 114 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetStats]"
-			maxWidth = 384 maxHeight = 96
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumCost"
-			position = { x = 780 y = 209 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetCost]"
-			maxWidth = 384 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SumDays"
-			position = { x = 780 y = 231 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetDays]"
-			maxWidth = 384 maxHeight = 19
-			format = left
-			alwaystransparent = yes
-		}
-
-		# ---------------- 模块装配 ----------------
-		instantTextBoxType = {
-			name = "ARF_WSd_SectionSlots"
-			position = { x = 266 y = 258 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_SECTION_SLOTS"
-			maxWidth = 500 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SectionMeta"
-			position = { x = 900 y = 258 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_SECTION_META"
-			maxWidth = 278 maxHeight = 18
-			format = right
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_gun"
-			position = { x = 262 y = 282 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_gun"
-			position = { x = 284 y = 291 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_gun"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
+		
 		buttonType = {
-			name = "ARF_WSd_Prev_gun"
-			position = { x = 352 y = 286 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
+			name = "ary_ui_entry_gb"
+			position = { x = 10 y = 207 }
+			quadTextureSprite = "GFX_ARY_dock0"
 			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
+			pdx_tooltip = ARY_tt_entry_gb
 		}
-		buttonType = {
-			name = "ARF_WSd_Next_gun"
-			position = { x = 1136 y = 286 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Name_gun"
-			position = { x = 398 y = 288 }
+			name = "ary_ui_en_gb"
+			position = { x = 10 y = 262 }
 			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_gun]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_gun"
-			position = { x = 398 y = 307 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_gun]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_sec"
-			position = { x = 262 y = 332 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_sec"
-			position = { x = 284 y = 341 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_sec"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_sec"
-			position = { x = 352 y = 336 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_sec"
-			position = { x = 1136 y = 336 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_sec"
-			position = { x = 398 y = 338 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_sec]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_sec"
-			position = { x = 398 y = 357 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_sec]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_arm"
-			position = { x = 262 y = 382 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_arm"
-			position = { x = 284 y = 391 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_arm"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_arm"
-			position = { x = 352 y = 386 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_arm"
-			position = { x = 1136 y = 386 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_arm"
-			position = { x = 398 y = 388 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_arm]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_arm"
-			position = { x = 398 y = 407 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_arm]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_eng"
-			position = { x = 262 y = 432 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_eng"
-			position = { x = 284 y = 441 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_eng"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_eng"
-			position = { x = 352 y = 436 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_eng"
-			position = { x = 1136 y = 436 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_eng"
-			position = { x = 398 y = 438 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_eng]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_eng"
-			position = { x = 398 y = 457 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_eng]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_fc"
-			position = { x = 262 y = 482 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_fc"
-			position = { x = 284 y = 491 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_fc"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_fc"
-			position = { x = 352 y = 486 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_fc"
-			position = { x = 1136 y = 486 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_fc"
-			position = { x = 398 y = 488 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_fc]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_fc"
-			position = { x = 398 y = 507 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_fc]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_ammo"
-			position = { x = 262 y = 532 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_ammo"
-			position = { x = 284 y = 541 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_ammo"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_ammo"
-			position = { x = 352 y = 536 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_ammo"
-			position = { x = 1136 y = 536 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_ammo"
-			position = { x = 398 y = 538 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_ammo]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_ammo"
-			position = { x = 398 y = 557 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_ammo]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		iconType = {
-			name = "ARF_WSd_Row_sp"
-			position = { x = 262 y = 582 }
-			spriteType = "GFX_ARF_WSD_row"
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_SlotLbl_sp"
-			position = { x = 284 y = 591 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_SLOT_sp"
-			maxWidth = 62 maxHeight = 26
-			fixedsize = yes
-			vertical_alignment = centre
-			format = left
-			alwaystransparent = yes
-		}
-		buttonType = {
-			name = "ARF_WSd_Prev_sp"
-			position = { x = 352 y = 586 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_l"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_PREV_TT
-		}
-		buttonType = {
-			name = "ARF_WSd_Next_sp"
-			position = { x = 1136 y = 586 }
-			quadTextureSprite = "GFX_ARF_WSD_arrow_r"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_NEXT_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Name_sp"
-			position = { x = 398 y = 588 }
-			font = "ARF_WSD_text20"
-			text = "[ARF_WSd_GetName_sp]"
-			maxWidth = 720 maxHeight = 24
-			format = left
-			alwaystransparent = yes
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Eff_sp"
-			position = { x = 398 y = 607 }
-			font = "ARF_WSD_text16"
-			text = "[ARF_WSd_GetEff_sp]"
-			maxWidth = 720 maxHeight = 18
-			format = left
-			alwaystransparent = yes
-		}
-
-		# ---------------- 底部 ----------------
-		buttonType = {
-			name = "ARF_WSd_Reset"
-			position = { x = 262 y = 646 }
-			quadTextureSprite = "GFX_ARF_WSD_btn"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_RESET_TT
-		}
-		instantTextBoxType = {
-			name = "ARF_WSd_Reset_T"
-			position = { x = 262 y = 646 }
-			font = "ARF_WSD_text20"
-			text = "ARF_WSD_RESET"
-			maxWidth = 200 maxHeight = 40
+			text = "ARY_ui_en_gb"
+			maxWidth = 113 maxHeight = 22
 			fixedsize = yes
 			vertical_alignment = centre
 			format = centre
 			alwaystransparent = yes
 		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_FootNote"
-			position = { x = 482 y = 656 }
+			name = "ary_ui_es_gb"
+			position = { x = 10 y = 284 }
 			font = "ARF_WSD_text16"
-			text = "ARF_WSD_FOOT_NOTE"
-			maxWidth = 696 maxHeight = 22
-			format = left
+			text = "[ARY_state_gb]"
+			maxWidth = 113 maxHeight = 20
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_lampgb"
+			position = { x = 19 y = 269 }
+			spriteType = "GFX_ARY_hot"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stopgb"
+			position = { x = 19 y = 269 }
+			spriteType = "GFX_ARY_halt"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb1"
+			position = { x = 20 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb2"
+			position = { x = 29 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb3"
+			position = { x = 38 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb4"
+			position = { x = 47 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb5"
+			position = { x = 56 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb6"
+			position = { x = 65 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb7"
+			position = { x = 74 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb8"
+			position = { x = 83 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb9"
+			position = { x = 92 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_metergb10"
+			position = { x = 101 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_entry_as"
+			position = { x = 130 y = 207 }
+			quadTextureSprite = "GFX_ARY_dock1"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_entry_as
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_en_as"
+			position = { x = 130 y = 262 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_en_as"
+			maxWidth = 113 maxHeight = 22
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_es_as"
+			position = { x = 130 y = 284 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_as]"
+			maxWidth = 113 maxHeight = 20
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_lampas"
+			position = { x = 139 y = 269 }
+			spriteType = "GFX_ARY_hot"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stopas"
+			position = { x = 139 y = 269 }
+			spriteType = "GFX_ARY_halt"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras1"
+			position = { x = 140 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras2"
+			position = { x = 149 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras3"
+			position = { x = 158 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras4"
+			position = { x = 167 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras5"
+			position = { x = 176 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras6"
+			position = { x = 185 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras7"
+			position = { x = 194 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras8"
+			position = { x = 203 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras9"
+			position = { x = 212 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meteras10"
+			position = { x = 221 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_entry_dr"
+			position = { x = 250 y = 207 }
+			quadTextureSprite = "GFX_ARY_dock2"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_entry_dr
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_en_dr"
+			position = { x = 250 y = 262 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_en_dr"
+			maxWidth = 113 maxHeight = 22
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_es_dr"
+			position = { x = 250 y = 284 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_dr]"
+			maxWidth = 113 maxHeight = 20
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_lampdr"
+			position = { x = 259 y = 269 }
+			spriteType = "GFX_ARY_hot"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stopdr"
+			position = { x = 259 y = 269 }
+			spriteType = "GFX_ARY_halt"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr1"
+			position = { x = 260 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr2"
+			position = { x = 269 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr3"
+			position = { x = 278 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr4"
+			position = { x = 287 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr5"
+			position = { x = 296 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr6"
+			position = { x = 305 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr7"
+			position = { x = 314 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr8"
+			position = { x = 323 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr9"
+			position = { x = 332 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterdr10"
+			position = { x = 341 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_entry_ax"
+			position = { x = 370 y = 207 }
+			quadTextureSprite = "GFX_ARY_dock3"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_entry_ax
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_en_ax"
+			position = { x = 370 y = 262 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_en_ax"
+			maxWidth = 113 maxHeight = 22
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_es_ax"
+			position = { x = 370 y = 284 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_ax]"
+			maxWidth = 113 maxHeight = 20
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_lampax"
+			position = { x = 379 y = 269 }
+			spriteType = "GFX_ARY_hot"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stopax"
+			position = { x = 379 y = 269 }
+			spriteType = "GFX_ARY_halt"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax1"
+			position = { x = 380 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax2"
+			position = { x = 389 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax3"
+			position = { x = 398 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax4"
+			position = { x = 407 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax5"
+			position = { x = 416 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax6"
+			position = { x = 425 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax7"
+			position = { x = 434 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax8"
+			position = { x = 443 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax9"
+			position = { x = 452 y = 305 }
+			spriteType = "GFX_ARY_meter"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_meterax10"
+			position = { x = 461 y = 305 }
+			spriteType = "GFX_ARY_meter"
 			alwaystransparent = yes
 		}
 	}
-
-	# ---------------- 决议分类页入口 ----------------
 	containerWindowType = {
-		name = "ARF_WS_Design_Entry_GUI"
-		size = { width = 100% height = 130 }
+		name = "ARF_Warship_Design_Window"
 		position = { x = 0 y = 0 }
-
-		iconType = {
-			name = "ARF_WSd_EntryBg"
-			position = { x = 0 y = 0 }
-			spriteType = "GFX_ARF_WSD_entry"
-			alwaystransparent = yes
-		}
+		size = { width = 1040 height = 480 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "Background" quadTextureSprite = "GFX_ARY_bg" }
 		instantTextBoxType = {
-			name = "ARF_WSd_EntryTitle"
-			position = { x = 18 y = 10 }
+			name = "ary_ui_title"
+			position = { x = 56 y = 7 }
 			font = "ARF_WSD_title24"
-			text = "ARF_WSD_ENTRY_TITLE"
-			maxWidth = 280 maxHeight = 30
+			text = "ARY_ui_title"
+			maxWidth = 320 maxHeight = 36
+			fixedsize = yes
+			vertical_alignment = centre
 			format = left
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
-			name = "ARF_WSd_EntryDesc"
-			position = { x = 18 y = 46 }
-			font = "ARF_WSD_text16"
-			text = "ARF_WSD_ENTRY_DESC"
-			maxWidth = 288 maxHeight = 76
-			format = left
-			alwaystransparent = yes
+		
+		iconType = {
+			name = "ary_ui_head_icon0"
+			position = { x = 484 y = 13 }
+			spriteType = "GFX_ARY_ic_plant"
+			pdx_tooltip = ARY_help_head_icon0
 		}
-		buttonType = {
-			name = "ARF_WSd_Entry_Btn"
-			position = { x = 332 y = 50 }
-			quadTextureSprite = "GFX_ARF_WSD_btn_entry"
-			clicksound = click_default
-			pdx_tooltip = ARF_WSD_ENTRY_TT
-		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Entry_Btn_T"
-			position = { x = 332 y = 50 }
+			name = "ary_ui_head0"
+			position = { x = 517 y = 8 }
 			font = "ARF_WSD_text20"
-			text = "ARF_WSD_ENTRY_BTN"
-			maxWidth = 150 maxHeight = 40
+			text = "ARY_ui_head0"
+			maxWidth = 124 maxHeight = 34
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_head_icon1"
+			position = { x = 668 y = 13 }
+			spriteType = "GFX_ARY_ic_eng"
+			pdx_tooltip = ARY_help_head_icon1
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_head1"
+			position = { x = 701 y = 8 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_head1"
+			maxWidth = 124 maxHeight = 34
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_head_icon2"
+			position = { x = 803 y = 13 }
+			spriteType = "GFX_ARY_ic_box"
+			pdx_tooltip = ARY_help_head_icon2
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_head2"
+			position = { x = 836 y = 8 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_head2"
+			maxWidth = 124 maxHeight = 34
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_close"
+			position = { x = 992 y = 9 }
+			quadTextureSprite = "GFX_ARY_act_close"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_close
+			shortcut = "ESCAPE"
+		}
+		
+		buttonType = {
+			name = "ary_ui_tab_gb"
+			position = { x = 16 y = 58 }
+			quadTextureSprite = "GFX_ARY_tab0"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_tab_gb
+		}
+		
+		iconType = {
+			name = "ary_ui_focus_gb"
+			position = { x = 16 y = 58 }
+			spriteType = "GFX_ARY_select"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabtitle_gb"
+			position = { x = 82 y = 60 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_tabtitle_gb"
+			maxWidth = 97 maxHeight = 23
 			fixedsize = yes
 			vertical_alignment = centre
 			format = centre
 			alwaystransparent = yes
 		}
+		
 		instantTextBoxType = {
-			name = "ARF_WSd_Entry_Hint"
-			position = { x = 332 y = 101 }
+			name = "ary_ui_tabstate_gb"
+			position = { x = 82 y = 83 }
 			font = "ARF_WSD_text16"
-			text = "ARF_WSD_ENTRY_HINT"
-			maxWidth = 150 maxHeight = 20
+			text = "[ARY_state_gb]"
+			maxWidth = 97 maxHeight = 21
+			fixedsize = yes
+			vertical_alignment = centre
 			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_tab_as"
+			position = { x = 185 y = 58 }
+			quadTextureSprite = "GFX_ARY_tab1"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_tab_as
+		}
+		
+		iconType = {
+			name = "ary_ui_focus_as"
+			position = { x = 185 y = 58 }
+			spriteType = "GFX_ARY_select"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabtitle_as"
+			position = { x = 251 y = 60 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_tabtitle_as"
+			maxWidth = 97 maxHeight = 23
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabstate_as"
+			position = { x = 251 y = 83 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_as]"
+			maxWidth = 97 maxHeight = 21
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_tab_dr"
+			position = { x = 354 y = 58 }
+			quadTextureSprite = "GFX_ARY_tab2"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_tab_dr
+		}
+		
+		iconType = {
+			name = "ary_ui_focus_dr"
+			position = { x = 354 y = 58 }
+			spriteType = "GFX_ARY_select"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabtitle_dr"
+			position = { x = 420 y = 60 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_tabtitle_dr"
+			maxWidth = 97 maxHeight = 23
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabstate_dr"
+			position = { x = 420 y = 83 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_dr]"
+			maxWidth = 97 maxHeight = 21
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_tab_ax"
+			position = { x = 523 y = 58 }
+			quadTextureSprite = "GFX_ARY_tab3"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_tab_ax
+		}
+		
+		iconType = {
+			name = "ary_ui_focus_ax"
+			position = { x = 523 y = 58 }
+			spriteType = "GFX_ARY_select"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabtitle_ax"
+			position = { x = 589 y = 60 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_tabtitle_ax"
+			maxWidth = 97 maxHeight = 23
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_tabstate_ax"
+			position = { x = 589 y = 83 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_state_ax]"
+			maxWidth = 97 maxHeight = 21
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_ship1"
+			position = { x = 16 y = 112 }
+			spriteType = "GFX_ARY_blueprint1"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_ship2"
+			position = { x = 16 y = 112 }
+			spriteType = "GFX_ARY_blueprint2"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_ship3"
+			position = { x = 16 y = 112 }
+			spriteType = "GFX_ARY_blueprint3"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_ship4"
+			position = { x = 16 y = 112 }
+			spriteType = "GFX_ARY_blueprint4"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_phase"
+			position = { x = 34 y = 342 }
+			font = "ARF_WSD_text20"
+			text = "[ARY_phase]"
+			maxWidth = 304 maxHeight = 32
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_cost"
+			position = { x = 426 y = 347 }
+			spriteType = "GFX_ARY_ic_plant"
+			pdx_tooltip = ARY_help_cost
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_load"
+			position = { x = 458 y = 343 }
+			font = "ARF_WSD_text20"
+			text = "[ARY_mills]"
+			maxWidth = 70 maxHeight = 32
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_clock"
+			position = { x = 544 y = 347 }
+			spriteType = "GFX_ARY_ic_time"
+			pdx_tooltip = ARY_help_clock
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_time"
+			position = { x = 577 y = 343 }
+			font = "ARF_WSD_text20"
+			text = "[ARY_eta]"
+			maxWidth = 103 maxHeight = 32
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar1"
+			position = { x = 34 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar2"
+			position = { x = 66 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar3"
+			position = { x = 98 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar4"
+			position = { x = 130 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar5"
+			position = { x = 162 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar6"
+			position = { x = 194 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar7"
+			position = { x = 226 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar8"
+			position = { x = 258 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar9"
+			position = { x = 290 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar10"
+			position = { x = 322 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar11"
+			position = { x = 354 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar12"
+			position = { x = 386 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar13"
+			position = { x = 418 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar14"
+			position = { x = 450 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar15"
+			position = { x = 482 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar16"
+			position = { x = 514 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar17"
+			position = { x = 546 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar18"
+			position = { x = 578 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar19"
+			position = { x = 610 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_bar20"
+			position = { x = 642 y = 379 }
+			spriteType = "GFX_ARY_tick"
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_slots"
+			position = { x = 723 y = 61 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_slots"
+			maxWidth = 176 maxHeight = 34
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_locked"
+			position = { x = 813 y = 66 }
+			spriteType = "GFX_ARY_ic_lock"
+			pdx_tooltip = ARY_help_locked
+		}
+		
+		iconType = {
+			name = "ary_ui_draft"
+			position = { x = 813 y = 66 }
+			spriteType = "GFX_ARY_ic_pen"
+			pdx_tooltip = ARY_help_draft
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_gun"
+			position = { x = 720 y = 110 }
+			spriteType = "GFX_ARY_ic_gun"
+			pdx_tooltip = ARY_help_slot_gun
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_gun"
+			position = { x = 758 y = 106 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_gun
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_gun"
+			position = { x = 983 y = 106 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_gun
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_gun"
+			position = { x = 790 y = 103 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_gun]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_gun"
+			position = { x = 934 y = 103 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_gun]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_sec"
+			position = { x = 720 y = 152 }
+			spriteType = "GFX_ARY_ic_sec"
+			pdx_tooltip = ARY_help_slot_sec
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_sec"
+			position = { x = 758 y = 148 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_sec
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_sec"
+			position = { x = 983 y = 148 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_sec
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_sec"
+			position = { x = 790 y = 145 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_sec]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_sec"
+			position = { x = 934 y = 145 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_sec]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_arm"
+			position = { x = 720 y = 194 }
+			spriteType = "GFX_ARY_ic_arm"
+			pdx_tooltip = ARY_help_slot_arm
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_arm"
+			position = { x = 758 y = 190 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_arm
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_arm"
+			position = { x = 983 y = 190 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_arm
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_arm"
+			position = { x = 790 y = 187 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_arm]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_arm"
+			position = { x = 934 y = 187 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_arm]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_eng"
+			position = { x = 720 y = 236 }
+			spriteType = "GFX_ARY_ic_eng"
+			pdx_tooltip = ARY_help_slot_eng
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_eng"
+			position = { x = 758 y = 232 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_eng
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_eng"
+			position = { x = 983 y = 232 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_eng
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_eng"
+			position = { x = 790 y = 229 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_eng]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_eng"
+			position = { x = 934 y = 229 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_eng]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_fc"
+			position = { x = 720 y = 278 }
+			spriteType = "GFX_ARY_ic_fc"
+			pdx_tooltip = ARY_help_slot_fc
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_fc"
+			position = { x = 758 y = 274 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_fc
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_fc"
+			position = { x = 983 y = 274 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_fc
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_fc"
+			position = { x = 790 y = 271 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_fc]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_fc"
+			position = { x = 934 y = 271 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_fc]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_ammo"
+			position = { x = 720 y = 320 }
+			spriteType = "GFX_ARY_ic_ammo"
+			pdx_tooltip = ARY_help_slot_ammo
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_ammo"
+			position = { x = 758 y = 316 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_ammo
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_ammo"
+			position = { x = 983 y = 316 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_ammo
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_ammo"
+			position = { x = 790 y = 313 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_ammo]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_ammo"
+			position = { x = 934 y = 313 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_ammo]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_slot_sp"
+			position = { x = 720 y = 362 }
+			spriteType = "GFX_ARY_ic_sp"
+			pdx_tooltip = ARY_help_slot_sp
+		}
+		
+		buttonType = {
+			name = "ary_ui_prev_sp"
+			position = { x = 758 y = 358 }
+			quadTextureSprite = "GFX_ARY_prev"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_prev_sp
+		}
+		
+		buttonType = {
+			name = "ary_ui_next_sp"
+			position = { x = 983 y = 358 }
+			quadTextureSprite = "GFX_ARY_next"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_next_sp
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_part_sp"
+			position = { x = 790 y = 355 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_slot_sp]"
+			maxWidth = 145 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_fee_sp"
+			position = { x = 934 y = 355 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fee_sp]"
+			maxWidth = 44 maxHeight = 38
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_undo"
+			position = { x = 907 y = 60 }
+			quadTextureSprite = "GFX_ARY_act_undo"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_undo
+		}
+		
+		buttonType = {
+			name = "ary_ui_clean"
+			position = { x = 963 y = 60 }
+			quadTextureSprite = "GFX_ARY_act_clean"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_clean
+		}
+		
+		iconType = {
+			name = "ary_ui_stat_soft"
+			position = { x = 711 y = 420 }
+			spriteType = "GFX_ARY_ic_soft"
+			pdx_tooltip = ARY_help_stat_soft
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_st_soft"
+			position = { x = 738 y = 412 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fig_soft]"
+			maxWidth = 69 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stat_hard"
+			position = { x = 806 y = 420 }
+			spriteType = "GFX_ARY_ic_hard"
+			pdx_tooltip = ARY_help_stat_hard
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_st_hard"
+			position = { x = 833 y = 412 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fig_hard]"
+			maxWidth = 69 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_stat_rel"
+			position = { x = 900 y = 420 }
+			spriteType = "GFX_ARY_ic_rel"
+			pdx_tooltip = ARY_help_stat_rel
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_st_rel"
+			position = { x = 927 y = 412 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_fig_rel]"
+			maxWidth = 69 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
+			alwaystransparent = yes
+		}
+		
+		iconType = {
+			name = "ary_ui_all_stats"
+			position = { x = 991 y = 420 }
+			spriteType = "GFX_ARY_ic_details"
+			pdx_tooltip = ARY_help_all_stats
+		}
+		
+		buttonType = {
+			name = "ary_ui_start"
+			position = { x = 538 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_start"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_start
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_start_label"
+			position = { x = 575 y = 412 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_start_label"
+			maxWidth = 90 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_hold"
+			position = { x = 530 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_hold"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_hold
+		}
+		
+		buttonType = {
+			name = "ary_ui_boost"
+			position = { x = 608 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_boost"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_boost
+		}
+		
+		buttonType = {
+			name = "ary_ui_slow"
+			position = { x = 608 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_slow"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_slow
+		}
+		
+		buttonType = {
+			name = "ary_ui_resume"
+			position = { x = 608 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_resume"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_resume
+		}
+		
+		buttonType = {
+			name = "ary_ui_scrap"
+			position = { x = 530 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_scrap"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_scrap
+		}
+		
+		buttonType = {
+			name = "ary_ui_confirm"
+			position = { x = 462 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_confirm"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_confirm
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_confirm_label"
+			position = { x = 499 y = 412 }
+			font = "ARF_WSD_text20"
+			text = "ARY_ui_confirm_label"
+			maxWidth = 90 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = centre
+			alwaystransparent = yes
+		}
+		
+		buttonType = {
+			name = "ary_ui_batch"
+			position = { x = 384 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_batch"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_batch
+		}
+		
+		buttonType = {
+			name = "ary_ui_unbatch"
+			position = { x = 384 y = 412 }
+			quadTextureSprite = "GFX_ARY_act_unbatch"
+			clicksound = click_default
+			pdx_tooltip = ARY_tt_unbatch
+		}
+		
+		instantTextBoxType = {
+			name = "ary_ui_message"
+			position = { x = 34 y = 412 }
+			font = "ARF_WSD_text16"
+			text = "[ARY_message]"
+			maxWidth = 335 maxHeight = 40
+			fixedsize = yes
+			vertical_alignment = centre
+			format = left
 			alwaystransparent = yes
 		}
 	}

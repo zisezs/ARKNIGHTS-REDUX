@@ -1,0 +1,149 @@
+# 折叠偏好跟随国家。每个项目的计数和冷却绑定到州，易主不重置。
+scripted_gui = {
+	ard_tab = {
+		context_type = selected_state_context
+		parent_window_name = "state_info_window"
+		window_name = "ard_tab"
+		ai_enabled = { always = no }
+		visible = {
+			ard_own_state = yes
+			ROOT = { has_country_flag = ard_folded }
+		}
+		effects = {
+			ard_unfold_click = { ROOT = { clr_country_flag = ard_folded } }
+		}
+	}
+
+	ard_panel = {
+		context_type = selected_state_context
+		parent_window_name = "state_info_window"
+		window_name = "ard_panel"
+		ai_enabled = { always = no }
+		visible = {
+			ard_own_state = yes
+			ROOT = { NOT = { has_country_flag = ard_folded } }
+		}
+
+		triggers = {
+			ard_dust_visible = { ard_dust_ready = yes }
+			ard_dust_inactive_visible = { NOT = { ard_dust_ready = yes } }
+			ard_dust_n_visible = { NOT = { check_variable = { ard_dust_days_left > 0 } } }
+			ard_dust_timer_visible = { check_variable = { ard_dust_days_left > 0 } }
+			ard_dust_click_enabled = { ard_dust_ready = yes }
+			ard_dust_ready_visible = { ard_dust_ready = yes }
+			ard_dust_clock_visible = { ard_dust_cooling = yes NOT = { check_variable = { ard_dust_count > 9 } } }
+			ard_dust_full_visible = { check_variable = { ard_dust_count > 9 } }
+			ard_dust_tick_1_visible = { check_variable = { ard_dust_count > 0 } }
+			ard_dust_tick_2_visible = { check_variable = { ard_dust_count > 1 } }
+			ard_dust_tick_3_visible = { check_variable = { ard_dust_count > 2 } }
+			ard_dust_tick_4_visible = { check_variable = { ard_dust_count > 3 } }
+			ard_dust_tick_5_visible = { check_variable = { ard_dust_count > 4 } }
+			ard_dust_tick_6_visible = { check_variable = { ard_dust_count > 5 } }
+			ard_dust_tick_7_visible = { check_variable = { ard_dust_count > 6 } }
+			ard_dust_tick_8_visible = { check_variable = { ard_dust_count > 7 } }
+			ard_dust_tick_9_visible = { check_variable = { ard_dust_count > 8 } }
+			ard_dust_tick_10_visible = { check_variable = { ard_dust_count > 9 } }
+
+			ard_hunt_visible = { ard_hunt_ready = yes }
+			ard_hunt_inactive_visible = { NOT = { ard_hunt_ready = yes } }
+			ard_hunt_n_visible = { NOT = { check_variable = { ard_hunt_days_left > 0 } } }
+			ard_hunt_timer_visible = { check_variable = { ard_hunt_days_left > 0 } }
+			ard_hunt_click_enabled = { ard_hunt_ready = yes }
+			ard_hunt_ready_visible = { ard_hunt_ready = yes }
+			ard_hunt_clock_visible = { ard_hunt_cooling = yes NOT = { check_variable = { ard_hunt_count > 9 } } }
+			ard_hunt_full_visible = { check_variable = { ard_hunt_count > 9 } }
+			ard_hunt_lock_visible = {
+				NOT = { check_variable = { ard_hunt_count > 9 } }
+				NOT = { ard_hunt_cooling = yes }
+				NOT = { ard_hunt_funded = yes }
+			}
+			ard_hunt_tick_1_visible = { check_variable = { ard_hunt_count > 0 } }
+			ard_hunt_tick_2_visible = { check_variable = { ard_hunt_count > 1 } }
+			ard_hunt_tick_3_visible = { check_variable = { ard_hunt_count > 2 } }
+			ard_hunt_tick_4_visible = { check_variable = { ard_hunt_count > 3 } }
+			ard_hunt_tick_5_visible = { check_variable = { ard_hunt_count > 4 } }
+			ard_hunt_tick_6_visible = { check_variable = { ard_hunt_count > 5 } }
+			ard_hunt_tick_7_visible = { check_variable = { ard_hunt_count > 6 } }
+			ard_hunt_tick_8_visible = { check_variable = { ard_hunt_count > 7 } }
+			ard_hunt_tick_9_visible = { check_variable = { ard_hunt_count > 8 } }
+			ard_hunt_tick_10_visible = { check_variable = { ard_hunt_count > 9 } }
+
+			ard_relay_visible = { ard_relay_ready = yes }
+			ard_relay_inactive_visible = { NOT = { ard_relay_ready = yes } }
+			ard_relay_n_visible = { NOT = { check_variable = { ard_relay_days_left > 0 } } }
+			ard_relay_timer_visible = { check_variable = { ard_relay_days_left > 0 } }
+			ard_relay_click_enabled = { ard_relay_ready = yes }
+			ard_relay_ready_visible = { ard_relay_ready = yes }
+			ard_relay_clock_visible = { ard_relay_cooling = yes NOT = { check_variable = { ard_relay_count > 9 } } }
+			ard_relay_full_visible = { check_variable = { ard_relay_count > 9 } }
+			ard_relay_tick_1_visible = { check_variable = { ard_relay_count > 0 } }
+			ard_relay_tick_2_visible = { check_variable = { ard_relay_count > 1 } }
+			ard_relay_tick_3_visible = { check_variable = { ard_relay_count > 2 } }
+			ard_relay_tick_4_visible = { check_variable = { ard_relay_count > 3 } }
+			ard_relay_tick_5_visible = { check_variable = { ard_relay_count > 4 } }
+			ard_relay_tick_6_visible = { check_variable = { ard_relay_count > 5 } }
+			ard_relay_tick_7_visible = { check_variable = { ard_relay_count > 6 } }
+			ard_relay_tick_8_visible = { check_variable = { ard_relay_count > 7 } }
+			ard_relay_tick_9_visible = { check_variable = { ard_relay_count > 8 } }
+			ard_relay_tick_10_visible = { check_variable = { ard_relay_count > 9 } }
+		}
+
+		# 执行时再次检查，阻止连续点击和切换控制权后结算。
+		effects = {
+			ard_fold_click = { ROOT = { set_country_flag = ard_folded } }
+
+			# 源石粉尘污染治理
+			ard_dust_click = {
+				if = {
+					limit = { ard_dust_ready = yes }
+					# 先锁定再结算，最后一次由次数上限永久锁定。
+					add_to_variable = { ard_dust_count = 1 }
+					if = {
+						limit = { check_variable = { ard_dust_count < 10 } }
+						set_variable = { ard_dust_days_left = 180 }
+					}
+					add_extra_state_shared_building_slots = 1
+					add_manpower = 10000
+				}
+			}
+
+			# 感染生物剿灭作战
+			ard_hunt_click = {
+				if = {
+					limit = { ard_hunt_ready = yes }
+					# 先锁定再结算，最后一次由次数上限永久锁定。
+					add_to_variable = { ard_hunt_count = 1 }
+					if = {
+						limit = { check_variable = { ard_hunt_count < 10 } }
+						set_variable = { ard_hunt_days_left = 60 }
+					}
+					ROOT = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+						add_manpower = -250
+						army_experience = 2
+						add_political_power = 5
+					}
+				}
+			}
+
+			# 设置资源仓库与信使驿站
+			ard_relay_click = {
+				if = {
+					limit = { ard_relay_ready = yes }
+					# 先锁定再结算，最后一次由次数上限永久锁定。
+					add_to_variable = { ard_relay_count = 1 }
+					if = {
+						limit = { check_variable = { ard_relay_count < 10 } }
+						set_variable = { ard_relay_days_left = 120 }
+					}
+					add_to_variable = { ard_supply_bonus = 0.10 }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = ard_relay_network } } }
+						add_dynamic_modifier = { modifier = ard_relay_network }
+					}
+					force_update_dynamic_modifier = yes
+				}
+			}
+		}
+	}
+}

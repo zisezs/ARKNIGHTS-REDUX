@@ -1,110 +1,375 @@
-# ============================================================================
-# 本文件由 docs/gen_arf_warship_design.py 生成，手改会被覆盖。
-# ============================================================================
-# 高速战舰设计台 · scripted_gui
-# ⚠️ 控件名必须与 interface/_ARF_Gui/ARF_Warship_Design.gui 完全一致。
 scripted_gui = {
-
-	# ---------------- 决议分类页入口 ----------------
 	ARF_WS_Design_Entry = {
 		context_type = decision_category
 		window_name = "ARF_WS_Design_Entry_GUI"
-
-		visible = {
-			always = yes
-		}
-
+		visible = { always = yes }
 		effects = {
-			ARF_WSd_Entry_Btn_click = {
-				ARF_WS_Design_Open = yes
+			ary_ui_entry_gb_click = {
+				ARF_WS_Design_Open = yes set_variable = { arf_ws_cur = 1 }
+				set_variable = { ary_watch = 1 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
+			}
+			
+			ary_ui_entry_as_click = {
+				ARF_WS_Design_Open = yes set_variable = { arf_ws_cur = 2 }
+				set_variable = { ary_watch = 2 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
+			}
+			
+			ary_ui_entry_dr_click = {
+				ARF_WS_Design_Open = yes set_variable = { arf_ws_cur = 3 }
+				set_variable = { ary_watch = 3 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
+			}
+			
+			ary_ui_entry_ax_click = {
+				ARF_WS_Design_Open = yes set_variable = { arf_ws_cur = 4 }
+				set_variable = { ary_watch = 4 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
 			}
 		}
-
 		triggers = {
-			ARF_WSd_Entry_Btn_click_enabled = {
-				NOT = { has_country_flag = arf_ws_design_open }
-			}
+			ary_ui_pic1_visible = { NOT = { OR = { OR = { AND = { check_variable = { ary_watch = 1 compare = equals } check_variable = { ary_gb_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 2 compare = equals } check_variable = { ary_as_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 3 compare = equals } check_variable = { ary_dr_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 4 compare = equals } check_variable = { ary_ax_stage = 2 compare = equals } } } OR = { AND = { check_variable = { ary_watch = 1 compare = equals } check_variable = { ary_gb_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 2 compare = equals } check_variable = { ary_as_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 3 compare = equals } check_variable = { ary_dr_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 4 compare = equals } check_variable = { ary_ax_stage = 3 compare = equals } } } } } }
+			ary_ui_pic2_visible = { OR = { AND = { check_variable = { ary_watch = 1 compare = equals } check_variable = { ary_gb_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 2 compare = equals } check_variable = { ary_as_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 3 compare = equals } check_variable = { ary_dr_stage = 2 compare = equals } } AND = { check_variable = { ary_watch = 4 compare = equals } check_variable = { ary_ax_stage = 2 compare = equals } } } }
+			ary_ui_pic3_visible = { OR = { AND = { check_variable = { ary_watch = 1 compare = equals } check_variable = { ary_gb_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 2 compare = equals } check_variable = { ary_as_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 3 compare = equals } check_variable = { ary_dr_stage = 3 compare = equals } } AND = { check_variable = { ary_watch = 4 compare = equals } check_variable = { ary_ax_stage = 3 compare = equals } } } }
+			ary_ui_entry_gb_click_enabled = { NOT = { has_country_flag = arf_ws_design_open } }
+			ary_ui_lampgb_visible = { check_variable = { ary_gb_run = 1 compare = equals } }
+			ary_ui_stopgb_visible = { check_variable = { ary_gb_run = 2 compare = equals } }
+			ary_ui_metergb1_visible = { check_variable = { ary_gb_done > 8 } }
+			ary_ui_metergb2_visible = { check_variable = { ary_gb_done > 17 } }
+			ary_ui_metergb3_visible = { check_variable = { ary_gb_done > 26 } }
+			ary_ui_metergb4_visible = { check_variable = { ary_gb_done > 35 } }
+			ary_ui_metergb5_visible = { check_variable = { ary_gb_done > 44 } }
+			ary_ui_metergb6_visible = { check_variable = { ary_gb_done > 53 } }
+			ary_ui_metergb7_visible = { check_variable = { ary_gb_done > 62 } }
+			ary_ui_metergb8_visible = { check_variable = { ary_gb_done > 71 } }
+			ary_ui_metergb9_visible = { check_variable = { ary_gb_done > 80 } }
+			ary_ui_metergb10_visible = { check_variable = { ary_gb_done > 89 } }
+			ary_ui_entry_as_click_enabled = { NOT = { has_country_flag = arf_ws_design_open } }
+			ary_ui_lampas_visible = { check_variable = { ary_as_run = 1 compare = equals } }
+			ary_ui_stopas_visible = { check_variable = { ary_as_run = 2 compare = equals } }
+			ary_ui_meteras1_visible = { check_variable = { ary_as_done > 36 } }
+			ary_ui_meteras2_visible = { check_variable = { ary_as_done > 72 } }
+			ary_ui_meteras3_visible = { check_variable = { ary_as_done > 109 } }
+			ary_ui_meteras4_visible = { check_variable = { ary_as_done > 145 } }
+			ary_ui_meteras5_visible = { check_variable = { ary_as_done > 182 } }
+			ary_ui_meteras6_visible = { check_variable = { ary_as_done > 218 } }
+			ary_ui_meteras7_visible = { check_variable = { ary_as_done > 255 } }
+			ary_ui_meteras8_visible = { check_variable = { ary_as_done > 291 } }
+			ary_ui_meteras9_visible = { check_variable = { ary_as_done > 328 } }
+			ary_ui_meteras10_visible = { check_variable = { ary_as_done > 364 } }
+			ary_ui_entry_dr_click_enabled = { NOT = { has_country_flag = arf_ws_design_open } }
+			ary_ui_lampdr_visible = { check_variable = { ary_dr_run = 1 compare = equals } }
+			ary_ui_stopdr_visible = { check_variable = { ary_dr_run = 2 compare = equals } }
+			ary_ui_meterdr1_visible = { check_variable = { ary_dr_done > 36 } }
+			ary_ui_meterdr2_visible = { check_variable = { ary_dr_done > 72 } }
+			ary_ui_meterdr3_visible = { check_variable = { ary_dr_done > 109 } }
+			ary_ui_meterdr4_visible = { check_variable = { ary_dr_done > 145 } }
+			ary_ui_meterdr5_visible = { check_variable = { ary_dr_done > 182 } }
+			ary_ui_meterdr6_visible = { check_variable = { ary_dr_done > 218 } }
+			ary_ui_meterdr7_visible = { check_variable = { ary_dr_done > 255 } }
+			ary_ui_meterdr8_visible = { check_variable = { ary_dr_done > 291 } }
+			ary_ui_meterdr9_visible = { check_variable = { ary_dr_done > 328 } }
+			ary_ui_meterdr10_visible = { check_variable = { ary_dr_done > 364 } }
+			ary_ui_entry_ax_click_enabled = { NOT = { has_country_flag = arf_ws_design_open } }
+			ary_ui_lampax_visible = { check_variable = { ary_ax_run = 1 compare = equals } }
+			ary_ui_stopax_visible = { check_variable = { ary_ax_run = 2 compare = equals } }
+			ary_ui_meterax1_visible = { check_variable = { ary_ax_done > 36 } }
+			ary_ui_meterax2_visible = { check_variable = { ary_ax_done > 72 } }
+			ary_ui_meterax3_visible = { check_variable = { ary_ax_done > 109 } }
+			ary_ui_meterax4_visible = { check_variable = { ary_ax_done > 145 } }
+			ary_ui_meterax5_visible = { check_variable = { ary_ax_done > 182 } }
+			ary_ui_meterax6_visible = { check_variable = { ary_ax_done > 218 } }
+			ary_ui_meterax7_visible = { check_variable = { ary_ax_done > 255 } }
+			ary_ui_meterax8_visible = { check_variable = { ary_ax_done > 291 } }
+			ary_ui_meterax9_visible = { check_variable = { ary_ax_done > 328 } }
+			ary_ui_meterax10_visible = { check_variable = { ary_ax_done > 364 } }
 		}
 	}
-
-	# ---------------- 设计台窗口 ----------------
 	ARF_WS_Design_GUI = {
 		context_type = player_context
 		window_name = "ARF_Warship_Design_Window"
-
-		visible = {
-			is_ai = no
-			has_country_flag = arf_ws_design_open
-		}
-
+		visible = { is_ai = no has_country_flag = arf_ws_design_open }
 		effects = {
-			ARF_WSd_Close_click = {
+			ary_ui_close_click = {
 				ARF_WS_Design_Close = yes
 			}
-			ARF_WSd_Reset_click = {
-				ARF_WS_Reset_Current = yes
+			
+			ary_ui_tab_gb_click = {
+				set_variable = { arf_ws_cur = 1 }
+				set_variable = { ary_watch = 1 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
 			}
-			ARF_WSd_Tab_1_click = {
-				ARF_WS_Tab_1 = yes
+			
+			ary_ui_tab_as_click = {
+				set_variable = { arf_ws_cur = 2 }
+				set_variable = { ary_watch = 2 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
 			}
-			ARF_WSd_Tab_2_click = {
-				ARF_WS_Tab_2 = yes
+			
+			ary_ui_tab_dr_click = {
+				set_variable = { arf_ws_cur = 3 }
+				set_variable = { ary_watch = 3 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
 			}
-			ARF_WSd_Tab_3_click = {
-				ARF_WS_Tab_3 = yes
+			
+			ary_ui_tab_ax_click = {
+				set_variable = { arf_ws_cur = 4 }
+				set_variable = { ary_watch = 4 }
+				set_variable = { ary_confirm = 0 }
+				ARY_refresh = yes
 			}
-			ARF_WSd_Tab_4_click = {
-				ARF_WS_Tab_4 = yes
+			
+			ary_ui_prev_gun_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_gun_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_gun_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_gun_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_gun_prev = yes } }
 			}
-			ARF_WSd_Prev_gun_click = {
-				ARF_WS_Slot_gun_prev = yes
+			
+			ary_ui_next_gun_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_gun_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_gun_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_gun_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_gun_next = yes } }
 			}
-			ARF_WSd_Next_gun_click = {
-				ARF_WS_Slot_gun_next = yes
+			
+			ary_ui_prev_sec_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_sec_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_sec_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_sec_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_sec_prev = yes } }
 			}
-			ARF_WSd_Prev_sec_click = {
-				ARF_WS_Slot_sec_prev = yes
+			
+			ary_ui_next_sec_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_sec_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_sec_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_sec_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_sec_next = yes } }
 			}
-			ARF_WSd_Next_sec_click = {
-				ARF_WS_Slot_sec_next = yes
+			
+			ary_ui_prev_arm_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_arm_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_arm_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_arm_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_arm_prev = yes } }
 			}
-			ARF_WSd_Prev_arm_click = {
-				ARF_WS_Slot_arm_prev = yes
+			
+			ary_ui_next_arm_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_arm_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_arm_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_arm_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_arm_next = yes } }
 			}
-			ARF_WSd_Next_arm_click = {
-				ARF_WS_Slot_arm_next = yes
+			
+			ary_ui_prev_eng_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_eng_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_eng_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_eng_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_eng_prev = yes } }
 			}
-			ARF_WSd_Prev_eng_click = {
-				ARF_WS_Slot_eng_prev = yes
+			
+			ary_ui_next_eng_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_eng_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_eng_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_eng_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_eng_next = yes } }
 			}
-			ARF_WSd_Next_eng_click = {
-				ARF_WS_Slot_eng_next = yes
+			
+			ary_ui_prev_fc_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_fc_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_fc_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_fc_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_fc_prev = yes } }
 			}
-			ARF_WSd_Prev_fc_click = {
-				ARF_WS_Slot_fc_prev = yes
+			
+			ary_ui_next_fc_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_fc_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_fc_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_fc_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_fc_next = yes } }
 			}
-			ARF_WSd_Next_fc_click = {
-				ARF_WS_Slot_fc_next = yes
+			
+			ary_ui_prev_ammo_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_ammo_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_ammo_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_ammo_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_ammo_prev = yes } }
 			}
-			ARF_WSd_Prev_ammo_click = {
-				ARF_WS_Slot_ammo_prev = yes
+			
+			ary_ui_next_ammo_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_ammo_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_ammo_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_ammo_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_ammo_next = yes } }
 			}
-			ARF_WSd_Next_ammo_click = {
-				ARF_WS_Slot_ammo_next = yes
+			
+			ary_ui_prev_sp_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_sp_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_sp_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_sp_prev = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_sp_prev = yes } }
 			}
-			ARF_WSd_Prev_sp_click = {
-				ARF_WS_Slot_sp_prev = yes
+			
+			ary_ui_next_sp_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_sp_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_sp_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_sp_next = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_sp_next = yes } }
 			}
-			ARF_WSd_Next_sp_click = {
-				ARF_WS_Slot_sp_next = yes
+			
+			ary_ui_undo_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_undo = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_undo = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_undo = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_undo = yes } }
+			}
+			
+			ary_ui_clean_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { ARY_edit_gb = yes } ARY_gb_clean = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { ARY_edit_as = yes } ARY_as_clean = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { ARY_edit_dr = yes } ARY_dr_clean = yes } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { ARY_edit_ax = yes } ARY_ax_clean = yes } }
+			}
+			
+			ary_ui_start_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_start = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_start = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_start = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_start = yes }
+			}
+			
+			ary_ui_hold_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_pause = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_pause = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_pause = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_pause = yes }
+			}
+			
+			ary_ui_boost_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_boost = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_boost = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_boost = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_boost = yes }
+			}
+			
+			ary_ui_slow_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_slow = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_slow = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_slow = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_slow = yes }
+			}
+			
+			ary_ui_resume_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_resume = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_resume = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_resume = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_resume = yes }
+			}
+			
+			ary_ui_scrap_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } if = { limit = { check_variable = { ary_gb_run = 2 compare = equals } } set_variable = { ary_confirm = 1 } } }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } if = { limit = { check_variable = { ary_as_run = 2 compare = equals } } set_variable = { ary_confirm = 2 } } }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } if = { limit = { check_variable = { ary_dr_run = 2 compare = equals } } set_variable = { ary_confirm = 3 } } }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } if = { limit = { check_variable = { ary_ax_run = 2 compare = equals } } set_variable = { ary_confirm = 4 } } }
+			}
+			
+			ary_ui_confirm_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_scrap = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_scrap = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_scrap = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_scrap = yes }
+			}
+			
+			ary_ui_batch_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_batch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_batch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_batch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_batch = yes }
+			}
+			
+			ary_ui_unbatch_click = {
+				if = { limit = { check_variable = { arf_ws_cur = 1 compare = equals } } ARY_do_gb_unbatch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 2 compare = equals } } ARY_do_as_unbatch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 3 compare = equals } } ARY_do_dr_unbatch = yes }
+				if = { limit = { check_variable = { arf_ws_cur = 4 compare = equals } } ARY_do_ax_unbatch = yes }
 			}
 		}
-
 		triggers = {
-			ARF_WSd_Tab_1_Sel_visible = { check_variable = { arf_ws_cur = 1 compare = equals } }
-			ARF_WSd_Tab_2_Sel_visible = { check_variable = { arf_ws_cur = 2 compare = equals } }
-			ARF_WSd_Tab_3_Sel_visible = { check_variable = { arf_ws_cur = 3 compare = equals } }
-			ARF_WSd_Tab_4_Sel_visible = { check_variable = { arf_ws_cur = 4 compare = equals } }
+			ary_ui_focus_gb_visible = { check_variable = { arf_ws_cur = 1 compare = equals } }
+			ary_ui_focus_as_visible = { check_variable = { arf_ws_cur = 2 compare = equals } }
+			ary_ui_focus_dr_visible = { check_variable = { arf_ws_cur = 3 compare = equals } }
+			ary_ui_focus_ax_visible = { check_variable = { arf_ws_cur = 4 compare = equals } }
+			ary_ui_ship1_visible = { check_variable = { arf_ws_cur = 1 compare = equals } }
+			ary_ui_ship2_visible = { check_variable = { arf_ws_cur = 2 compare = equals } }
+			ary_ui_ship3_visible = { check_variable = { arf_ws_cur = 3 compare = equals } }
+			ary_ui_ship4_visible = { check_variable = { arf_ws_cur = 4 compare = equals } }
+			ary_ui_bar1_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 4 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 18 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 18 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 18 } } } }
+			ary_ui_bar2_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 8 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 36 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 36 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 36 } } } }
+			ary_ui_bar3_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 13 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 54 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 54 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 54 } } } }
+			ary_ui_bar4_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 17 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 72 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 72 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 72 } } } }
+			ary_ui_bar5_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 22 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 91 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 91 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 91 } } } }
+			ary_ui_bar6_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 26 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 109 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 109 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 109 } } } }
+			ary_ui_bar7_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 31 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 127 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 127 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 127 } } } }
+			ary_ui_bar8_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 35 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 145 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 145 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 145 } } } }
+			ary_ui_bar9_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 40 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 164 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 164 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 164 } } } }
+			ary_ui_bar10_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 44 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 182 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 182 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 182 } } } }
+			ary_ui_bar11_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 49 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 200 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 200 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 200 } } } }
+			ary_ui_bar12_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 53 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 218 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 218 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 218 } } } }
+			ary_ui_bar13_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 58 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 237 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 237 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 237 } } } }
+			ary_ui_bar14_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 62 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 255 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 255 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 255 } } } }
+			ary_ui_bar15_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 67 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 273 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 273 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 273 } } } }
+			ary_ui_bar16_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 71 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 291 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 291 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 291 } } } }
+			ary_ui_bar17_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 76 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 310 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 310 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 310 } } } }
+			ary_ui_bar18_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 80 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 328 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 328 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 328 } } } }
+			ary_ui_bar19_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 85 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 346 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 346 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 346 } } } }
+			ary_ui_bar20_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_done > 89 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_done > 364 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_done > 364 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_done > 364 } } } }
+			ary_ui_locked_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run > 0 } } } }
+			ary_ui_draft_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } }
+			ary_ui_prev_gun_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_gun_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_gun_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_gun_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_gun_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_gun_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_gun_fac > 0 } } } }
+			ary_ui_prev_sec_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_sec_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_sec_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sec_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sec_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sec_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sec_fac > 0 } } } }
+			ary_ui_prev_arm_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_arm_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_arm_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_arm_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_arm_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_arm_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_arm_fac > 0 } } } }
+			ary_ui_prev_eng_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_eng_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_eng_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_eng_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_eng_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_eng_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_eng_fac > 0 } } } }
+			ary_ui_prev_fc_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_fc_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_fc_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_fc_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_fc_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_fc_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_fc_fac > 0 } } } }
+			ary_ui_prev_ammo_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_ammo_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_ammo_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_ammo_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_ammo_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_ammo_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_ammo_fac > 0 } } } }
+			ary_ui_prev_sp_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_next_sp_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_fee_sp_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { arf_ws_gb_sp_fac > 0 } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { arf_ws_as_sp_fac > 0 } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { arf_ws_dr_sp_fac > 0 } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { arf_ws_ax_sp_fac > 0 } } } }
+			ary_ui_undo_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_clean_click_enabled = { OR = { ARY_edit_gb = yes ARY_edit_as = yes ARY_edit_dr = yes ARY_edit_ax = yes } }
+			ary_ui_start_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } }
+			ary_ui_start_click_enabled = { OR = { ARY_start_gb = yes ARY_start_as = yes ARY_start_dr = yes ARY_start_ax = yes } }
+			ary_ui_start_label_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 0 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 0 compare = equals } } } }
+			ary_ui_hold_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 1 compare = equals } } } }
+			ary_ui_boost_visible = { AND = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 1 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 1 compare = equals } } } NOT = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 1 compare = equals } check_variable = { ary_crew = 1 compare = equals } } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 1 compare = equals } check_variable = { ary_crew = 2 compare = equals } } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 1 compare = equals } check_variable = { ary_crew = 3 compare = equals } } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 1 compare = equals } check_variable = { ary_crew = 4 compare = equals } } } } } } }
+			ary_ui_boost_click_enabled = { OR = { ARY_boost_gb = yes ARY_boost_as = yes ARY_boost_dr = yes ARY_boost_ax = yes } }
+			ary_ui_slow_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 1 compare = equals } check_variable = { ary_crew = 1 compare = equals } } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 1 compare = equals } check_variable = { ary_crew = 2 compare = equals } } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 1 compare = equals } check_variable = { ary_crew = 3 compare = equals } } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 1 compare = equals } check_variable = { ary_crew = 4 compare = equals } } } } }
+			ary_ui_resume_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 2 compare = equals } } } }
+			ary_ui_resume_click_enabled = { OR = { ARY_resume_gb = yes ARY_resume_as = yes ARY_resume_dr = yes ARY_resume_ax = yes } }
+			ary_ui_scrap_visible = { AND = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } check_variable = { ary_gb_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } check_variable = { ary_as_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } check_variable = { ary_dr_run = 2 compare = equals } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } check_variable = { ary_ax_run = 2 compare = equals } } } NOT = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 2 compare = equals } check_variable = { ary_confirm = 1 compare = equals } } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 2 compare = equals } check_variable = { ary_confirm = 2 compare = equals } } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 2 compare = equals } check_variable = { ary_confirm = 3 compare = equals } } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 2 compare = equals } check_variable = { ary_confirm = 4 compare = equals } } } } } } }
+			ary_ui_confirm_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 2 compare = equals } check_variable = { ary_confirm = 1 compare = equals } } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 2 compare = equals } check_variable = { ary_confirm = 2 compare = equals } } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 2 compare = equals } check_variable = { ary_confirm = 3 compare = equals } } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 2 compare = equals } check_variable = { ary_confirm = 4 compare = equals } } } } }
+			ary_ui_confirm_label_visible = { OR = { AND = { check_variable = { arf_ws_cur = 1 compare = equals } AND = { check_variable = { ary_gb_run = 2 compare = equals } check_variable = { ary_confirm = 1 compare = equals } } } AND = { check_variable = { arf_ws_cur = 2 compare = equals } AND = { check_variable = { ary_as_run = 2 compare = equals } check_variable = { ary_confirm = 2 compare = equals } } } AND = { check_variable = { arf_ws_cur = 3 compare = equals } AND = { check_variable = { ary_dr_run = 2 compare = equals } check_variable = { ary_confirm = 3 compare = equals } } } AND = { check_variable = { arf_ws_cur = 4 compare = equals } AND = { check_variable = { ary_ax_run = 2 compare = equals } check_variable = { ary_confirm = 4 compare = equals } } } } }
+			ary_ui_batch_visible = { OR = { ARY_batch_gb = yes ARY_batch_as = yes ARY_batch_dr = yes ARY_batch_ax = yes } }
+			ary_ui_unbatch_visible = { OR = { ARY_unbatch_gb = yes ARY_unbatch_as = yes ARY_unbatch_dr = yes ARY_unbatch_ax = yes } }
 		}
 	}
 }

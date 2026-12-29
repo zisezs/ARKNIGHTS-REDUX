@@ -1,0 +1,56 @@
+# 默认作用域为选中的州。ROOT 是操作面板的国家。
+ard_own_state = {
+	is_owned_by = ROOT
+	is_controlled_by = ROOT
+	ROOT = { is_ai = no }
+}
+
+ard_hunt_funded = {
+	ROOT = {
+		has_equipment = { infantry_equipment > 99 }
+		has_manpower > 249
+	}
+}
+
+# 旧存档的临时旗标只读，新的冷却只写州变量。
+ard_dust_cooling = {
+	OR = {
+		check_variable = { ard_dust_days_left > 0 }
+		has_state_flag = { flag = ard_dust_cd days < 180 }
+	}
+}
+
+ard_dust_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_dust_count > 9 } }
+	NOT = { ard_dust_cooling = yes }
+}
+
+# 旧存档的临时旗标只读，新的冷却只写州变量。
+ard_hunt_cooling = {
+	OR = {
+		check_variable = { ard_hunt_days_left > 0 }
+		has_state_flag = { flag = ard_hunt_cd days < 60 }
+	}
+}
+
+ard_hunt_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_hunt_count > 9 } }
+	NOT = { ard_hunt_cooling = yes }
+	ard_hunt_funded = yes
+}
+
+# 旧存档的临时旗标只读，新的冷却只写州变量。
+ard_relay_cooling = {
+	OR = {
+		check_variable = { ard_relay_days_left > 0 }
+		has_state_flag = { flag = ard_relay_cd days < 120 }
+	}
+}
+
+ard_relay_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_relay_count > 9 } }
+	NOT = { ard_relay_cooling = yes }
+}

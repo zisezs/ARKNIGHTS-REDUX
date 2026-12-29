@@ -1,709 +1,3121 @@
-### 《人类与星辰大海》火箭模块 —— 面板 GUI
-### 视觉：深空战术终端 / 冷青 HUD（贴图由 docs/gen_tactical_hud_panels.cjs 生成）
-### 版式：A 零件库 / B 三级装配序列 / C 性能读数 / D 发射控制
-### 按钮标签由引擎按 buttonText 本地化键绘制；按钮贴图内不含任何文字。
-### 控件名与 common/scripted_guis/RHL_rocket_scripted_gui.txt 严格一致。
-### 三态按钮贴图 = 3 帧（常态 / 悬停 / 按下），必须带 noOfFrames = 3。
+# RHL Lone Trail 1.3.3: original category architecture; exact-size buttons and gated UI updates.
 guiTypes = {
-	containerWindowType = {
-		name = "rhl_rc_entry_window"
-		position = { x = 0 y = 0 }
-		size = { width = 48 height = 48 }
-		clipping = no
-		buttonType = {
-			name = "rhl_rc_entry_button"
-			quadTextureSprite = "GFX_RHL_rocket_entry_btn"
-			position = { x = 0 y = 0 }
-			clicksound = click_default
-			pdx_tooltip = "RHL_rocket_entry_button_tt"
+    containerWindowType = {
+        name = "rhl_lt_panel"
+        position = { x = 0 y = 0 }
+        size = { width = 500 height = 1220 }
+        clipping = no
+        click_to_front = no
+        background = { name = "bg" quadTextureSprite = "GFX_rl_panel" }
+		iconType = {
+			name = "rhl_lt_brand_l"
+			position = { x = 18 y = 15 }
+			spriteType = "GFX_rl_mark0"
+			alwaystransparent = yes
 		}
-	}
+		iconType = {
+			name = "rhl_lt_brand_r"
+			position = { x = 74 y = 15 }
+			spriteType = "GFX_rl_mark1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ph"
+			position = { x = 306 y = 53 }
+			text = "RHL_LT_ph"
+			font = "RHL_LT_Body20"
+			format = right
+			maxWidth = 175
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_rl"
+			position = { x = 26 y = 255 }
+			text = "RHL_LT_rl"
+			font = "RHL_LT_Small16"
+			format = left
+			maxWidth = 112
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_rival"
+			position = { x = 26 y = 286 }
+			text = "RHL_LT_rival"
+			font = "RHL_LT_Small16"
+			format = left
+			maxWidth = 112
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race10d0"
+			position = { x = 154 y = 253 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race10d1"
+			position = { x = 154 y = 253 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race10d2"
+			position = { x = 154 y = 253 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race11d0"
+			position = { x = 154 y = 284 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race11d1"
+			position = { x = 154 y = 284 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race11d2"
+			position = { x = 154 y = 284 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_milestone1"
+			position = { x = 24 y = 706 }
+			text = "RHL_LT_milestone1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ourdate1"
+			position = { x = 24 y = 749 }
+			text = "RHL_LT_ourdate1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_thedate1"
+			position = { x = 24 y = 791 }
+			text = "RHL_LT_thedate1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race20d0"
+			position = { x = 226 y = 253 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race20d1"
+			position = { x = 226 y = 253 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race20d2"
+			position = { x = 226 y = 253 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race21d0"
+			position = { x = 226 y = 284 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race21d1"
+			position = { x = 226 y = 284 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race21d2"
+			position = { x = 226 y = 284 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_milestone2"
+			position = { x = 24 y = 706 }
+			text = "RHL_LT_milestone2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ourdate2"
+			position = { x = 24 y = 749 }
+			text = "RHL_LT_ourdate2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_thedate2"
+			position = { x = 24 y = 791 }
+			text = "RHL_LT_thedate2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race30d0"
+			position = { x = 298 y = 253 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race30d1"
+			position = { x = 298 y = 253 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race30d2"
+			position = { x = 298 y = 253 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race31d0"
+			position = { x = 298 y = 284 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race31d1"
+			position = { x = 298 y = 284 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race31d2"
+			position = { x = 298 y = 284 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_milestone3"
+			position = { x = 24 y = 706 }
+			text = "RHL_LT_milestone3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ourdate3"
+			position = { x = 24 y = 749 }
+			text = "RHL_LT_ourdate3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_thedate3"
+			position = { x = 24 y = 791 }
+			text = "RHL_LT_thedate3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race40d0"
+			position = { x = 370 y = 253 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race40d1"
+			position = { x = 370 y = 253 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race40d2"
+			position = { x = 370 y = 253 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race41d0"
+			position = { x = 370 y = 284 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race41d1"
+			position = { x = 370 y = 284 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race41d2"
+			position = { x = 370 y = 284 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_milestone4"
+			position = { x = 24 y = 706 }
+			text = "RHL_LT_milestone4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ourdate4"
+			position = { x = 24 y = 749 }
+			text = "RHL_LT_ourdate4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_thedate4"
+			position = { x = 24 y = 791 }
+			text = "RHL_LT_thedate4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race50d0"
+			position = { x = 442 y = 253 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race50d1"
+			position = { x = 442 y = 253 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race50d2"
+			position = { x = 442 y = 253 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race51d0"
+			position = { x = 442 y = 284 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race51d1"
+			position = { x = 442 y = 284 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_race51d2"
+			position = { x = 442 y = 284 }
+			spriteType = "GFX_rl_dot2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_milestone5"
+			position = { x = 24 y = 706 }
+			text = "RHL_LT_milestone5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ourdate5"
+			position = { x = 24 y = 749 }
+			text = "RHL_LT_ourdate5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_thedate5"
+			position = { x = 24 y = 791 }
+			text = "RHL_LT_thedate5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_raceback"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
 
-	containerWindowType = {
-		name = "rhl_rc_window"
-		orientation = center
-		origo = center
-		position = { x = 0 y = 0 }
-		size = { width = 1280 height = 720 }
-		moveable = yes
-		clipping = no
-		background = {
-			name = "bg"
-			quadTextureSprite = "GFX_RHL_rocket_panel_bg"
+			buttonText = "RHL_LT_raceback_label"
+			buttonFont = "RHL_LT_Button16"
 		}
-
-		# ---------------- 顶部 ----------------
+		iconType = {
+			name = "rhl_lt_part1"
+			position = { x = 12 y = 329 }
+			spriteType = "GFX_rl_part1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_part2"
+			position = { x = 12 y = 329 }
+			spriteType = "GFX_rl_part2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_part3"
+			position = { x = 12 y = 329 }
+			spriteType = "GFX_rl_part3"
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
-			name = "rhl_rc_txt_title"
-			position = { x = 30 y = 18 }
-			font = "hoi_18mbs"
-			text = "RHL_rocket_panel_title"
+			name = "rhl_lt_eta"
+			position = { x = 23 y = 504 }
+			text = "RHL_LT_eta"
+			font = "RHL_LT_Body20"
 			format = left
-			maxWidth = 760
-			maxHeight = 22
+			maxWidth = 251
+			maxHeight = 24
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
-			name = "rhl_rc_txt_subtitle"
-			position = { x = 30 y = 42 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_panel_subtitle"
-			format = left
-			maxWidth = 760
-			maxHeight = 20
-		}
-		buttonType = {
-			name = "rhl_rc_help"
-			quadTextureSprite = "GFX_RHL_rocket_btn_100"
-			buttonText = "RHL_rocket_btn_help"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 1056 y = 20 }
-		}
-		buttonType = {
-			name = "rhl_rc_close"
-			quadTextureSprite = "GFX_RHL_rocket_btn_100"
-			buttonText = "RHL_rocket_btn_close"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 1164 y = 20 }
-		}
-
-		# ---------------- A · 零件库 ----------------
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_lib"
-			position = { x = 28 y = 80 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_section_lib"
-			format = left
-			maxWidth = 260
-			maxHeight = 18
+			name = "rhl_lt_stat"
+			position = { x = 274 y = 504 }
+			text = "RHL_LT_stat"
+			font = "RHL_LT_Body20"
+			format = right
+			maxWidth = 198
+			maxHeight = 24
+			alwaystransparent = yes
 		}
 		instantTextBoxType = {
-			name = "rhl_rc_lbl_grp_body"
-			position = { x = 32 y = 96 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_group_body"
-			format = left
-			maxWidth = 260
-			maxHeight = 20
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_grp_engine"
-			position = { x = 32 y = 241 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_group_engine"
-			format = left
-			maxWidth = 260
-			maxHeight = 20
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_grp_prop"
-			position = { x = 32 y = 449 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_group_prop"
-			format = left
-			maxWidth = 260
-			maxHeight = 20
-		}
-
-		buttonType = {
-			name = "rhl_rc_pick_b_s1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_body_s1"
-			pdx_tooltip = "RHL_rocket_body_s1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 116 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_b_m1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_body_m1"
-			pdx_tooltip = "RHL_rocket_body_m1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 147 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_b_l1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_body_l1"
-			pdx_tooltip = "RHL_rocket_body_l1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 178 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_b_m2"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_body_m2"
-			pdx_tooltip = "RHL_rocket_body_m2_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 209 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_a1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_a1"
-			pdx_tooltip = "RHL_rocket_engine_a1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 262 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_a2"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_a2"
-			pdx_tooltip = "RHL_rocket_engine_a2_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 293 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_c1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_c1"
-			pdx_tooltip = "RHL_rocket_engine_c1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 324 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_b1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_b1"
-			pdx_tooltip = "RHL_rocket_engine_b1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 355 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_d1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_d1"
-			pdx_tooltip = "RHL_rocket_engine_d1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 386 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_e_e1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_engine_e1"
-			pdx_tooltip = "RHL_rocket_engine_e1_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 417 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_p_loxeth"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_prop_loxeth"
-			pdx_tooltip = "RHL_rocket_prop_loxeth_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 470 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_p_loxkero"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_prop_loxkero"
-			pdx_tooltip = "RHL_rocket_prop_loxkero_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 501 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_p_nitric"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_prop_nitric"
-			pdx_tooltip = "RHL_rocket_prop_nitric_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 532 }
-		}
-		buttonType = {
-			name = "rhl_rc_pick_p_h2o2"
-			quadTextureSprite = "GFX_RHL_rocket_btn_288"
-			buttonText = "RHL_rocket_prop_h2o2"
-			pdx_tooltip = "RHL_rocket_prop_h2o2_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 16 y = 563 }
-		}
-
-		iconType = {
-			name = "rhl_rc_sel_hl_b_s1"
-			spriteType = "GFX_RHL_rocket_pick_sel"
-			position = { x = 16 y = 116 }
-		}
-		iconType = {
-			name = "rhl_rc_sel_hl_b_m1"
-			spriteType = "GFX_RHL_rocket_pick_sel"
-			position = { x = 16 y = 147 }
-		}
-		iconType = {
-			name = "rhl_rc_sel_hl_b_l1"
-			spriteType = "GFX_RHL_rocket_pick_sel"
-			position = { x = 16 y = 178 }
-		}
-		iconType = {
-			name = "rhl_rc_sel_hl_b_m2"
-			spriteType = "GFX_RHL_rocket_pick_sel"
-			position = { x = 16 y = 209 }
-		}
-
-		# ---------------- B · 三级装配序列 ----------------
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_asm"
-			position = { x = 328 y = 80 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_section_asm"
-			format = left
-			maxWidth = 560
-			maxHeight = 18
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_row1"
-			position = { x = 324 y = 156 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_row_1"
-			format = left
-			maxWidth = 56
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_row2"
-			position = { x = 324 y = 298 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_row_2"
-			format = left
-			maxWidth = 56
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_row3"
-			position = { x = 324 y = 440 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_row_3"
-			format = left
-			maxWidth = 56
-			maxHeight = 22
-		}
-
-		# 槽位底板（3 级 × 3 槽）
-		iconType = {
-			name = "rhl_rc_slot1_body_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 388 y = 108 }
-		}
-		iconType = {
-			name = "rhl_rc_slot1_engine_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 576 y = 108 }
-		}
-		iconType = {
-			name = "rhl_rc_slot1_prop_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 764 y = 108 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_body_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 388 y = 250 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_engine_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 576 y = 250 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_prop_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 764 y = 250 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_body_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 388 y = 392 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_engine_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 576 y = 392 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_prop_bg"
-			spriteType = "GFX_RHL_rocket_slot_bg"
-			position = { x = 764 y = 392 }
-		}
-
-		iconType = {
-			name = "rhl_rc_slot1_body_icon"
-			spriteType = "GFX_RHL_rocket_part_body"
-			position = { x = 444 y = 116 }
-		}
-		iconType = {
-			name = "rhl_rc_slot1_engine_icon"
-			spriteType = "GFX_RHL_rocket_part_engine"
-			position = { x = 632 y = 116 }
-		}
-		iconType = {
-			name = "rhl_rc_slot1_prop_icon"
-			spriteType = "GFX_RHL_rocket_part_prop"
-			position = { x = 820 y = 116 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_body_icon"
-			spriteType = "GFX_RHL_rocket_part_body"
-			position = { x = 444 y = 258 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_engine_icon"
-			spriteType = "GFX_RHL_rocket_part_engine"
-			position = { x = 632 y = 258 }
-		}
-		iconType = {
-			name = "rhl_rc_slot2_prop_icon"
-			spriteType = "GFX_RHL_rocket_part_prop"
-			position = { x = 820 y = 258 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_body_icon"
-			spriteType = "GFX_RHL_rocket_part_body"
-			position = { x = 444 y = 400 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_engine_icon"
-			spriteType = "GFX_RHL_rocket_part_engine"
-			position = { x = 632 y = 400 }
-		}
-		iconType = {
-			name = "rhl_rc_slot3_prop_icon"
-			spriteType = "GFX_RHL_rocket_part_prop"
-			position = { x = 820 y = 400 }
-		}
-
-		buttonType = {
-			name = "rhl_rc_s1_body"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_body"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 416 y = 192 }
-		}
-		buttonType = {
-			name = "rhl_rc_s1_engine"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_engine"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 604 y = 192 }
-		}
-		buttonType = {
-			name = "rhl_rc_s1_prop"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_fuel"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 792 y = 192 }
-		}
-		buttonType = {
-			name = "rhl_rc_s2_body"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_body"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 416 y = 334 }
-		}
-		buttonType = {
-			name = "rhl_rc_s2_engine"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_engine"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 604 y = 334 }
-		}
-		buttonType = {
-			name = "rhl_rc_s2_prop"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_fuel"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 792 y = 334 }
-		}
-		buttonType = {
-			name = "rhl_rc_s3_body"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_body"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 416 y = 476 }
-		}
-		buttonType = {
-			name = "rhl_rc_s3_engine"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_engine"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 604 y = 476 }
-		}
-		buttonType = {
-			name = "rhl_rc_s3_prop"
-			quadTextureSprite = "GFX_RHL_rocket_btn_120"
-			buttonText = "RHL_rocket_slot_fuel"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 792 y = 476 }
-		}
-
-		# ---------------- C · 性能读数 ----------------
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_telemetry"
-			position = { x = 984 y = 80 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_section_telemetry"
-			format = left
-			maxWidth = 268
-			maxHeight = 18
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_dv"
-			position = { x = 984 y = 112 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_dv"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_twr"
-			position = { x = 984 y = 138 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_twr"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_mass"
-			position = { x = 984 y = 164 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_mass"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_payload"
-			position = { x = 984 y = 190 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_payload"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_reliability"
-			position = { x = 984 y = 216 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_reliability"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_stages"
-			position = { x = 984 y = 242 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_stat_stages"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_valid"
-			position = { x = 984 y = 268 }
-			font = "hoi_16mbs"
-			text = "[GetRHLRocketStatus]"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		iconType = {
-			name = "rhl_rc_gauge_dv"
-			spriteType = "GFX_RHL_rocket_gauge_dv"
-			position = { x = 984 y = 300 }
-		}
-		iconType = {
-			name = "rhl_rc_gauge_req"
-			spriteType = "GFX_RHL_rocket_gauge_dv"
-			position = { x = 984 y = 346 }
-		}
-		iconType = {
-			name = "rhl_rc_payload_icon"
-			spriteType = "GFX_RHL_rocket_payload"
-			position = { x = 984 y = 400 }
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_mission"
-			position = { x = 984 y = 512 }
-			font = "hoi_16mbs"
-			text = "[GetRHLRocketMission]"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-		instantTextBoxType = {
-			name = "rhl_rc_txt_last"
-			position = { x = 984 y = 540 }
-			font = "hoi_16mbs"
-			text = "[GetRHLRocketLast]"
-			format = left
-			maxWidth = 280
-			maxHeight = 22
-		}
-
-		# ---------------- D · 发射控制 ----------------
-		instantTextBoxType = {
-			name = "rhl_rc_lbl_ops"
-			position = { x = 32 y = 609 }
-			font = "hoi_16mbs"
-			text = "RHL_rocket_section_ops"
+			name = "rhl_lt_issue"
+			position = { x = 24 y = 504 }
+			text = "RHL_LT_issue"
+			font = "RHL_LT_Body20"
 			format = left
 			maxWidth = 300
-			maxHeight = 20
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_issuecode"
+			position = { x = 316 y = 504 }
+			text = "RHL_LT_issuecode"
+			font = "RHL_LT_Small16"
+			format = right
+			maxWidth = 157
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_goal"
+			position = { x = 12 y = 567 }
+			text = "RHL_LT_goal"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_used"
+			position = { x = 172 y = 567 }
+			text = "RHL_LT_used"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_flightline"
+			position = { x = 332 y = 567 }
+			text = "RHL_LT_flightline"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "rhl_rc_stages_1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_stages_1"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_tab0"
+			position = { x = 12 y = 611 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
 			clicksound = click_default
-			position = { x = 20 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_stages_2"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_stages_2"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 168 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_stages_3"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_stages_3"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 316 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_payload_0"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_pay_sounding"
-			pdx_tooltip = "RHL_pay_sounding_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 480 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_payload_1"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_pay_bio"
-			pdx_tooltip = "RHL_pay_bio_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 628 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_payload_2"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_pay_lab"
-			pdx_tooltip = "RHL_pay_lab_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 776 y = 630 }
-		}
-		buttonType = {
-			name = "rhl_rc_payload_3"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_pay_heavy"
-			pdx_tooltip = "RHL_pay_heavy_tt"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 924 y = 630 }
-		}
-		iconType = {
-			name = "rhl_rc_payload_sel0"
-			spriteType = "GFX_RHL_rocket_payload_sel"
-			position = { x = 480 y = 630 }
-		}
-		iconType = {
-			name = "rhl_rc_payload_sel1"
-			spriteType = "GFX_RHL_rocket_payload_sel"
-			position = { x = 628 y = 630 }
-		}
-		iconType = {
-			name = "rhl_rc_payload_sel2"
-			spriteType = "GFX_RHL_rocket_payload_sel"
-			position = { x = 776 y = 630 }
-		}
-		iconType = {
-			name = "rhl_rc_payload_sel3"
-			spriteType = "GFX_RHL_rocket_payload_sel"
-			position = { x = 924 y = 630 }
-		}
+			pdx_tooltip = "RHL_LT_tab0_tt"
 
-		buttonType = {
-			name = "rhl_rc_validate"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_btn_validate"
-			buttonFont = "hoi_16mbs"
-			clicksound = click_default
-			position = { x = 20 y = 662 }
+			buttonText = "RHL_LT_nav0"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_sel0"
+			position = { x = 12 y = 611 }
+			spriteType = "GFX_rl_lt_select"
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "rhl_rc_launch"
-			quadTextureSprite = "GFX_RHL_rocket_btn_launch"
-			buttonText = "RHL_rocket_btn_launch"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_tab1"
+			position = { x = 131 y = 611 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
 			clicksound = click_default
-			position = { x = 168 y = 662 }
+			pdx_tooltip = "RHL_LT_tab1_tt"
+
+			buttonText = "RHL_LT_nav1"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_sel1"
+			position = { x = 131 y = 611 }
+			spriteType = "GFX_rl_lt_select"
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "rhl_rc_reset"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_btn_reset"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_tab2"
+			position = { x = 250 y = 611 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
 			clicksound = click_default
-			position = { x = 420 y = 662 }
+			pdx_tooltip = "RHL_LT_tab2_tt"
+
+			buttonText = "RHL_LT_nav2"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_sel2"
+			position = { x = 250 y = 611 }
+			spriteType = "GFX_rl_lt_select"
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "rhl_rc_mission_prev"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_btn_mission_prev"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_tab3"
+			position = { x = 369 y = 611 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
 			clicksound = click_default
-			position = { x = 568 y = 662 }
+			pdx_tooltip = "RHL_LT_tab3_tt"
+
+			buttonText = "RHL_LT_nav3"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_sel3"
+			position = { x = 369 y = 611 }
+			spriteType = "GFX_rl_lt_select"
+			alwaystransparent = yes
 		}
 		buttonType = {
-			name = "rhl_rc_mission_next"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_btn_mission_next"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_charter"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
 			clicksound = click_default
-			position = { x = 716 y = 662 }
+			pdx_tooltip = "RHL_LT_charter_tt"
+
+			buttonText = "RHL_LT_charter_label"
+			buttonFont = "RHL_LT_Button16"
 		}
 		buttonType = {
-			name = "rhl_rc_auto"
-			quadTextureSprite = "GFX_RHL_rocket_btn_140"
-			buttonText = "RHL_rocket_btn_auto"
-			buttonFont = "hoi_16mbs"
+			name = "rhl_lt_legacy"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
 			clicksound = click_default
-			pdx_tooltip = "RHL_rocket_btn_auto_tt"
-			position = { x = 864 y = 662 }
+			pdx_tooltip = "RHL_LT_legacy_tt"
+
+			buttonText = "RHL_LT_legacy_label"
+			buttonFont = "RHL_LT_Button16"
 		}
-	}
+		instantTextBoxType = {
+			name = "rhl_lt_opening"
+			position = { x = 24 y = 708 }
+			text = "RHL_LT_opening"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_req"
+			position = { x = 24 y = 761 }
+			text = "RHL_LT_req"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_queues"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_queues"
+			font = "RHL_LT_Body20"
+			format = left
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_bottom"
+			position = { x = 22 y = 865 }
+			text = "RHL_LT_bottom"
+			font = "RHL_LT_Body20"
+			format = left
+			maxWidth = 229
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_survey"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_survey_tt"
+
+			buttonText = "RHL_LT_survey_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_notes"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_notes_tt"
+
+			buttonText = "RHL_LT_notes_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_rack"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_rack_tt"
+
+			buttonText = "RHL_LT_rack_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_light"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_light_tt"
+
+			buttonText = "RHL_LT_light_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_tele"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_tele_tt"
+
+			buttonText = "RHL_LT_tele_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_test"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_test_tt"
+
+			buttonText = "RHL_LT_test_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_repeat"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_repeat_tt"
+
+			buttonText = "RHL_LT_repeat_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_dig"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_dig_tt"
+
+			buttonText = "RHL_LT_dig_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_fuel"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_fuel_tt"
+
+			buttonText = "RHL_LT_fuel_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_crew"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_crew_tt"
+
+			buttonText = "RHL_LT_crew_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_complete0"
+			position = { x = 55 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending0"
+			position = { x = 55 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num0"
+			position = { x = 79 y = 756 }
+			text = "RHL_LT_num0"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_complete1"
+			position = { x = 125 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending1"
+			position = { x = 125 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num1"
+			position = { x = 149 y = 756 }
+			text = "RHL_LT_num1"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_complete2"
+			position = { x = 195 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending2"
+			position = { x = 195 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num2"
+			position = { x = 219 y = 756 }
+			text = "RHL_LT_num2"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_complete3"
+			position = { x = 265 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending3"
+			position = { x = 265 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num3"
+			position = { x = 289 y = 756 }
+			text = "RHL_LT_num3"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_complete4"
+			position = { x = 335 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending4"
+			position = { x = 335 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num4"
+			position = { x = 359 y = 756 }
+			text = "RHL_LT_num4"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_complete5"
+			position = { x = 405 y = 753 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_pending5"
+			position = { x = 405 y = 753 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_num5"
+			position = { x = 429 y = 756 }
+			text = "RHL_LT_num5"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 29
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_weldReport"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_weldReport_tt"
+
+			buttonText = "RHL_LT_weldReport_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_precheck"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_precheck_tt"
+
+			buttonText = "RHL_LT_precheck_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_assign"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_assign_tt"
+
+			buttonText = "RHL_LT_assign_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_small"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_small_tt"
+
+			buttonText = "RHL_LT_small_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_wide"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_wide_tt"
+
+			buttonText = "RHL_LT_wide_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_hoist"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hoist_tt"
+
+			buttonText = "RHL_LT_hoist_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_double"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_double_tt"
+
+			buttonText = "RHL_LT_double_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_single"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_single_tt"
+
+			buttonText = "RHL_LT_single_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_odd"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_odd_tt"
+
+			buttonText = "RHL_LT_odd_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_reuse"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_reuse_tt"
+
+			buttonText = "RHL_LT_reuse_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_fresh"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_fresh_tt"
+
+			buttonText = "RHL_LT_fresh_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_align"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_align_tt"
+
+			buttonText = "RHL_LT_align_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_weld"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_weld_tt"
+
+			buttonText = "RHL_LT_weld_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_spare"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_spare_tt"
+
+			buttonText = "RHL_LT_spare_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_early"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_early_tt"
+
+			buttonText = "RHL_LT_early_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_hover"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hover_tt"
+
+			buttonText = "RHL_LT_hover_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_recover"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_recover_tt"
+
+			buttonText = "RHL_LT_recover_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_extend"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_extend_tt"
+
+			buttonText = "RHL_LT_extend_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_repair"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_repair_tt"
+
+			buttonText = "RHL_LT_repair_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_meter"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_meter_tt"
+
+			buttonText = "RHL_LT_meter_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_shut"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_shut_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_load1"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_load1_tt"
+
+			buttonText = "RHL_LT_load1_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_load2"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_load2_tt"
+
+			buttonText = "RHL_LT_load2_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_load3"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_load3_tt"
+
+			buttonText = "RHL_LT_load3_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_link"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_link_tt"
+
+			buttonText = "RHL_LT_link_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_verify"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_verify_tt"
+
+			buttonText = "RHL_LT_verify_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_unload"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_unload_tt"
+
+			buttonText = "RHL_LT_unload_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_review"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_review_tt"
+
+			buttonText = "RHL_LT_review_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_fixwell"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_fixwell_tt"
+
+			buttonText = "RHL_LT_fixwell_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_reviewflight"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_reviewflight_tt"
+
+			buttonText = "RHL_LT_reviewflight_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_postpone"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_postpone_tt"
+
+			buttonText = "RHL_LT_postpone_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_ground"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_ground_tt"
+
+			buttonText = "RHL_LT_ground_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_groundask"
+			position = { x = 24 y = 718 }
+			text = "RHL_LT_groundask"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_groundcost"
+			position = { x = 24 y = 768 }
+			text = "RHL_LT_groundcost"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_cancelground"
+			position = { x = 16 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_cancelground_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_finalground"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_finalground_tt"
+
+			buttonText = "RHL_LT_finalground_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_ascent00"
+			position = { x = 55 y = 749 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent01"
+			position = { x = 55 y = 749 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_step0"
+			position = { x = 78 y = 751 }
+			text = "RHL_LT_step0"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 68
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent10"
+			position = { x = 158 y = 749 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent11"
+			position = { x = 158 y = 749 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_step1"
+			position = { x = 181 y = 751 }
+			text = "RHL_LT_step1"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 68
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent20"
+			position = { x = 261 y = 749 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent21"
+			position = { x = 261 y = 749 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_step2"
+			position = { x = 284 y = 751 }
+			text = "RHL_LT_step2"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 68
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent30"
+			position = { x = 364 y = 749 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ascent31"
+			position = { x = 364 y = 749 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_step3"
+			position = { x = 387 y = 751 }
+			text = "RHL_LT_step3"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 68
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_flightask"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_flightask"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item0"
+			position = { x = 38 y = 697 }
+			text = "RHL_LT_item0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item1"
+			position = { x = 250 y = 697 }
+			text = "RHL_LT_item1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item2"
+			position = { x = 38 y = 730 }
+			text = "RHL_LT_item2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item3"
+			position = { x = 250 y = 730 }
+			text = "RHL_LT_item3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item4"
+			position = { x = 38 y = 763 }
+			text = "RHL_LT_item4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_item5"
+			position = { x = 250 y = 763 }
+			text = "RHL_LT_item5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 210
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_safety"
+			position = { x = 24 y = 805 }
+			text = "RHL_LT_safety"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_leave"
+			position = { x = 16 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_leave_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_exception"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_exception_tt"
+
+			buttonText = "RHL_LT_exception_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_launch"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_launch_tt"
+
+			buttonText = "RHL_LT_launch_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_search"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_search_tt"
+
+			buttonText = "RHL_LT_search_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_stop"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_stop_tt"
+
+			buttonText = "RHL_LT_stop_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_stopfinal"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_stopfinal_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_listenmore"
+			position = { x = 16 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_listenmore_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_last"
+			position = { x = 24 y = 719 }
+			text = "RHL_LT_last"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_sample"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_sample_tt"
+
+			buttonText = "RHL_LT_sample_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ecoreport"
+			position = { x = 24 y = 719 }
+			text = "RHL_LT_ecoreport"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_public"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_public_tt"
+
+			buttonText = "RHL_LT_public_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_private"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_private_tt"
+
+			buttonText = "RHL_LT_private_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_listen"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_listen_tt"
+
+			buttonText = "RHL_LT_listen_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ecoend"
+			position = { x = 24 y = 805 }
+			text = "RHL_LT_ecoend"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_memorial"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_memorial_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_eh"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_eh"
+			font = "RHL_LT_Small16"
+			format = left
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_0_tile_done" position = { x = 16 y = 688 } spriteType = "GFX_rl_simple_tile0_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_0_tile_pending" position = { x = 16 y = 688 } spriteType = "GFX_rl_simple_tile0_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_0_title" position = { x = 62 y = 690 } text = "RHL_LT_simple_title0" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_0_status" position = { x = 62 y = 711 } text = "RHL_LT_simple_status0" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead0"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd0"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df0"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_1_tile_done" position = { x = 255 y = 688 } spriteType = "GFX_rl_simple_tile1_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_1_tile_pending" position = { x = 255 y = 688 } spriteType = "GFX_rl_simple_tile1_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_1_title" position = { x = 301 y = 690 } text = "RHL_LT_simple_title1" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_1_status" position = { x = 301 y = 711 } text = "RHL_LT_simple_status1" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead1"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd1"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df1"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_2_tile_done" position = { x = 16 y = 739 } spriteType = "GFX_rl_simple_tile2_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_2_tile_pending" position = { x = 16 y = 739 } spriteType = "GFX_rl_simple_tile2_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_2_title" position = { x = 62 y = 741 } text = "RHL_LT_simple_title2" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_2_status" position = { x = 62 y = 762 } text = "RHL_LT_simple_status2" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead2"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd2"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df2"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_3_tile_done" position = { x = 255 y = 739 } spriteType = "GFX_rl_simple_tile3_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_3_tile_pending" position = { x = 255 y = 739 } spriteType = "GFX_rl_simple_tile3_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_3_title" position = { x = 301 y = 741 } text = "RHL_LT_simple_title3" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_3_status" position = { x = 301 y = 762 } text = "RHL_LT_simple_status3" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead3"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd3"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df3"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_4_tile_done" position = { x = 16 y = 790 } spriteType = "GFX_rl_simple_tile4_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_4_tile_pending" position = { x = 16 y = 790 } spriteType = "GFX_rl_simple_tile4_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_4_title" position = { x = 62 y = 792 } text = "RHL_LT_simple_title4" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_4_status" position = { x = 62 y = 813 } text = "RHL_LT_simple_status4" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead4"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd4"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df4"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = { name = "rhl_lt_simple_5_tile_done" position = { x = 255 y = 790 } spriteType = "GFX_rl_simple_tile5_done" alwaystransparent = yes }
+        iconType = { name = "rhl_lt_simple_5_tile_pending" position = { x = 255 y = 790 } spriteType = "GFX_rl_simple_tile5_pending" alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_5_title" position = { x = 301 y = 792 } text = "RHL_LT_simple_title5" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+        instantTextBoxType = { name = "rhl_lt_simple_5_status" position = { x = 301 y = 813 } text = "RHL_LT_simple_status5" font = "RHL_LT_Small16" format = left maxWidth = 177 maxHeight = 22 alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "rhl_lt_dhead5"
+			position = { x = 24 y = 687 }
+			text = "RHL_LT_dhead5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_dd5"
+			position = { x = 24 y = 730 }
+			text = "RHL_LT_dd5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_df5"
+			position = { x = 24 y = 780 }
+			text = "RHL_LT_df5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+            name = "rhl_lt_jobctrl"
+            position = { x = 16 y = 852 }
+            quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+            clicksound = click_default
+            pdx_tooltip = "RHL_LT_simple_action_tt"
+            buttonText = "RHL_LT_simple_action_label"
+            buttonFont = "RHL_LT_Button16"
+        }
+		buttonType = {
+			name = "rhl_lt_viewdoc"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_viewdoc_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_allunits"
+			position = { x = 16 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_allunits_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_tooverview"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_tooverview_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_mgr"
+			position = { x = 24 y = 663 }
+			text = "RHL_LT_mgr"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_pause"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_pause_tt"
+
+			buttonText = "RHL_LT_pause_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_resume"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_resume_tt"
+
+			buttonText = "RHL_LT_resume_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_nightshift"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_nightshift_tt"
+
+			buttonText = "RHL_LT_nightshift_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_boost"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_boost_tt"
+
+			buttonText = "RHL_LT_boost_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_mgback"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_mgback_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_id_sheet"
+			position = { x = 0 y = 321 }
+			spriteType = "GFX_rl_personBg"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_desk0"
+			position = { x = 12 y = 329 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_desk0_tt"
+
+			buttonText = "RHL_LT_id_nav0"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_desk1"
+			position = { x = 131 y = 329 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_desk1_tt"
+
+			buttonText = "RHL_LT_id_nav1"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_desk2"
+			position = { x = 250 y = 329 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_desk2_tt"
+
+			buttonText = "RHL_LT_id_nav2"
+			buttonFont = "RHL_LT_Button16"
+		}
+		iconType = {
+			name = "rhl_lt_id_cur"
+			position = { x = 250 y = 329 }
+			spriteType = "GFX_rl_lt_select"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_desk3"
+			position = { x = 369 y = 329 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_tab"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_desk3_tt"
+
+			buttonText = "RHL_LT_id_nav3"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_dept0"
+			position = { x = 10 y = 381 }
+			text = "RHL_LT_id_dept0"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_onduty0"
+			position = { x = 362 y = 1021 }
+			text = "RHL_LT_id_onduty0"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 118
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark00"
+			position = { x = 342 y = 1019 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark01"
+			position = { x = 342 y = 1019 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_dept1"
+			position = { x = 172 y = 381 }
+			text = "RHL_LT_id_dept1"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_onduty1"
+			position = { x = 362 y = 1066 }
+			text = "RHL_LT_id_onduty1"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 118
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark10"
+			position = { x = 342 y = 1064 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark11"
+			position = { x = 342 y = 1064 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_dept2"
+			position = { x = 334 y = 381 }
+			text = "RHL_LT_id_dept2"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_onduty2"
+			position = { x = 362 y = 1111 }
+			text = "RHL_LT_id_onduty2"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 118
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark20"
+			position = { x = 342 y = 1109 }
+			spriteType = "GFX_rl_dot0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_mark21"
+			position = { x = 342 y = 1109 }
+			spriteType = "GFX_rl_dot1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_duty"
+			position = { x = 334 y = 1168 }
+			text = "RHL_LT_id_duty"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_selection"
+			position = { x = 178 y = 931 }
+			text = "RHL_LT_id_selection"
+			font = "RHL_LT_Small16"
+			format = right
+			maxWidth = 296
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all0"
+			position = { x = 10 y = 429 }
+			spriteType = "GFX_rl_id_kristen"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all0active"
+			position = { x = 10 y = 429 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all0tag"
+			position = { x = 10 y = 648 }
+			text = "RHL_LT_id_all0tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick0"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_id_kristen"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick0active"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick0tag"
+			position = { x = 10 y = 1180 }
+			text = "RHL_LT_id_quick0tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice0"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire0"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire0_tt"
+
+			buttonText = "RHL_LT_hire0_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill0"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill0_tt"
+
+			buttonText = "RHL_LT_skill0_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo0"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo0"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all1"
+			position = { x = 10 y = 689 }
+			spriteType = "GFX_rl_id_saria"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all1active"
+			position = { x = 10 y = 689 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all1tag"
+			position = { x = 10 y = 908 }
+			text = "RHL_LT_id_all1tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick1"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_id_saria"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick1active"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick1tag"
+			position = { x = 10 y = 1180 }
+			text = "RHL_LT_id_quick1tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice1"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire1"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire1_tt"
+
+			buttonText = "RHL_LT_hire1_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill1"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill1_tt"
+
+			buttonText = "RHL_LT_skill1_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo1"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all2"
+			position = { x = 172 y = 429 }
+			spriteType = "GFX_rl_id_muelsyse"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all2active"
+			position = { x = 172 y = 429 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all2tag"
+			position = { x = 172 y = 648 }
+			text = "RHL_LT_id_all2tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick2"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_id_muelsyse"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick2active"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick2tag"
+			position = { x = 172 y = 1180 }
+			text = "RHL_LT_id_quick2tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice2"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire2"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire2_tt"
+
+			buttonText = "RHL_LT_hire2_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill2"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill2_tt"
+
+			buttonText = "RHL_LT_skill2_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo2"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo2"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all3"
+			position = { x = 172 y = 689 }
+			spriteType = "GFX_rl_id_ferdinand"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all3active"
+			position = { x = 172 y = 689 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all3tag"
+			position = { x = 172 y = 908 }
+			text = "RHL_LT_id_all3tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick3"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_id_ferdinand"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick3active"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick3tag"
+			position = { x = 172 y = 1180 }
+			text = "RHL_LT_id_quick3tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice3"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire3"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire3_tt"
+
+			buttonText = "RHL_LT_hire3_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill3"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill3_tt"
+
+			buttonText = "RHL_LT_skill3_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo3"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all4"
+			position = { x = 334 y = 429 }
+			spriteType = "GFX_rl_id_dorothy"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all4active"
+			position = { x = 334 y = 429 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all4tag"
+			position = { x = 334 y = 648 }
+			text = "RHL_LT_id_all4tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick4"
+			position = { x = 334 y = 961 }
+			spriteType = "GFX_rl_id_dorothy"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick4active"
+			position = { x = 334 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick4tag"
+			position = { x = 334 y = 1180 }
+			text = "RHL_LT_id_quick4tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice4"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire4"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire4_tt"
+
+			buttonText = "RHL_LT_hire4_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill4"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill4_tt"
+
+			buttonText = "RHL_LT_skill4_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo4"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all5"
+			position = { x = 334 y = 689 }
+			spriteType = "GFX_rl_id_silence"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all5active"
+			position = { x = 334 y = 689 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all5tag"
+			position = { x = 334 y = 908 }
+			text = "RHL_LT_id_all5tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick5"
+			position = { x = 334 y = 961 }
+			spriteType = "GFX_rl_id_silence"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick5active"
+			position = { x = 334 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick5tag"
+			position = { x = 334 y = 1180 }
+			text = "RHL_LT_id_quick5tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice5"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire5"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire5_tt"
+
+			buttonText = "RHL_LT_hire5_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill5"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill5_tt"
+
+			buttonText = "RHL_LT_skill5_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo5"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo5"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all6"
+			position = { x = 172 y = 949 }
+			spriteType = "GFX_rl_id_nasti"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all6active"
+			position = { x = 172 y = 949 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all6tag"
+			position = { x = 172 y = 1168 }
+			text = "RHL_LT_id_all6tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick6"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_id_nasti"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick6active"
+			position = { x = 172 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick6tag"
+			position = { x = 172 y = 1180 }
+			text = "RHL_LT_id_quick6tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice6"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice6"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire6"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire6_tt"
+
+			buttonText = "RHL_LT_hire6_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill6"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill6_tt"
+
+			buttonText = "RHL_LT_skill6_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo6"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo6"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all7"
+			position = { x = 10 y = 949 }
+			spriteType = "GFX_rl_id_justin"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_all7active"
+			position = { x = 10 y = 949 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_all7tag"
+			position = { x = 10 y = 1168 }
+			text = "RHL_LT_id_all7tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick7"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_id_justin"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_id_quick7active"
+			position = { x = 10 y = 961 }
+			spriteType = "GFX_rl_on"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_id_quick7tag"
+			position = { x = 10 y = 1180 }
+			text = "RHL_LT_id_quick7tag"
+			font = "RHL_LT_Small16"
+			format = centre
+			maxWidth = 156
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_choice7"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_choice7"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_hire7"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_hire7_tt"
+
+			buttonText = "RHL_LT_hire7_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_skill7"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_action"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_skill7_tt"
+
+			buttonText = "RHL_LT_skill7_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_roleinfo7"
+			position = { x = 24 y = 806 }
+			text = "RHL_LT_roleinfo7"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_crewback"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_crewback_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_archive"
+			position = { x = 24 y = 661 }
+			text = "RHL_LT_archive"
+			font = "RHL_LT_Body20"
+			format = left
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_report0"
+			position = { x = 16 y = 688 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_log"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_report0_tt"
+
+			buttonText = "RHL_LT_report0_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_report1"
+			position = { x = 16 y = 739 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_log"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_report1_tt"
+
+			buttonText = "RHL_LT_report1_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_report2"
+			position = { x = 16 y = 790 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_log"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_report2_tt"
+
+			buttonText = "RHL_LT_report2_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_docdate"
+			position = { x = 24 y = 679 }
+			text = "RHL_LT_docdate"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_docname"
+			position = { x = 24 y = 725 }
+			text = "RHL_LT_docname"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_docnote"
+			position = { x = 24 y = 777 }
+			text = "RHL_LT_docnote"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_docback"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_docback_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_newer"
+			position = { x = 16 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_newer_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_older"
+			position = { x = 133 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_older_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_memory"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_memory_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_memtitle"
+			position = { x = 24 y = 660 }
+			text = "RHL_LT_memtitle"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_memdate1"
+			position = { x = 24 y = 693 }
+			text = "RHL_LT_memdate1"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_memdate3"
+			position = { x = 24 y = 729 }
+			text = "RHL_LT_memdate3"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_memdate4"
+			position = { x = 24 y = 765 }
+			text = "RHL_LT_memdate4"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_memsignaldate"
+			position = { x = 24 y = 801 }
+			text = "RHL_LT_memsignaldate"
+			font = "RHL_LT_Body20"
+			format = centre
+			maxWidth = 452
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_memback"
+			position = { x = 260 y = 852 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			clicksound = click_default
+
+			buttonText = "RHL_LT_memback_label"
+			buttonFont = "RHL_LT_Button16"
+		}
+		buttonType = {
+			name = "rhl_lt_ui_probe"
+			position = { x = 369 y = 115 }
+			quadTextureSprite = "GFX_rl_ui_single_lt_dark_half"
+			buttonText = "RHL_LT_UI_Probe"
+			buttonFont = "RHL_LT_Button16"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "rhl_lt_ui_static0"
+			position = { x = 18 y = 15 }
+			spriteType = "GFX_rl_ui_mark0_static"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "rhl_lt_ui_static1"
+			position = { x = 74 y = 15 }
+			spriteType = "GFX_rl_ui_mark1_static"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_race10"
+			position = { x = 139 y = 253 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race10_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race11"
+			position = { x = 139 y = 284 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race11_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race20"
+			position = { x = 211 y = 253 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race20_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race21"
+			position = { x = 211 y = 284 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race21_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race30"
+			position = { x = 283 y = 253 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race30_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race31"
+			position = { x = 283 y = 284 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race31_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race40"
+			position = { x = 355 y = 253 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race40_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race41"
+			position = { x = 355 y = 284 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race41_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race50"
+			position = { x = 427 y = 253 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race50_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_race51"
+			position = { x = 427 y = 284 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_race51_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect0"
+			position = { x = 55 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect0_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect1"
+			position = { x = 125 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect1_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect2"
+			position = { x = 195 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect2_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect3"
+			position = { x = 265 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect3_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect4"
+			position = { x = 335 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect4_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_inspect5"
+			position = { x = 405 y = 753 }
+			quadTextureSprite = "GFX_rl_ui_single_slot"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_inspect5_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person0"
+			position = { x = 10 y = 429 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person0_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick0"
+			position = { x = 10 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick0_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person1"
+			position = { x = 10 y = 689 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person1_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick1"
+			position = { x = 10 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick1_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person2"
+			position = { x = 172 y = 429 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person2_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick2"
+			position = { x = 172 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick2_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person3"
+			position = { x = 172 y = 689 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person3_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick3"
+			position = { x = 172 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick3_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person4"
+			position = { x = 334 y = 429 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person4_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick4"
+			position = { x = 334 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick4_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person5"
+			position = { x = 334 y = 689 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person5_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick5"
+			position = { x = 334 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick5_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person6"
+			position = { x = 172 y = 949 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person6_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick6"
+			position = { x = 172 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick6_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_person7"
+			position = { x = 10 y = 949 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_person7_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_quick7"
+			position = { x = 10 y = 961 }
+			quadTextureSprite = "GFX_rl_ui_single_card"
+			clicksound = click_default
+			pdx_tooltip = "RHL_LT_quick7_tt"
+		}
+		buttonType = {
+			name = "rhl_lt_ui_isolate_top"
+			position = { x = 139 y = 112 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			buttonText = "RHL_LT_UI_Top"
+			buttonFont = "RHL_LT_Button16"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ui_isolate_status_top"
+			position = { x = 18 y = 166 }
+			text = "RHL_LT_UI_Trace_Count"
+			font = "RHL_LT_Body20"
+			maxWidth = 464
+			maxHeight = 28
+			format = centre
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "rhl_lt_ui_isolate_bottom"
+			position = { x = 139 y = 1133 }
+			quadTextureSprite = "GFX_rl_ui_single_main"
+			buttonText = "RHL_LT_UI_Bottom"
+			buttonFont = "RHL_LT_Button16"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "rhl_lt_ui_isolate_status_bottom"
+			position = { x = 18 y = 1182 }
+			text = "RHL_LT_UI_Trace_Count"
+			font = "RHL_LT_Body20"
+			maxWidth = 464
+			maxHeight = 28
+			format = centre
+			alwaystransparent = yes
+		}
+        instantTextBoxType = {
+            name = "rhl_lt_ui_notice"
+            position = { x = 18 y = 903 }
+            text = "RHL_LT_UI_NoticeLabel"
+            font = "RHL_LT_Small16"
+            format = centre
+            maxWidth = 464
+            maxHeight = 24
+            alwaystransparent = yes
+        }
+    }
 }

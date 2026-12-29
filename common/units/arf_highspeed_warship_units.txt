@@ -1,10 +1,15 @@
 # ============================================================================
-# 高速战舰：四类“陆上战舰”支援连
+# 高速战舰：普通支援连 + 集团军总部参谋部（双形态）
 # ----------------------------------------------------------------------------
-# 与“专属特殊兵种”同款约定：group = support、combat_width = 0、不写地形块；
-# 面板属性由各自的专用装备承载（见 arf_highspeed_warship_equipment.txt），
-# 所以这里不再写 soft_attack / defense / breakthrough 修正。
-# 装甲率与装甲厚度都来自装备（步兵装备为 0，只有这几艘船自己是装甲单位）。
+# 普通编制里仍是原“陆上战舰”支援连：allow_in_non_army_hq = yes，
+#   原 battalion_mult（同师光环）与地形块原样保留，面板属性仍由专用装备承载
+#   （见 arf_highspeed_warship_equipment.txt）。
+# 同时 allow_in_army_hq = yes，可编入 1.19 原生的“集团军总部（Army HQ）”编制：
+#   · deployed_leader_modifiers：总部部署后作用于该集团军（将军的 Army）统帅的整军加成；
+#   · 每艘舰都带整军攻防（按各自装备面板的软攻/防御比例换算，无畏舰封顶 0.25）：
+#       无畏舰 攻击 0.25 / 防御 0.20；突击舰 0.18 / 0.15；炮舰 0.10 / 0.10；辅助舰 0.03 / 0.05
+#   · 特色加成：无畏舰组织度 0.50 + 地形减伤 0.20；突击舰突破 0.10 + 地形减伤 0.20；
+#       炮舰无额外；辅助舰伤兵复原 0.10 + 组织度 0.15
 # ============================================================================
 
 sub_units = {
@@ -19,6 +24,7 @@ sub_units = {
 		priority = 0
 		ai_priority = 0
 		active = no
+		affects_speed = no
 
 		type = {
 			infantry
@@ -29,17 +35,29 @@ sub_units = {
 
 		categories = {
 			category_support_battalions
+			category_divisional_support_battalions
 			category_army
 			category_all_armor
 		}
 
+		# 总部参谋部加成：陆军攻击+25%、防御+20%、组织度+50%；城市地形适应+20%
+		deployed_leader_modifiers = {
+			army_attack_factor = 0.25
+			army_defence_factor = 0.2
+			army_org_factor = 0.5
+			terrain_penalty_reduction = 0.2
+		}
+
 		regimental = no
 		combat_width = 0
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = yes
 
 		max_strength = 200
 		max_organisation = 50
 		default_morale = 0.3
 		manpower = 10000
+		deployment_cost = 1
 		training_time = 180
 
 		weight = 0.5
@@ -82,6 +100,7 @@ sub_units = {
 		priority = 0
 		ai_priority = 0
 		active = no
+		affects_speed = no
 
 		type = {
 			infantry
@@ -92,17 +111,29 @@ sub_units = {
 
 		categories = {
 			category_support_battalions
+			category_divisional_support_battalions
 			category_army
 			category_all_armor
 		}
 
+		# 总部参谋部加成：陆军攻击+18%、防御+15%、突破+10%；平原地形适应+20%
+		deployed_leader_modifiers = {
+			army_attack_factor = 0.18
+			army_defence_factor = 0.15
+			breakthrough_factor = 0.1
+			terrain_penalty_reduction = 0.2
+		}
+
 		regimental = no
 		combat_width = 0
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = yes
 
 		max_strength = 100
 		max_organisation = 60
 		default_morale = 0.3
 		manpower = 6000
+		deployment_cost = 1
 		training_time = 180
 
 		weight = 0.3
@@ -145,6 +176,7 @@ sub_units = {
 		priority = 0
 		ai_priority = 0
 		active = no
+		affects_speed = no
 
 		type = {
 			infantry
@@ -155,17 +187,27 @@ sub_units = {
 
 		categories = {
 			category_support_battalions
+			category_divisional_support_battalions
 			category_army
 			category_all_armor
 		}
 
+		# 总部参谋部加成：陆军攻击+10%、防御+10%
+		deployed_leader_modifiers = {
+			army_attack_factor = 0.1
+			army_defence_factor = 0.1
+		}
+
 		regimental = no
 		combat_width = 0
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = yes
 
 		max_strength = 20
 		max_organisation = 45
 		default_morale = 0.3
 		manpower = 3000
+		deployment_cost = 1
 		training_time = 120
 
 		weight = 0.15
@@ -202,6 +244,7 @@ sub_units = {
 		priority = 0
 		ai_priority = 0
 		active = no
+		affects_speed = no
 
 		type = {
 			infantry
@@ -212,17 +255,29 @@ sub_units = {
 
 		categories = {
 			category_support_battalions
+			category_divisional_support_battalions
 			category_army
 			category_all_armor
 		}
 
+		# 总部参谋部加成：陆军攻击+3%、防御+5%、伤兵复原率+10%、组织度+15%
+		deployed_leader_modifiers = {
+			army_attack_factor = 0.03
+			army_defence_factor = 0.05
+			casualty_trickleback = 0.1
+			army_org_factor = 0.15
+		}
+
 		regimental = no
 		combat_width = 0
+		allow_in_army_hq = yes
+		allow_in_non_army_hq = yes
 
 		max_strength = 20
 		max_organisation = 40
 		default_morale = 0.3
 		manpower = 1500
+		deployment_cost = 1
 		training_time = 120
 
 		weight = 0.1
@@ -238,7 +293,7 @@ sub_units = {
 			arf_auxiliary_ship_equipment = 1
 		}
 
-		# 支援连特性：可靠性+20%（全师装备可靠性）
+		# 支援连特性：可靠性+20%（无整军对应修正符，保留为总部本队属性）
 		reliability_factor = 0.2
 
 		# 支援连特性：伤兵复原率+10%

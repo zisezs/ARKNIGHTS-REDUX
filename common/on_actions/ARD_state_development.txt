@@ -1,0 +1,40 @@
+# on_daily 按国家触发。每个州仅由其所有者结算一次，不受界面开关及控制权影响。
+on_actions = {
+	on_daily = {
+		effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						has_variable = ard_dust_days_left
+						has_variable = ard_hunt_days_left
+						has_variable = ard_relay_days_left
+					}
+				}
+				if = {
+					limit = { has_variable = ard_dust_days_left }
+					subtract_from_variable = { ard_dust_days_left = 1 }
+					if = {
+						limit = { check_variable = { ard_dust_days_left < 1 } }
+						clear_variable = ard_dust_days_left
+					}
+				}
+				if = {
+					limit = { has_variable = ard_hunt_days_left }
+					subtract_from_variable = { ard_hunt_days_left = 1 }
+					if = {
+						limit = { check_variable = { ard_hunt_days_left < 1 } }
+						clear_variable = ard_hunt_days_left
+					}
+				}
+				if = {
+					limit = { has_variable = ard_relay_days_left }
+					subtract_from_variable = { ard_relay_days_left = 1 }
+					if = {
+						limit = { check_variable = { ard_relay_days_left < 1 } }
+						clear_variable = ard_relay_days_left
+					}
+				}
+			}
+		}
+	}
+}

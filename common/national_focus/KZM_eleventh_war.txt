@@ -1,0 +1,366 @@
+# ============================================================================
+# 卡西米尔联合领 (KZM) · 第十一次乌卡战争 · 国策树（2026-12-26 框架实装）
+#
+# 底稿：用户提供的 NEW_tree (25).txt —— 21 格；坐标 / 前置 / cost / ai_will_do 原样。
+# 改名：源 id 的 NEW_ 前缀与 U1A_army_group_tree.txt 的 NEW_tree 冲突，
+#       21 格全部换成本文件的 KZM_* 语义 id（对照表见 docs/KZM_new_tree_20261226/README.md）。
+# 只实装框架：没有 completion_reward，没有 desc；_desc 留空串。
+# 图标：gfx/interface/goals/KZM/<focus id>.png（用户件原分辨率；另存同像素未压缩 DDS）
+#       sprite 注册 interface/_ARF_goals/KZM_new_tree_goals.gfx。
+# 旧树 KZM_restoration_focus 已停用（common/national_focus/KZM.txt 的 country 权重归 0）；
+# KZM 的 DEV 通用发展度共享树接线已摘除（DEV_development_shared.txt / DEV_development_triggers.txt）。
+# 源稿的 1..22 编号缺口（没有 NEW_focus_11）原样保留，没有补节点。
+# ============================================================================
+
+focus_tree = {
+	id = KZM_eleventh_ukazan_war_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			# 2026-12-26：比 ZZZ_national_focus_2 的 10 分高，确保 KZM 开局选中本树
+			add = 20
+			tag = KZM
+		}
+	}
+
+	default = no
+
+	initial_show_position = {
+		# 源稿的 x/y=(0,0) 远离实际节点（根在 8,2），改指根节点让开局镜头对准树
+		focus = KZM_four_cities_docking
+	}
+
+	# 四城大对接（NEW_focus_1 → KZM_four_cities_docking）
+	focus = {
+		id = KZM_four_cities_docking
+		icon = GFX_focus_KZM_four_cities_docking
+		x = 8
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 全境戒备（NEW_focus_2 → KZM_nationwide_alert）
+	focus = {
+		id = KZM_nationwide_alert
+		icon = GFX_focus_KZM_nationwide_alert
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = {
+			focus = KZM_four_cities_docking
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 感染者来信（NEW_focus_3 → KZM_letters_from_the_infected）
+	focus = {
+		id = KZM_letters_from_the_infected
+		icon = GFX_focus_KZM_letters_from_the_infected
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = {
+			focus = KZM_four_cities_docking
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 感染者权益？（NEW_focus_4 → KZM_infected_rights）
+	focus = {
+		id = KZM_infected_rights
+		icon = GFX_focus_KZM_infected_rights
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = KZM_letters_from_the_infected
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 平息恐慌（NEW_focus_5 → KZM_calm_the_panic）
+	focus = {
+		id = KZM_calm_the_panic
+		icon = GFX_focus_KZM_calm_the_panic
+		x = 11
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = KZM_shape_heroes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 舆论攻势（NEW_focus_6 → KZM_public_opinion_offensive）
+	focus = {
+		id = KZM_public_opinion_offensive
+		icon = GFX_focus_KZM_public_opinion_offensive
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = KZM_nationwide_alert
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 雷霆手段（NEW_focus_7 → KZM_thunderous_measures）
+	focus = {
+		id = KZM_thunderous_measures
+		icon = GFX_focus_KZM_thunderous_measures
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = KZM_nationwide_alert
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 神秘医疗机构（NEW_focus_8 → KZM_mysterious_medical_institution）
+	focus = {
+		id = KZM_mysterious_medical_institution
+		icon = GFX_focus_KZM_mysterious_medical_institution
+		x = 12
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = KZM_letters_from_the_infected
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 向感染者让步（NEW_focus_9 → KZM_concessions_to_the_infected）
+	focus = {
+		id = KZM_concessions_to_the_infected
+		icon = GFX_focus_KZM_concessions_to_the_infected
+		x = 11
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = KZM_mysterious_medical_institution
+		}
+		prerequisite = {
+			focus = KZM_infected_rights
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 联合镇压（NEW_focus_10 → KZM_joint_crackdown）
+	focus = {
+		id = KZM_joint_crackdown
+		icon = GFX_focus_KZM_joint_crackdown
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = KZM_public_opinion_offensive
+		}
+		prerequisite = {
+			focus = KZM_thunderous_measures
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 娱乐精神（NEW_focus_12 → KZM_entertainment_spirit）
+	focus = {
+		id = KZM_entertainment_spirit
+		icon = GFX_focus_KZM_entertainment_spirit
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = KZM_joint_crackdown
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 骑士精神（NEW_focus_13 → KZM_chivalric_spirit）
+	focus = {
+		id = KZM_chivalric_spirit
+		icon = GFX_focus_KZM_chivalric_spirit
+		x = 4
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = KZM_joint_crackdown
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 资本所向...（NEW_focus_14 → KZM_capital_at_work）
+	focus = {
+		id = KZM_capital_at_work
+		icon = GFX_focus_KZM_capital_at_work
+		x = 5
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = KZM_entertainment_spirit
+		}
+		prerequisite = {
+			focus = KZM_chivalric_spirit
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 大锦标赛！（NEW_focus_15 → KZM_grand_tournament）
+	focus = {
+		id = KZM_grand_tournament
+		icon = GFX_focus_KZM_grand_tournament
+		x = 8
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = KZM_calm_the_panic
+		}
+		prerequisite = {
+			focus = KZM_capital_at_work
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 塑造英雄人物（NEW_focus_16 → KZM_shape_heroes）
+	focus = {
+		id = KZM_shape_heroes
+		icon = GFX_focus_KZM_shape_heroes
+		x = 11
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = KZM_concessions_to_the_infected
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 点燃竞技之魂（NEW_focus_17 → KZM_ignite_competitive_soul）
+	focus = {
+		id = KZM_ignite_competitive_soul
+		icon = GFX_focus_KZM_ignite_competitive_soul
+		x = 7
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = KZM_grand_tournament
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 清算无胄盟（NEW_focus_18 → KZM_liquidate_armorless_union）
+	focus = {
+		id = KZM_liquidate_armorless_union
+		icon = GFX_focus_KZM_liquidate_armorless_union
+		x = 9
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = KZM_grand_tournament
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 老兵复员（NEW_focus_19 → KZM_veterans_demobilization）
+	focus = {
+		id = KZM_veterans_demobilization
+		icon = GFX_focus_KZM_veterans_demobilization
+		x = 5
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = KZM_ignite_competitive_soul
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 征召竞技骑士（NEW_focus_20 → KZM_recruit_arena_knights）
+	focus = {
+		id = KZM_recruit_arena_knights
+		icon = GFX_focus_KZM_recruit_arena_knights
+		x = 8
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = KZM_ignite_competitive_soul
+		}
+		prerequisite = {
+			focus = KZM_liquidate_armorless_union
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 征战骑士债券（NEW_focus_21 → KZM_campaign_knight_bonds）
+	focus = {
+		id = KZM_campaign_knight_bonds
+		icon = GFX_focus_KZM_campaign_knight_bonds
+		x = 11
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = KZM_liquidate_armorless_union
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 第十一次乌卡战争（NEW_focus_22 → KZM_eleventh_ukazan_war）
+	focus = {
+		id = KZM_eleventh_ukazan_war
+		icon = GFX_focus_KZM_eleventh_ukazan_war
+		x = 8
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = KZM_recruit_arena_knights
+		}
+		prerequisite = {
+			focus = KZM_veterans_demobilization
+		}
+		prerequisite = {
+			focus = KZM_campaign_knight_bonds
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

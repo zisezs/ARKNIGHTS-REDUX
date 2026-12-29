@@ -1,0 +1,101 @@
+# 胜负以本场的左右位置记录。加赛和改判只变更冠军，不再次派彩。
+KZM_major_left_wins = {
+    clr_country_flag = KZM_major_right_victory
+}
+KZM_major_right_wins = {
+    set_country_flag = KZM_major_right_victory
+}
+
+KZM_major_settle = {
+    if = {
+        limit = {
+            has_country_flag = KZM_major_live
+            check_variable = { KZM_major_days < 1 }
+        }
+        clr_country_flag = KZM_major_last_win
+        clr_country_flag = KZM_major_last_loss
+        clr_country_flag = KZM_major_exposed
+        if = {
+            limit = { has_country_flag = KZM_major_cut_l }
+            random_list = {
+                25 = { KZM_major_left_wins = yes }
+                75 = { KZM_major_right_wins = yes }
+            }
+        }
+        else_if = {
+            limit = { has_country_flag = KZM_major_cut_r }
+            random_list = {
+                75 = { KZM_major_left_wins = yes }
+                25 = { KZM_major_right_wins = yes }
+            }
+        }
+        else = {
+            random_list = {
+                50 = { KZM_major_left_wins = yes }
+                50 = { KZM_major_right_wins = yes }
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_country_flag = KZM_major_cut_l
+                    has_country_flag = KZM_major_cut_r
+                }
+            }
+            random = {
+                chance = 20
+                add_stability = -0.02
+                set_country_flag = KZM_major_exposed
+            }
+        }
+        if = {
+            limit = {
+                OR = {
+                    AND = {
+                        has_country_flag = KZM_major_bet_l
+                        NOT = { has_country_flag = KZM_major_right_victory }
+                    }
+                    AND = {
+                        has_country_flag = KZM_major_bet_r
+                        has_country_flag = KZM_major_right_victory
+                    }
+                }
+            }
+            add_political_power = 20
+            set_country_flag = KZM_major_last_win
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_country_flag = KZM_major_bet_l
+                    has_country_flag = KZM_major_bet_r
+                }
+            }
+            set_country_flag = KZM_major_last_loss
+        }
+        clr_country_flag = KZM_major_bet_l
+        clr_country_flag = KZM_major_bet_r
+        clr_country_flag = KZM_major_cut_l
+        clr_country_flag = KZM_major_cut_r
+        if = {
+            limit = { check_variable = { KZM_major_round < 5 } }
+            # 双人测试名单。右方赢则交换两人，下一场左方一定是上场胜者。
+            if = {
+                limit = { has_country_flag = KZM_major_right_victory }
+                if = {
+                    limit = { has_country_flag = KZM_major_flipped }
+                    clr_country_flag = KZM_major_flipped
+                }
+                else = { set_country_flag = KZM_major_flipped }
+            }
+            clr_country_flag = KZM_major_right_victory
+            add_to_variable = { KZM_major_round = 1 }
+            set_variable = { KZM_major_days = 30 }
+        }
+        else = {
+            clr_country_flag = KZM_major_live
+            set_country_flag = KZM_major_final
+            set_variable = { KZM_major_days = 0 }
+        }
+    }
+}

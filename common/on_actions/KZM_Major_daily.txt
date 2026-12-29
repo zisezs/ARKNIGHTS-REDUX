@@ -1,0 +1,15 @@
+# 仅卡西米尔每日触发，不依赖决议栏是否展开。
+on_actions = {
+    on_daily_KZM = {
+        effect = {
+            if = {
+                limit = { has_country_flag = KZM_major_live }
+                subtract_from_variable = { KZM_major_days = 1 }
+                if = {
+                    limit = { check_variable = { KZM_major_days < 1 } }
+                    KZM_major_settle = yes
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,186 @@
+# RHL 1.3.5: decision-level project authorization. Existing job/lab effects and timing stay authoritative.
+rhl_lt_auto_step = {
+    if = {
+        limit = { has_country_flag = rhl_lt_auto has_country_flag = rhl_lt_ready rhl_lt_tech_gate = yes check_variable = { rhl_lt_paused = 1 } rhl_lt_resume = yes }
+        rhl_lt_staff = yes
+    }
+    if = {
+        limit = {
+            has_country_flag = rhl_lt_auto
+            has_country_flag = rhl_lt_ready
+            check_variable = { rhl_lt_end = 0 }
+            check_variable = { rhl_lt_stage = rhl_lt_auto_stage }
+            check_variable = { rhl_lt_stage < 5 }
+            rhl_lt_stage_open = yes
+            rhl_lt_tech_gate = yes
+            check_variable = { rhl_lt_job = 0 }
+            check_variable = { rhl_lt_lab = 0 }
+        }
+        set_variable = { rhl_lt_auto_status = 1 }
+        if = { # survey
+            limit = { check_variable = { rhl_lt_stage = 1 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_survey = 0 } }
+            set_variable = { rhl_lt_job = 10 } set_variable = { rhl_lt_days = 5 } set_variable = { rhl_lt_need = 0 } rhl_lt_staff = yes
+        }
+        else_if = { # notes
+            limit = { check_variable = { rhl_lt_stage = 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_files = 0 } check_variable = { rhl_lt_rack = 0 } NOT = { AND = { check_variable = { rhl_lt_job = 1 } } } }
+            set_variable = { rhl_lt_lab = 1 } set_variable = { rhl_lt_time = 4 }
+        }
+        else_if = { # rack
+            limit = { check_variable = { rhl_lt_stage = 1 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_survey = 1 } check_variable = { rhl_lt_rack = 0 } num_of_civilian_factories_available_for_projects > 0 }
+            if = { limit = { check_variable = { rhl_lt_files = 1 } } set_variable = { rhl_lt_job = 1 } set_variable = { rhl_lt_days = 10 } set_variable = { rhl_lt_need = 1 } rhl_lt_staff = yes } else = { set_variable = { rhl_lt_job = 1 } set_variable = { rhl_lt_days = 14 } set_variable = { rhl_lt_need = 1 } rhl_lt_staff = yes }
+        }
+        else_if = { # light
+            limit = { check_variable = { rhl_lt_stage = 1 } check_variable = { rhl_lt_rack = 1 } check_variable = { rhl_lt_cargo = 0 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_stage = 1 } }
+            set_variable = { rhl_lt_cargo = 1 }
+        }
+        else_if = { # repeat
+            limit = { check_variable = { rhl_lt_retry = 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_stage < 3 } }
+            set_variable = { rhl_lt_lab = 3 } set_variable = { rhl_lt_time = 5 }
+        }
+        else_if = { # test
+            limit = { check_variable = { rhl_lt_lab = 0 } OR = { AND = { check_variable = { rhl_lt_stage = 1 } check_variable = { rhl_lt_cargo > 0 } check_variable = { rhl_lt_rack = 1 } } AND = { check_variable = { rhl_lt_stage = 2 } check_variable = { rhl_lt_trial < 3 } check_variable = { rhl_lt_fuel = 1 } } } NOT = { AND = { check_variable = { rhl_lt_retry = 1 } } } }
+            if = { limit = { check_variable = { rhl_lt_trial = 0 } check_variable = { rhl_lt_cargo = 1 } } set_variable = { rhl_lt_lab = 17 } set_variable = { rhl_lt_time = 6 } } else = { set_variable = { rhl_lt_lab = 17 } set_variable = { rhl_lt_time = 12 } }
+        }
+        else_if = { # dig
+            limit = { check_variable = { rhl_lt_stage = 2 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_well = 0 } num_of_civilian_factories_available_for_projects > 1 }
+            set_variable = { rhl_lt_job = 2 } set_variable = { rhl_lt_days = 34 } set_variable = { rhl_lt_need = 2 } rhl_lt_staff = yes
+        }
+        else_if = { # fuel
+            limit = { check_variable = { rhl_lt_stage = 2 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_fuel = 0 } has_political_power > 9 }
+            add_political_power = -10 set_variable = { rhl_lt_lab = 2 } set_variable = { rhl_lt_time = 10 }
+        }
+        else_if = { # repair
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_fix > 0 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_lab = 0 } num_of_civilian_factories_available_for_projects > 1 }
+            set_variable = { rhl_lt_job = 5 } set_variable = { rhl_lt_days = 16 } set_variable = { rhl_lt_need = 2 } rhl_lt_staff = yes
+        }
+        else_if = { # hire2
+            limit = { has_character = CLB_Muelsyse NOT = { AND = { check_variable = { rhl_lt_plant = 1 } has_character = CLB_Muelsyse } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_plant = 0 } check_variable = { rhl_lt_ring = 2 } }
+            set_variable = { rhl_lt_plant = 1 } add_to_array = { rhl_lt_records = 60 } add_to_array = { rhl_lt_dates = global.date } add_to_variable = { rhl_lt_count = 1 } set_variable = { rhl_lt_offset = 0 }
+        }
+        else_if = { # hire3
+            limit = { has_character = CLB_Ferdinand NOT = { AND = { check_variable = { rhl_lt_plant = 2 } has_character = CLB_Ferdinand } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_plant = 0 } check_variable = { rhl_lt_ring = 2 } }
+            set_variable = { rhl_lt_plant = 2 } add_to_array = { rhl_lt_records = 60 } add_to_array = { rhl_lt_dates = global.date } add_to_variable = { rhl_lt_count = 1 } set_variable = { rhl_lt_offset = 0 }
+        }
+        else_if = { # hire6
+            limit = { has_character = CLB_Nasti NOT = { AND = { check_variable = { rhl_lt_plant = 3 } has_character = CLB_Nasti } } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_stage < 5 } check_variable = { rhl_lt_ring > 1 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_plant = 0 } check_variable = { rhl_lt_ring = 2 } }
+            set_variable = { rhl_lt_plant = 3 } add_to_array = { rhl_lt_records = 60 } add_to_array = { rhl_lt_dates = global.date } add_to_variable = { rhl_lt_count = 1 } set_variable = { rhl_lt_offset = 0 }
+        }
+        else_if = { # standard_team
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_ring = 2 } check_variable = { rhl_lt_plant = 0 } NOT = { has_character = CLB_Muelsyse } NOT = { has_character = CLB_Ferdinand } NOT = { has_character = CLB_Nasti } }
+            set_variable = { rhl_lt_plant = 4 }
+        }
+        else_if = { # small
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } check_variable = { rhl_lt_ring = 4 } check_variable = { rhl_lt_wide = 0 } }
+            set_variable = { rhl_lt_wide = 1 }
+        }
+        else_if = { # double
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } check_variable = { rhl_lt_ring < 6 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_ring = 2 } check_variable = { rhl_lt_plant = 0 } } AND = { check_variable = { rhl_lt_ring = 4 } check_variable = { rhl_lt_wide = 0 } } } } } OR = { AND = { check_variable = { rhl_lt_ring = 0 } } AND = { check_variable = { rhl_lt_ring = 2 } } AND = { check_variable = { rhl_lt_ring = 4 } } } num_of_civilian_factories_available_for_projects > 3 }
+            set_variable = { rhl_lt_pair = 1 } set_variable = { rhl_lt_job = 20 } set_variable = { rhl_lt_days = 16 } set_variable = { rhl_lt_need = 4 } rhl_lt_staff = yes
+        }
+        else_if = { # hoist
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } check_variable = { rhl_lt_ring < 6 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_ring = 2 } check_variable = { rhl_lt_plant = 0 } } AND = { check_variable = { rhl_lt_ring = 4 } check_variable = { rhl_lt_wide = 0 } } } } } OR = { AND = { check_variable = { rhl_lt_ring = 0 } } AND = { check_variable = { rhl_lt_ring = 2 } } AND = { check_variable = { rhl_lt_ring = 4 } } } num_of_civilian_factories_available_for_projects > 2 }
+            set_variable = { rhl_lt_job = 3 } set_variable = { rhl_lt_days = 22 } set_variable = { rhl_lt_need = 3 } rhl_lt_staff = yes
+        }
+        else_if = { # single
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } check_variable = { rhl_lt_ring < 6 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_ring = 2 } check_variable = { rhl_lt_plant = 0 } } AND = { check_variable = { rhl_lt_ring = 4 } check_variable = { rhl_lt_wide = 0 } } } } } OR = { AND = { check_variable = { rhl_lt_ring = 0 } } AND = { check_variable = { rhl_lt_ring = 2 } } AND = { check_variable = { rhl_lt_ring = 4 } } } num_of_civilian_factories_available_for_projects > 0 }
+            set_variable = { rhl_lt_job = 4 } set_variable = { rhl_lt_days = 15 } set_variable = { rhl_lt_need = 1 } rhl_lt_staff = yes
+        }
+        else_if = { # odd
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } check_variable = { rhl_lt_ring < 6 } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_ring = 2 } check_variable = { rhl_lt_plant = 0 } } AND = { check_variable = { rhl_lt_ring = 4 } check_variable = { rhl_lt_wide = 0 } } } } } NOT = { AND = { OR = { AND = { check_variable = { rhl_lt_ring = 0 } } AND = { check_variable = { rhl_lt_ring = 2 } } AND = { check_variable = { rhl_lt_ring = 4 } } } } } num_of_civilian_factories_available_for_projects > 0 }
+            set_variable = { rhl_lt_job = 4 } set_variable = { rhl_lt_days = 15 } set_variable = { rhl_lt_need = 1 } rhl_lt_staff = yes
+        }
+        else_if = { # fresh
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } NOT = { AND = { check_variable = { rhl_lt_job = 6 } } } check_variable = { rhl_lt_ring = 6 } check_variable = { rhl_lt_drive = 0 } }
+            set_variable = { rhl_lt_lab = 16 } set_variable = { rhl_lt_time = 10 }
+        }
+        else_if = { # align
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } NOT = { AND = { check_variable = { rhl_lt_job = 6 } } } check_variable = { rhl_lt_drive = 1 } check_variable = { rhl_lt_steer = 0 } }
+            set_variable = { rhl_lt_lab = 15 } set_variable = { rhl_lt_time = 7 }
+        }
+        else_if = { # weld
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } NOT = { AND = { check_variable = { rhl_lt_job = 6 } } } check_variable = { rhl_lt_ring = 6 } check_variable = { rhl_lt_drive = 1 } check_variable = { rhl_lt_welding = 1 } }
+            set_variable = { rhl_lt_lab = 4 } set_variable = { rhl_lt_time = 2 }
+        }
+        else_if = { # spare
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } NOT = { AND = { check_variable = { rhl_lt_job = 6 } } } check_variable = { rhl_lt_spare = 0 } check_variable = { rhl_lt_drive = 1 } check_variable = { rhl_lt_welding = 0 } }
+            set_variable = { rhl_lt_lab = 5 } set_variable = { rhl_lt_time = 9 }
+        }
+        else_if = { # hover
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_job = 0 } check_variable = { rhl_lt_fix = 0 } check_variable = { rhl_lt_hover = 0 } rhl_lt_critical = yes check_variable = { rhl_lt_lab = 0 } }
+            if = { limit = { check_variable = { rhl_lt_tested = 0 } } random_list = { 30 = { rhl_lt_fault = yes } 70 = { set_variable = { rhl_lt_job = 6 } set_variable = { rhl_lt_days = 3 } set_variable = { rhl_lt_need = 0 } rhl_lt_staff = yes } } } else = { set_variable = { rhl_lt_job = 6 } set_variable = { rhl_lt_days = 3 } set_variable = { rhl_lt_need = 0 } rhl_lt_staff = yes }
+        }
+        else_if = { # recover
+            limit = { check_variable = { rhl_lt_stage = 3 } check_variable = { rhl_lt_hover = 2 } check_variable = { rhl_lt_job = 0 } }
+            set_variable = { rhl_lt_hover = 3 } set_variable = { rhl_lt_stage = 4 } add_to_array = { rhl_lt_records = 19 } add_to_array = { rhl_lt_dates = global.date } add_to_variable = { rhl_lt_count = 1 } set_variable = { rhl_lt_offset = 0 }
+        }
+        else_if = { # fixwell
+            limit = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_end = 0 } check_variable = { rhl_lt_fix = 3 } check_variable = { rhl_lt_job = 0 } }
+            set_variable = { rhl_lt_job = 9 } set_variable = { rhl_lt_days = 8 } set_variable = { rhl_lt_need = 0 } rhl_lt_staff = yes
+        }
+        else_if = { # link
+            limit = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_end = 0 } check_variable = { rhl_lt_load > 0 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_link = 0 } }
+            set_variable = { rhl_lt_lab = 6 } set_variable = { rhl_lt_time = 6 }
+        }
+        else_if = { # verify
+            limit = { check_variable = { rhl_lt_stage = 4 } check_variable = { rhl_lt_flight = 0 } check_variable = { rhl_lt_end = 0 } check_variable = { rhl_lt_load > 0 } check_variable = { rhl_lt_lab = 0 } check_variable = { rhl_lt_link = 1 } check_variable = { rhl_lt_verify = 0 } check_variable = { rhl_lt_fix = 0 } }
+            if = { limit = { check_variable = { rhl_lt_spare = 1 } } set_variable = { rhl_lt_lab = 7 } set_variable = { rhl_lt_time = 2 } } else = { set_variable = { rhl_lt_lab = 7 } set_variable = { rhl_lt_time = 6 } }
+        }
+        else_if = {
+            limit = { check_variable = { rhl_lt_stage = 4 } OR = { check_variable = { rhl_lt_load = 0 } check_variable = { rhl_lt_verify = 1 } check_variable = { rhl_lt_window > 0 } } }
+            clr_country_flag = rhl_lt_auto
+            set_variable = { rhl_lt_auto_status = 3 }
+        }
+        else = { set_variable = { rhl_lt_auto_status = 2 } }
+    }
+    else_if = {
+        limit = { has_country_flag = rhl_lt_auto OR = { NOT = { check_variable = { rhl_lt_stage = rhl_lt_auto_stage } } check_variable = { rhl_lt_end > 0 } check_variable = { rhl_lt_stage > 4 } } }
+        clr_country_flag = rhl_lt_auto
+        set_variable = { rhl_lt_auto_status = 4 }
+    }
+}
+rhl_lt_auto_authorize = {
+    rhl_lt_ui_prepare = yes
+    rhl_lt_refresh_tech = yes
+    set_variable = { rhl_lt_ui_notice = 0 }
+    if = {
+        limit = { has_country_flag = rhl_lt_auto }
+        clr_country_flag = rhl_lt_auto
+        set_variable = { rhl_lt_auto_status = 5 }
+    }
+    else_if = {
+        limit = { NOT = { rhl_lt_tech_gate = yes } }
+        set_variable = { rhl_lt_ui_notice = 1 }
+    }
+    else = {
+        if = {
+            limit = { NOT = { has_country_flag = rhl_lt_ready } rhl_lt_legacy = yes }
+            rhl_lt_migrate = yes
+        }
+        else_if = {
+            limit = { NOT = { has_country_flag = rhl_lt_ready } rhl_lt_gate = yes }
+            rhl_lt_charter = yes
+        }
+        if = {
+            limit = { NOT = { has_country_flag = rhl_lt_ready } }
+            set_variable = { rhl_lt_ui_notice = 2 }
+        }
+        else_if = {
+            limit = { OR = { check_variable = { rhl_lt_stage > 4 } check_variable = { rhl_lt_end > 0 } AND = { check_variable = { rhl_lt_stage = 4 } OR = { check_variable = { rhl_lt_load = 0 } check_variable = { rhl_lt_verify = 1 } check_variable = { rhl_lt_window > 0 } } } } }
+            set_variable = { rhl_lt_tab = 0 }
+            set_variable = { rhl_lt_auto_status = 3 }
+        }
+        else = {
+            set_variable = { rhl_lt_tab = 1 }
+            set_variable = { rhl_lt_auto_stage = rhl_lt_stage }
+            set_country_flag = rhl_lt_auto
+            set_variable = { rhl_lt_auto_status = 1 }
+            if = {
+                limit = { check_variable = { rhl_lt_paused = 1 } rhl_lt_resume = yes }
+                rhl_lt_staff = yes
+            }
+            rhl_lt_auto_step = yes
+        }
+    }
+    rhl_lt_pace_update = yes
+    add_to_variable = { rhl_lt_ui_revision = 1 }
+}

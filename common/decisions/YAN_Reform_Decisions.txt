@@ -69,4 +69,65 @@ YAN_Reform = {
 			factor = 0
 		}
 	}
+
+	# ── 北境（原岁陵司分类迁入，避开已移除的兵部·职方司分类）────────
+
+	# 清除邪魔威胁（1103 年起出现；对乌萨斯宣战，乌萨斯抱定死战）
+	YAN_decision_purge_demon_threat = {
+		icon = GFX_decision_generic_military
+
+		visible = {
+			date > 1103.1.1
+		}
+
+		available = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+			date > 1103.1.1
+		}
+
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			declare_war_on = { target = URS type = annex_everything }
+			URS = { add_ideas = URS_Not_one_step_back }
+			custom_effect_tooltip = YAN_purge_demon_threat_tt
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 镇压被煽动的山海众（【岁陵之乱！】120 天任务）
+	YAN_mission_suppress_shanhai = {
+		icon = GFX_decision_generic_arrest
+
+		visible = {
+			has_country_flag = yan_sui_uprising_started
+			NOT = { has_country_flag = yan_sui_banner_lowered }
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		activation = {
+			has_country_flag = yan_sui_uprising_started
+			NOT = { has_country_flag = yan_sui_banner_lowered }
+		}
+
+		is_good = yes
+		priority = 999
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			YAN_sui_ling_revolt_settle = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }

@@ -1,0 +1,21 @@
+# 仅在本地试玩时手动开赛。与复国线的巡回赛区决议相互独立。
+KZM_major_cup = {
+    icon = GFX_decision_category_KZM_major_crest
+    allowed = { original_tag = KZM }
+    visible = {
+        is_ai = no
+        NOT = { has_country_flag = KZM_major_archived }
+        OR = {
+            has_country_flag = KZM_major_started
+            AND = {
+                is_subject = no
+                controls_state = 304
+                NOT = { has_country_flag = KZM_resto_started }
+            }
+        }
+    }
+    visible_when_empty = yes
+    scripted_gui = KZM_Major_Entry
+    priority = 45
+}
+

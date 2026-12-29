@@ -26,19 +26,23 @@
 # 数值：每个精神共 6 个键，单项满档一律 ≤ ±25%；一个 reward 里同一变量只写一次。
 # ============================================================================
 
+# ----------------------------------------------------------------------------
+# 【已停用 2026-12-26】旧版卡西米尔国策树（复国骑士团 + 四城对接）
+#   country 块 factor = 0 且不带 tag 修饰 → 任何国家都不会载入本树（与 URS.txt 同法）。
+#   国策定义、效果、旗标原样留给回滚；旧国策 id 的 has_completed_focus 会恒为 false。
+#   现行树：common/national_focus/KZM_eleventh_war.txt
+#            id = KZM_eleventh_ukazan_war_focus（country 给 KZM 加 20 分，压过 ZZZ 占位树 10 分）
+# ----------------------------------------------------------------------------
 focus_tree = {
 	id = KZM_restoration_focus
 	country = {
+		# 【已停用】factor 0 且无 tag 修饰 → 任何国家都不会载入本树
 		factor = 0
-		modifier = {
-			add = 10
-			tag = KZM
-		}
 	}
 	default = no
 
 	initial_show_position = {
-		focus = KZM_the_long_night
+		focus = KZM_civic_keys
 	}
 
 	# =====================================================================
@@ -742,6 +746,226 @@ focus_tree = {
 			}
 		}
 	}
+	# KZM CIVIC OPENING BEGIN | 四城对接 · 八项独立期开局国策
+	# y=8..12，避开上方复国区。后续内容读取 kc_* 国家变量与国家旗标。
+	# A1 清点四城的钥匙 · 14天
+	focus = {
+		id = KZM_civic_keys
+		icon = GFX_goal_generic_national_unity
+		cost = 2
+		x = 0
+		y = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 150 }
+		completion_reward = {
+			add_political_power = 30
+			hidden_effect = {
+				set_variable = { kc_trust = 40 }
+				set_variable = { kc_fund = 65 }
+				set_variable = { kc_ready = 20 }
+				set_country_flag = kc_book
+			}
+			custom_effect_tooltip = KZM_civic_keys_tt
+		}
+	}
+
+	# A2 看台下的配电室 · 28天
+	focus = {
+		id = KZM_civic_switchboard
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 4
+		x = -4
+		y = 9
+		prerequisite = { focus = KZM_civic_keys }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 110 }
+		completion_reward = {
+			hidden_effect = {
+				add_to_variable = { kc_fund = -4 }
+				add_to_variable = { kc_trust = 3 }
+				set_country_flag = kc_power
+			}
+			custom_effect_tooltip = KZM_civic_switchboard_tt
+		}
+	}
+
+	# A3 金羽大道的空橱窗 · 28天
+	focus = {
+		id = KZM_civic_shopfronts
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 4
+		x = 0
+		y = 9
+		prerequisite = { focus = KZM_civic_keys }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 105 }
+		completion_reward = {
+			add_political_power = 15
+			hidden_effect = {
+				add_to_variable = { kc_fund = 8 }
+				set_country_flag = kc_renewal
+			}
+			custom_effect_tooltip = KZM_civic_shopfronts_tt
+		}
+	}
+
+	# A4 谁还住在原址 · 28天
+	focus = {
+		id = KZM_civic_addresses
+		icon = GFX_goal_generic_improve_relations
+		cost = 4
+		x = -4
+		y = 10
+		prerequisite = { focus = KZM_civic_switchboard }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 95 }
+		completion_reward = {
+			hidden_effect = {
+				add_to_variable = { kc_trust = 5 }
+				set_country_flag = kc_register
+			}
+			custom_effect_tooltip = KZM_civic_addresses_tt
+		}
+	}
+
+	# A5 免税店的一张纸 · 28天
+	focus = {
+		id = KZM_civic_vouchers
+		icon = GFX_goal_generic_positive_trade_relations
+		cost = 4
+		x = 0
+		y = 10
+		prerequisite = { focus = KZM_civic_shopfronts }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 90 }
+		completion_reward = {
+			add_stability = 0.02
+			hidden_effect = {
+				add_to_variable = { kc_fund = -5 }
+				add_to_variable = { kc_evidence = 1 }
+				set_country_flag = kc_stub
+			}
+			custom_effect_tooltip = KZM_civic_vouchers_tt
+		}
+	}
+
+	# A6 征战骑士迟到的年报 · 28天
+	focus = {
+		id = KZM_civic_returns
+		icon = GFX_goal_generic_army_doctrines
+		cost = 4
+		x = 4
+		y = 9
+		prerequisite = { focus = KZM_civic_keys }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 85 }
+		completion_reward = {
+			add_command_power = 10
+			hidden_effect = {
+				add_to_variable = { kc_ready = 6 }
+				set_country_flag = kc_drill
+			}
+			custom_effect_tooltip = KZM_civic_returns_tt
+		}
+	}
+
+	# A7 把四份地图摊平 · 35天
+	focus = {
+		id = KZM_civic_atlas
+		icon = GFX_goal_generic_scientific_exchange
+		cost = 5
+		x = -2
+		y = 11
+		prerequisite = { focus = KZM_civic_addresses }
+		prerequisite = { focus = KZM_civic_vouchers }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 100 }
+		completion_reward = {
+			add_political_power = 25
+			hidden_effect = {
+				set_country_flag = kc_atlas
+			}
+			custom_effect_tooltip = KZM_civic_atlas_tt
+		}
+	}
+
+	# A8 监正会开门议事 · 21天
+	focus = {
+		id = KZM_civic_sitting
+		icon = GFX_goal_generic_political_reform
+		cost = 3
+		x = 0
+		y = 12
+		prerequisite = { focus = KZM_civic_returns }
+		prerequisite = { focus = KZM_civic_atlas }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = kc_open_country
+				is_subject = no
+				NOT = { has_country_flag = KZM_resto_started }
+			}
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { base = 125 }
+		completion_reward = {
+			hidden_effect = {
+				add_to_variable = { kc_trust = 4 }
+				set_country_flag = kc_free04
+			}
+			custom_effect_tooltip = KZM_civic_sitting_tt
+		}
+	}
+
+	# KZM CIVIC OPENING END
 	# ---- 发展度共享国策树（DEV）shared_focus 引用 自动生成 起 ----
 	shared_focus = DEV_agri_1
 	shared_focus = DEV_agri_2

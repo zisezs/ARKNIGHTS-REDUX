@@ -1,0 +1,68 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			YAN = {
+				if = {
+					limit = {
+						is_ai = no
+						original_tag = YAN
+						tag = YAN
+					}
+					YAN_jyz_init = yes
+				}
+			}
+		}
+	}
+	on_daily_YAN = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					original_tag = YAN
+					tag = YAN
+				}
+				if = {
+					limit = {
+						OR = {
+							NOT = {
+								AND = {
+									has_variable = YAN_jyz_version
+								}
+							}
+							check_variable = {
+								YAN_jyz_version < 3
+							}
+						}
+					}
+					YAN_jyz_init = yes
+					YAN_jyz_recalc = yes
+				}
+				if = {
+					limit = {
+						check_variable = {
+							YAN_jyz_cd > 0
+						}
+					}
+					subtract_from_variable = {
+						YAN_jyz_cd = 1
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = YAN_jyz_open
+						OR = {
+							has_country_flag = YAN_tb_open
+							has_country_flag = YAN_col_open
+							has_country_flag = YAN_suisui_open
+							has_country_flag = yan_mir_open
+						}
+					}
+					set_variable = {
+						YAN_jyz_flash = 0
+					}
+					clr_country_flag = YAN_jyz_open
+				}
+			}
+		}
+	}
+}

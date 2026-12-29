@@ -1,0 +1,247 @@
+# 国家作用域。每个项目单独结算，完成后封顶，不再受扣减。
+YAN_MR_settle = {
+	# 陆军 · 装备
+	clamp_variable = { var = YAN_MR_army_gear min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_army_gear > 99 } NOT = { has_country_flag = YAN_MR_army_gear_passed } }
+		set_country_flag = YAN_MR_army_gear_passed
+		add_to_variable = { YAN_mil_rf_army_attack = 0.05 }
+		add_to_variable = { YAN_mil_rf_army_defence = 0.05 }
+	}
+	# 陆军 · 战术
+	clamp_variable = { var = YAN_MR_army_tactics min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_army_tactics > 99 } NOT = { has_country_flag = YAN_MR_army_tactics_passed } }
+		set_country_flag = YAN_MR_army_tactics_passed
+		add_to_variable = { YAN_mil_rf_breakthrough = 0.05 }
+	}
+	# 陆军 · 思想
+	clamp_variable = { var = YAN_MR_army_doctrine min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_army_doctrine > 99 } NOT = { has_country_flag = YAN_MR_army_doctrine_passed } }
+		set_country_flag = YAN_MR_army_doctrine_passed
+		add_to_variable = { YAN_mil_rf_army_org = 0.05 }
+	}
+	# 陆军 · 后勤
+	clamp_variable = { var = YAN_MR_army_supply min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_army_supply > 99 } NOT = { has_country_flag = YAN_MR_army_supply_passed } }
+		set_country_flag = YAN_MR_army_supply_passed
+		add_to_variable = { YAN_mil_rf_army_speed = 0.05 }
+	}
+	# 空军 · 装备
+	clamp_variable = { var = YAN_MR_air_gear min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_air_gear > 99 } NOT = { has_country_flag = YAN_MR_air_gear_passed } }
+		set_country_flag = YAN_MR_air_gear_passed
+		add_to_variable = { YAN_mil_rf_air_attack = 0.05 }
+		add_to_variable = { YAN_mil_rf_air_defence = 0.05 }
+	}
+	# 空军 · 战术
+	clamp_variable = { var = YAN_MR_air_tactics min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_air_tactics > 99 } NOT = { has_country_flag = YAN_MR_air_tactics_passed } }
+		set_country_flag = YAN_MR_air_tactics_passed
+		add_to_variable = { YAN_mil_rf_air_superiority = 0.05 }
+	}
+	# 空军 · 思想
+	clamp_variable = { var = YAN_MR_air_doctrine min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_air_doctrine > 99 } NOT = { has_country_flag = YAN_MR_air_doctrine_passed } }
+		set_country_flag = YAN_MR_air_doctrine_passed
+		add_to_variable = { YAN_mil_rf_air_mission = 0.05 }
+	}
+	# 空军 · 后勤
+	clamp_variable = { var = YAN_MR_air_supply min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_air_supply > 99 } NOT = { has_country_flag = YAN_MR_air_supply_passed } }
+		set_country_flag = YAN_MR_air_supply_passed
+		add_to_variable = { YAN_mil_rf_air_range = 0.05 }
+	}
+	# 支援连 · 装备
+	clamp_variable = { var = YAN_MR_support_gear min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_support_gear > 99 } NOT = { has_country_flag = YAN_MR_support_gear_passed } }
+		set_country_flag = YAN_MR_support_gear_passed
+		add_to_variable = { YAN_mil_rf_army_hp = 0.05 }
+	}
+	# 支援连 · 战术
+	clamp_variable = { var = YAN_MR_support_tactics min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_support_tactics > 99 } NOT = { has_country_flag = YAN_MR_support_tactics_passed } }
+		set_country_flag = YAN_MR_support_tactics_passed
+		add_to_variable = { YAN_mil_rf_reinforce = 0.02 }
+	}
+	# 支援连 · 思想
+	clamp_variable = { var = YAN_MR_support_doctrine min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_support_doctrine > 99 } NOT = { has_country_flag = YAN_MR_support_doctrine_passed } }
+		set_country_flag = YAN_MR_support_doctrine_passed
+		add_to_variable = { YAN_mil_rf_trickleback = 0.05 }
+	}
+	# 支援连 · 后勤
+	clamp_variable = { var = YAN_MR_support_supply min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { YAN_MR_support_supply > 99 } NOT = { has_country_flag = YAN_MR_support_supply_passed } }
+		set_country_flag = YAN_MR_support_supply_passed
+		add_to_variable = { YAN_mil_rf_supply = -0.05 }
+	}
+}
+
+# 导入存档中的决议次数。新开局在军改国策初始化末尾调用，已有存档在日结或首次执行决议时调用。
+YAN_MR_ensure = {
+	if = {
+		limit = { NOT = { has_country_flag = YAN_MR_initialized } }
+		set_variable = { YAN_mil_rf_army_defence = 0 }
+		set_variable = { YAN_MR_army_gear = YAN_mil_rf_dec_arsenal_used }
+		multiply_variable = { YAN_MR_army_gear = 20 }
+		set_variable = { YAN_MR_army_tactics = YAN_mil_rf_dec_border_used }
+		multiply_variable = { YAN_MR_army_tactics = 20 }
+		set_variable = { YAN_MR_army_doctrine = YAN_mil_rf_dec_registry_used }
+		multiply_variable = { YAN_MR_army_doctrine = 20 }
+		set_variable = { YAN_MR_army_supply = YAN_mil_rf_dec_rotation_used }
+		multiply_variable = { YAN_MR_army_supply = 20 }
+		set_variable = { YAN_MR_army_order_1_cd = 0 }
+		set_variable = { YAN_MR_army_order_2_cd = 0 }
+		set_variable = { YAN_MR_army_order_3_cd = 0 }
+		set_variable = { YAN_MR_air_gear = YAN_mil_rf_dec_drone_used }
+		multiply_variable = { YAN_MR_air_gear = 20 }
+		set_variable = { YAN_MR_air_tactics = YAN_mil_rf_dec_air_supremacy_used }
+		multiply_variable = { YAN_MR_air_tactics = 20 }
+		set_variable = { YAN_MR_air_doctrine = YAN_mil_rf_dec_air_support_used }
+		multiply_variable = { YAN_MR_air_doctrine = 20 }
+		set_variable = { YAN_MR_air_supply = YAN_mil_rf_dec_air_range_used }
+		multiply_variable = { YAN_MR_air_supply = 20 }
+		set_variable = { YAN_MR_air_order_1_cd = 0 }
+		set_variable = { YAN_MR_air_order_2_cd = 0 }
+		set_variable = { YAN_MR_air_order_3_cd = 0 }
+		set_variable = { YAN_MR_support_gear = YAN_mil_rf_dec_pension_used }
+		multiply_variable = { YAN_MR_support_gear = 20 }
+		set_variable = { YAN_MR_support_tactics = YAN_mil_rf_dec_planning_used }
+		multiply_variable = { YAN_MR_support_tactics = 20 }
+		set_variable = { YAN_MR_support_doctrine = YAN_mil_rf_dec_comfort_used }
+		multiply_variable = { YAN_MR_support_doctrine = 10 }
+		set_variable = { YAN_MR_support_supply = YAN_mil_rf_dec_attrition_used }
+		multiply_variable = { YAN_MR_support_supply = 20 }
+		set_variable = { YAN_MR_support_order_1_cd = 0 }
+		set_variable = { YAN_MR_support_order_2_cd = 0 }
+		set_variable = { YAN_MR_support_order_3_cd = 0 }
+		set_country_flag = YAN_MR_initialized
+		YAN_MR_settle = yes
+	}
+}
+
+YAN_MR_daily = {
+	YAN_MR_ensure = yes
+	if = { limit = { check_variable = { YAN_MR_army_order_1_cd > 0 } } subtract_from_variable = { YAN_MR_army_order_1_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_army_order_2_cd > 0 } } subtract_from_variable = { YAN_MR_army_order_2_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_army_order_3_cd > 0 } } subtract_from_variable = { YAN_MR_army_order_3_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_air_order_1_cd > 0 } } subtract_from_variable = { YAN_MR_air_order_1_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_air_order_2_cd > 0 } } subtract_from_variable = { YAN_MR_air_order_2_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_air_order_3_cd > 0 } } subtract_from_variable = { YAN_MR_air_order_3_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_support_order_1_cd > 0 } } subtract_from_variable = { YAN_MR_support_order_1_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_support_order_2_cd > 0 } } subtract_from_variable = { YAN_MR_support_order_2_cd = 1 } }
+	if = { limit = { check_variable = { YAN_MR_support_order_3_cd > 0 } } subtract_from_variable = { YAN_MR_support_order_3_cd = 1 } }
+}
+
+# 督造军械
+YAN_MR_army_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_order_1_ready = yes }
+		set_variable = { YAN_MR_army_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_army_gear = 30 }
+		if = { limit = { check_variable = { YAN_MR_army_supply < 100 } } subtract_from_variable = { YAN_MR_army_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 玉门演兵
+YAN_MR_army_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_order_2_ready = yes }
+		set_variable = { YAN_MR_army_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_army_tactics = 30 }
+		if = { limit = { check_variable = { YAN_MR_army_doctrine < 100 } } subtract_from_variable = { YAN_MR_army_doctrine = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 轮戍授业
+YAN_MR_army_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_army = yes YAN_MR_army_order_3_ready = yes }
+		set_variable = { YAN_MR_army_order_3_cd = 75 }
+		if = { limit = { check_variable = { YAN_MR_army_gear < 100 } } subtract_from_variable = { YAN_MR_army_gear = 10 } }
+		add_to_variable = { YAN_MR_army_doctrine = 20 }
+		add_to_variable = { YAN_MR_army_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 试飞新机
+YAN_MR_air_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_order_1_ready = yes }
+		set_variable = { YAN_MR_air_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_air_gear = 30 }
+		if = { limit = { check_variable = { YAN_MR_air_tactics < 100 } } subtract_from_variable = { YAN_MR_air_tactics = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 编队截击
+YAN_MR_air_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_order_2_ready = yes }
+		set_variable = { YAN_MR_air_order_2_cd = 60 }
+		add_to_variable = { YAN_MR_air_tactics = 20 }
+		add_to_variable = { YAN_MR_air_doctrine = 20 }
+		if = { limit = { check_variable = { YAN_MR_air_supply < 100 } } subtract_from_variable = { YAN_MR_air_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}
+
+# 扩建航站
+YAN_MR_air_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_air = yes YAN_MR_air_order_3_ready = yes }
+		set_variable = { YAN_MR_air_order_3_cd = 75 }
+		if = { limit = { check_variable = { YAN_MR_air_gear < 100 } } subtract_from_variable = { YAN_MR_air_gear = 10 } }
+		add_to_variable = { YAN_MR_air_supply = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 改制辎车
+YAN_MR_support_order_1_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_order_1_ready = yes }
+		set_variable = { YAN_MR_support_order_1_cd = 45 }
+		add_to_variable = { YAN_MR_support_gear = 20 }
+		if = { limit = { check_variable = { YAN_MR_support_doctrine < 100 } } subtract_from_variable = { YAN_MR_support_doctrine = 10 } }
+		add_to_variable = { YAN_MR_support_supply = 20 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 协同推演
+YAN_MR_support_order_2_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_order_2_ready = yes }
+		set_variable = { YAN_MR_support_order_2_cd = 60 }
+		if = { limit = { check_variable = { YAN_MR_support_gear < 100 } } subtract_from_variable = { YAN_MR_support_gear = 10 } }
+		add_to_variable = { YAN_MR_support_tactics = 30 }
+		YAN_MR_settle = yes
+	}
+}
+
+# 随营讲习
+YAN_MR_support_order_3_use = {
+	if = {
+		limit = { YAN_MR_view_support = yes YAN_MR_support_order_3_ready = yes }
+		set_variable = { YAN_MR_support_order_3_cd = 75 }
+		add_to_variable = { YAN_MR_support_doctrine = 30 }
+		if = { limit = { check_variable = { YAN_MR_support_supply < 100 } } subtract_from_variable = { YAN_MR_support_supply = 10 } }
+		YAN_MR_settle = yes
+	}
+}

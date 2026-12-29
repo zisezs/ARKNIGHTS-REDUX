@@ -1,0 +1,16 @@
+# ROOT 为当日结算的国家。空闲且关窗时只检查旗标，无遍历。
+on_actions = {
+ on_daily = {
+  effect = {
+   if = {
+    limit = { has_country_flag = ary_active }
+    ARY_day = yes
+   }
+   else_if = {
+    limit = { has_country_flag = arf_ws_design_open }
+    ARY_initialize = yes
+    ARY_refresh = yes
+   }
+  }
+ }
+}

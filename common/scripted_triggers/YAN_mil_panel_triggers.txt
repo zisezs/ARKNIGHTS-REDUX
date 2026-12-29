@@ -1,0 +1,508 @@
+# 未设置页签的旧存档默认打开陆军页。空军优先，避免异常双旗叠页。
+YAN_MR_view_army = { NOT = { has_country_flag = YAN_MR_air_tab } NOT = { has_country_flag = YAN_MR_support_tab } }
+YAN_MR_view_air = { has_country_flag = YAN_MR_air_tab }
+YAN_MR_view_support = { has_country_flag = YAN_MR_support_tab NOT = { has_country_flag = YAN_MR_air_tab } }
+# 督造军械
+YAN_MR_army_order_1_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } } }
+YAN_MR_army_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_acting = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_order_1_useful = yes
+}
+# 玉门演兵
+YAN_MR_army_order_2_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } } }
+YAN_MR_army_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_acting = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_order_2_useful = yes
+}
+# 轮戍授业
+YAN_MR_army_order_3_useful = { OR = { check_variable = { YAN_MR_army_doctrine < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_acting = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_order_3_useful = yes
+}
+# 试飞新机
+YAN_MR_air_order_1_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } } }
+YAN_MR_air_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_acting = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_order_1_useful = yes
+}
+# 编队截击
+YAN_MR_air_order_2_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_acting = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_order_2_useful = yes
+}
+# 扩建航站
+YAN_MR_air_order_3_useful = { OR = { check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_acting = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_order_3_useful = yes
+}
+# 改制辎车
+YAN_MR_support_order_1_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_acting = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_order_1_useful = yes
+}
+# 协同推演
+YAN_MR_support_order_2_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } } }
+YAN_MR_support_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_acting = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_order_2_useful = yes
+}
+# 随营讲习
+YAN_MR_support_order_3_useful = { OR = { check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_acting = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_order_3_useful = yes
+}
+YAN_MR_army_chief_acting = { NOT = { OR = { has_country_flag = YAN_MR_army_chief_yue_appointed has_country_flag = YAN_MR_army_chief_nian_appointed has_country_flag = YAN_MR_army_chief_wang_appointed has_country_flag = YAN_MR_army_chief_shi_appointed has_country_flag = YAN_MR_army_chief_chen_appointed } } }
+YAN_MR_army_chief_yue = { has_country_flag = YAN_MR_army_chief_yue_appointed }
+YAN_MR_army_chief_nian = { has_country_flag = YAN_MR_army_chief_nian_appointed }
+YAN_MR_army_chief_wang = { has_country_flag = YAN_MR_army_chief_wang_appointed }
+YAN_MR_army_chief_shi = { has_country_flag = YAN_MR_army_chief_shi_appointed }
+YAN_MR_army_chief_chen = { has_country_flag = YAN_MR_army_chief_chen_appointed }
+# 玉门授拳
+YAN_MR_army_yue_order_1_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_yue_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_yue = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_yue_order_1_useful = yes
+}
+# 演武定阵
+YAN_MR_army_yue_order_2_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } } }
+YAN_MR_army_yue_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_yue = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_yue_order_2_useful = yes
+}
+# 行营百炼
+YAN_MR_army_yue_order_3_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_yue_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_yue = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_yue_order_3_useful = yes
+}
+# 开炉试铸
+YAN_MR_army_nian_order_1_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } } }
+YAN_MR_army_nian_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_nian = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_nian_order_1_useful = yes
+}
+# 百工合造
+YAN_MR_army_nian_order_2_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_nian_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_nian = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_nian_order_2_useful = yes
+}
+# 以器演法
+YAN_MR_army_nian_order_3_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_nian_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_nian = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_nian_order_3_useful = yes
+}
+# 落子争先
+YAN_MR_army_wang_order_1_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_wang_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_wang = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_wang_order_1_useful = yes
+}
+# 通盘筹算
+YAN_MR_army_wang_order_2_useful = { OR = { check_variable = { YAN_MR_army_doctrine < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_wang_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_wang = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_wang_order_2_useful = yes
+}
+# 弃子取势
+YAN_MR_army_wang_order_3_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_wang_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_wang = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_wang_order_3_useful = yes
+}
+# 传箓授业
+YAN_MR_army_shi_order_1_useful = { OR = { check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_shi_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_shi = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_shi_order_1_useful = yes
+}
+# 观象布阵
+YAN_MR_army_shi_order_2_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_shi_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_shi = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_shi_order_2_useful = yes
+}
+# 符器合参
+YAN_MR_army_shi_order_3_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_tactics < 100 } } }
+YAN_MR_army_shi_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_shi = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_shi_order_3_useful = yes
+}
+# 清点军资
+YAN_MR_army_chen_order_1_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_chen_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_chen = yes
+	check_variable = { YAN_MR_army_order_1_cd < 1 }
+	YAN_MR_army_chen_order_1_useful = yes
+}
+# 联合巡防
+YAN_MR_army_chen_order_2_useful = { OR = { check_variable = { YAN_MR_army_tactics < 100 } check_variable = { YAN_MR_army_supply < 100 } } }
+YAN_MR_army_chen_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_chen = yes
+	check_variable = { YAN_MR_army_order_2_cd < 1 }
+	YAN_MR_army_chen_order_2_useful = yes
+}
+# 整饬军纪
+YAN_MR_army_chen_order_3_useful = { OR = { check_variable = { YAN_MR_army_gear < 100 } check_variable = { YAN_MR_army_doctrine < 100 } } }
+YAN_MR_army_chen_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_army_chief_chen = yes
+	check_variable = { YAN_MR_army_order_3_cd < 1 }
+	YAN_MR_army_chen_order_3_useful = yes
+}
+YAN_MR_air_chief_acting = { NOT = { OR = { has_country_flag = YAN_MR_air_chief_yue_appointed has_country_flag = YAN_MR_air_chief_nian_appointed has_country_flag = YAN_MR_air_chief_wang_appointed has_country_flag = YAN_MR_air_chief_shi_appointed has_country_flag = YAN_MR_air_chief_chen_appointed } } }
+YAN_MR_air_chief_yue = { has_country_flag = YAN_MR_air_chief_yue_appointed }
+YAN_MR_air_chief_nian = { has_country_flag = YAN_MR_air_chief_nian_appointed }
+YAN_MR_air_chief_wang = { has_country_flag = YAN_MR_air_chief_wang_appointed }
+YAN_MR_air_chief_shi = { has_country_flag = YAN_MR_air_chief_shi_appointed }
+YAN_MR_air_chief_chen = { has_country_flag = YAN_MR_air_chief_chen_appointed }
+# 玉门授拳
+YAN_MR_air_yue_order_1_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_yue_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_yue = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_yue_order_1_useful = yes
+}
+# 演武定阵
+YAN_MR_air_yue_order_2_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } } }
+YAN_MR_air_yue_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_yue = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_yue_order_2_useful = yes
+}
+# 行营百炼
+YAN_MR_air_yue_order_3_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_yue_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_yue = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_yue_order_3_useful = yes
+}
+# 开炉试铸
+YAN_MR_air_nian_order_1_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } } }
+YAN_MR_air_nian_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_nian = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_nian_order_1_useful = yes
+}
+# 百工合造
+YAN_MR_air_nian_order_2_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_nian_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_nian = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_nian_order_2_useful = yes
+}
+# 以器演法
+YAN_MR_air_nian_order_3_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_nian_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_nian = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_nian_order_3_useful = yes
+}
+# 落子争先
+YAN_MR_air_wang_order_1_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_wang_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_wang = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_wang_order_1_useful = yes
+}
+# 通盘筹算
+YAN_MR_air_wang_order_2_useful = { OR = { check_variable = { YAN_MR_air_doctrine < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_wang_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_wang = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_wang_order_2_useful = yes
+}
+# 弃子取势
+YAN_MR_air_wang_order_3_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_wang_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_wang = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_wang_order_3_useful = yes
+}
+# 传箓授业
+YAN_MR_air_shi_order_1_useful = { OR = { check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_shi_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_shi = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_shi_order_1_useful = yes
+}
+# 观象布阵
+YAN_MR_air_shi_order_2_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_shi_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_shi = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_shi_order_2_useful = yes
+}
+# 符器合参
+YAN_MR_air_shi_order_3_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_tactics < 100 } } }
+YAN_MR_air_shi_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_shi = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_shi_order_3_useful = yes
+}
+# 清点军资
+YAN_MR_air_chen_order_1_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_chen_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_chen = yes
+	check_variable = { YAN_MR_air_order_1_cd < 1 }
+	YAN_MR_air_chen_order_1_useful = yes
+}
+# 联合巡防
+YAN_MR_air_chen_order_2_useful = { OR = { check_variable = { YAN_MR_air_tactics < 100 } check_variable = { YAN_MR_air_supply < 100 } } }
+YAN_MR_air_chen_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_chen = yes
+	check_variable = { YAN_MR_air_order_2_cd < 1 }
+	YAN_MR_air_chen_order_2_useful = yes
+}
+# 整饬军纪
+YAN_MR_air_chen_order_3_useful = { OR = { check_variable = { YAN_MR_air_gear < 100 } check_variable = { YAN_MR_air_doctrine < 100 } } }
+YAN_MR_air_chen_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_air_chief_chen = yes
+	check_variable = { YAN_MR_air_order_3_cd < 1 }
+	YAN_MR_air_chen_order_3_useful = yes
+}
+YAN_MR_support_chief_acting = { NOT = { OR = { has_country_flag = YAN_MR_support_chief_yue_appointed has_country_flag = YAN_MR_support_chief_nian_appointed has_country_flag = YAN_MR_support_chief_wang_appointed has_country_flag = YAN_MR_support_chief_shi_appointed has_country_flag = YAN_MR_support_chief_chen_appointed } } }
+YAN_MR_support_chief_yue = { has_country_flag = YAN_MR_support_chief_yue_appointed }
+YAN_MR_support_chief_nian = { has_country_flag = YAN_MR_support_chief_nian_appointed }
+YAN_MR_support_chief_wang = { has_country_flag = YAN_MR_support_chief_wang_appointed }
+YAN_MR_support_chief_shi = { has_country_flag = YAN_MR_support_chief_shi_appointed }
+YAN_MR_support_chief_chen = { has_country_flag = YAN_MR_support_chief_chen_appointed }
+# 玉门授拳
+YAN_MR_support_yue_order_1_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_yue_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_yue = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_yue_order_1_useful = yes
+}
+# 演武定阵
+YAN_MR_support_yue_order_2_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } } }
+YAN_MR_support_yue_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_yue = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_yue_order_2_useful = yes
+}
+# 行营百炼
+YAN_MR_support_yue_order_3_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_yue_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_yue = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_yue_order_3_useful = yes
+}
+# 开炉试铸
+YAN_MR_support_nian_order_1_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } } }
+YAN_MR_support_nian_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_nian = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_nian_order_1_useful = yes
+}
+# 百工合造
+YAN_MR_support_nian_order_2_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_nian_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_nian = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_nian_order_2_useful = yes
+}
+# 以器演法
+YAN_MR_support_nian_order_3_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_nian_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_nian = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_nian_order_3_useful = yes
+}
+# 落子争先
+YAN_MR_support_wang_order_1_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_wang_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_wang = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_wang_order_1_useful = yes
+}
+# 通盘筹算
+YAN_MR_support_wang_order_2_useful = { OR = { check_variable = { YAN_MR_support_doctrine < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_wang_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_wang = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_wang_order_2_useful = yes
+}
+# 弃子取势
+YAN_MR_support_wang_order_3_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_wang_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_wang = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_wang_order_3_useful = yes
+}
+# 传箓授业
+YAN_MR_support_shi_order_1_useful = { OR = { check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_shi_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_shi = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_shi_order_1_useful = yes
+}
+# 观象布阵
+YAN_MR_support_shi_order_2_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_shi_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_shi = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_shi_order_2_useful = yes
+}
+# 符器合参
+YAN_MR_support_shi_order_3_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_tactics < 100 } } }
+YAN_MR_support_shi_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_shi = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_shi_order_3_useful = yes
+}
+# 清点军资
+YAN_MR_support_chen_order_1_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_chen_order_1_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_chen = yes
+	check_variable = { YAN_MR_support_order_1_cd < 1 }
+	YAN_MR_support_chen_order_1_useful = yes
+}
+# 联合巡防
+YAN_MR_support_chen_order_2_useful = { OR = { check_variable = { YAN_MR_support_tactics < 100 } check_variable = { YAN_MR_support_supply < 100 } } }
+YAN_MR_support_chen_order_2_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_chen = yes
+	check_variable = { YAN_MR_support_order_2_cd < 1 }
+	YAN_MR_support_chen_order_2_useful = yes
+}
+# 整饬军纪
+YAN_MR_support_chen_order_3_useful = { OR = { check_variable = { YAN_MR_support_gear < 100 } check_variable = { YAN_MR_support_doctrine < 100 } } }
+YAN_MR_support_chen_order_3_ready = {
+	has_country_flag = YAN_mil_reform_started
+	has_country_flag = YAN_MR_initialized
+	YAN_MR_support_chief_chen = yes
+	check_variable = { YAN_MR_support_order_3_cd < 1 }
+	YAN_MR_support_chen_order_3_useful = yes
+}

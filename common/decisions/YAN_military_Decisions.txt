@@ -14,6 +14,31 @@
 ######################################################
 
 YAN_mil_great_drill = {
+	# 当前圆盘项目在决议执行时确定，翻页不再读取页签。
+	YAN_MR_nominate = {
+		icon = GFX_decision_generic_army_support
+		priority = 150
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 1
+		visible = {
+			is_ai = no
+			has_country_flag = YAN_mil_reform_started
+			NOT = { has_country_flag = YAN_MR_nomination_pending }
+		}
+		complete_effect = {
+			custom_effect_tooltip = YAN_MR_post_tt
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				set_country_flag = { flag = YAN_MR_nomination_pending days = 30 }
+				if = { limit = { YAN_MR_view_air = yes } country_event = { id = yan_mr.3 } }
+				else_if = { limit = { YAN_MR_view_support = yes } country_event = { id = yan_mr.5 } }
+				else = { country_event = { id = yan_mr.1 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 
 	# ---------------- 1. 安抚将官与士卒 ----------------
 	YAN_mil_dec_comfort = {
@@ -39,7 +64,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_support_doctrine = 10 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_comfort_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_COMFORT
 			custom_effect_tooltip = YAN_mil_dec_comfort_tt
 			add_to_variable = { YAN_mil_rf_army_xp = 0.02 tooltip = experience_gain_army_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_xp = 0.02 tooltip = experience_gain_air_factor_tt }
@@ -68,7 +99,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_army_tactics = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_border_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_BORDER
 			custom_effect_tooltip = YAN_mil_dec_border_tt
 			add_to_variable = { YAN_mil_rf_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 			add_to_variable = { YAN_mil_rf_inf_defence = 0.01 tooltip = army_infantry_defence_factor_tt }
@@ -94,7 +131,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_support_supply = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_attrition_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_ATTRITION
 			custom_effect_tooltip = YAN_mil_dec_attrition_tt
 			add_to_variable = { YAN_mil_rf_supply = -0.02 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { YAN_mil_rf_civ_factory_speed = 0.02 tooltip = production_speed_industrial_complex_factor_tt }
@@ -128,7 +171,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_support_tactics = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_planning_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_PLANNING
 			custom_effect_tooltip = YAN_mil_dec_planning_tt
 			add_to_variable = { YAN_mil_rf_supply = 0.01 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { YAN_mil_rf_army_speed = 0.02 tooltip = army_speed_factor_tt }
@@ -155,7 +204,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_army_doctrine = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_registry_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_REGISTRY
 			custom_effect_tooltip = YAN_mil_dec_registry_tt
 			add_to_variable = { YAN_mil_rf_conscription = 0.02 tooltip = conscription_factor_tt }
 			add_to_variable = { YAN_mil_rf_army_hp = 0.01 tooltip = YAN_mil_army_strength_tt }
@@ -190,7 +245,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_army_supply = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_rotation_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_ROTATION
 			custom_effect_tooltip = YAN_mil_dec_rotation_tt
 			add_to_variable = { YAN_mil_rf_army_xp = 0.02 tooltip = experience_gain_army_factor_tt }
 			add_to_variable = { YAN_mil_rf_training_time = -0.02 tooltip = training_time_factor_tt }
@@ -218,7 +279,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_army_gear = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_arsenal_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_ARSENAL
 			custom_effect_tooltip = YAN_mil_dec_arsenal_tt
 			add_to_variable = { YAN_mil_rf_mil_factory_speed = 0.02 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { YAN_mil_rf_factory_output = 0.01 tooltip = industrial_capacity_factory_tt }
@@ -245,7 +312,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_support_gear = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_pension_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_PENSION
 			custom_effect_tooltip = YAN_mil_dec_pension_tt
 			add_to_variable = { YAN_mil_rf_trickleback = 0.02 tooltip = casualty_trickleback_tt }
 			add_to_variable = { YAN_mil_rf_reinforce = 0.02 tooltip = land_reinforce_rate_tt }
@@ -280,7 +353,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_air_gear = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_drone_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_DRONE
 			custom_effect_tooltip = YAN_mil_dec_drone_tt
 			add_to_variable = { YAN_mil_rf_air_xp = 0.02 tooltip = experience_gain_air_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_attack = 0.02 tooltip = air_attack_factor_tt }
@@ -316,7 +395,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_air_tactics = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_air_supremacy_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_AIR_SUPREMACY
 			custom_effect_tooltip = YAN_mil_dec_air_supremacy_tt
 			add_to_variable = { YAN_mil_rf_air_superiority = 0.02 tooltip = air_superiority_efficiency_tt }
 			add_to_variable = { YAN_mil_rf_air_agility = 0.01 tooltip = air_agility_factor_tt }
@@ -352,7 +437,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_air_doctrine = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_air_support_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_AIR_SUPPORT
 			custom_effect_tooltip = YAN_mil_dec_air_support_tt
 			add_to_variable = { YAN_mil_rf_air_cas = 0.02 tooltip = air_cas_efficiency_tt }
 			add_to_variable = { YAN_mil_rf_air_mission = 0.01 tooltip = air_mission_efficiency_tt }
@@ -388,7 +479,13 @@ YAN_mil_great_drill = {
 		days_re_enable = 30
 
 		complete_effect = {
+			hidden_effect = {
+				YAN_MR_ensure = yes
+				add_to_variable = { YAN_MR_air_supply = 20 }
+				YAN_MR_settle = yes
+			}
 			add_to_variable = { YAN_mil_rf_dec_air_range_used = 1 }
+			custom_effect_tooltip = YAN_MR_DEC_AIR_RANGE
 			custom_effect_tooltip = YAN_mil_dec_air_range_tt
 			add_to_variable = { YAN_mil_rf_air_range = 0.02 tooltip = air_range_factor_tt }
 			add_to_variable = { YAN_mil_rf_air_attack = 0.01 tooltip = air_attack_factor_tt }

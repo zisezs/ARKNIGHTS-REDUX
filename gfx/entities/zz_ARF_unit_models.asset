@@ -2,7 +2,6 @@
 # 重铸明日 Redux · 兵种 3D 实体
 # ----------------------------------------------------------------------------
 # 引擎按 sub_unit id 找同名实体：<sub_unit id>_entity。
-#   synth_infantry          -> synth_infantry_entity
 #   arf_dreadnought_warship -> arf_dreadnought_warship_entity
 #   arf_assault_warship     -> arf_assault_warship_entity
 #   arf_gunboat_warship     -> arf_gunboat_warship_entity
@@ -12,48 +11,10 @@
 # 让编制界面的“模型选择”按装备路径也能命中同一套陆上战舰模型。
 #
 # 模型选择说明
-#   · 合成化步兵营在编制里存在时，可选“合成化步兵营”模型；
 #   · 高速战舰支援连（四舰任一）存在时，该师默认显示“高速战舰集群”，
 #     模型选择里也可手动切回其它模型；
 #   · 没带高速战舰支援连的师仍走 Equipment Match（最常用装备模型）。
 # ============================================================================
-
-
-# ----------------------------------------------------------------------------
-# 合成化步兵营：白灰装甲 + 橙色警示条
-# ----------------------------------------------------------------------------
-entity = {
-	clone = "infantry_entity"
-	name = "synth_infantry_entity"
-	pdxmesh = "SYN_infantry_rifle_mesh"
-
-	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
-	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
-	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
-	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
-
-	scale = 0.84
-}
-
-entity = {
-	clone = "infantry_2_entity"
-	name = "synth_infantry_2_entity"
-	pdxmesh = "SYN_infantry_mg_mesh"
-
-	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_mg_right_entity" }
-	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_mg_left_entity" }
-	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_mg_long_idle_entity" }
-	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
-
-	scale = 0.84
-}
-
-entity = {
-	clone = "synth_infantry_2_entity"
-	name = "synth_infantry_3_entity"
-
-	scale = 0.82
-}
 
 
 # ----------------------------------------------------------------------------
