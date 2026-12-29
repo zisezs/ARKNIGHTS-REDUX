@@ -1,232 +1,526 @@
-# ==============================================================================
-#  大炎·珍玩集册 —— scripted_gui
-#  · YAN_Collection_Entry : 决议分类页里的「开卷览珍」入口面板
-#  · YAN_Collection_GUI   : 全屏图鉴面板
-#
-#  面板状态：
-#    YAN_col_index        1..294  当前浏览的收藏品
-#    YAN_col_cur_tier     0..4    当前件品阶（0 = 未收藏）
-#    YAN_col_cur_cat      1..9    当前件分类（左侧页签高亮）
-#    YAN_col_result_open  0/1     开箱结果卡是否展示
-#    YAN_col_result_kind  0=新收藏 / 1=升阶 / 2=空手
-#
-#  ⚠️ 控件名必须与 YAN_Collection.gui 完全一致：拼错不会报错，只会得到死按钮。
-#     tools（E:/tmp/yan_col/check.js）会同时读两边做对账。
-# ==============================================================================
-
 scripted_gui = {
+YAN_Collection_Entry = {
+ context_type = decision_category
+ window_name = "YAN_Collection_Entry_GUI"
+ visible = { always = yes }
+ effects = {
+  yc_entry_auto_click = { if = { limit = { NOT = { has_country_flag = yc_ready } } yc_init = yes } if = { limit = { has_country_flag = yc_auto } clr_country_flag = yc_auto } else = { if = { limit = { check_variable = { yc_left > 0 }  } set_country_flag = yc_auto }  }  }
+  yc_entry_one_click = { yc_order_1 = yes }
+  yc_entry_pref_click = { add_to_variable = { yc_pref = 1 } if = { limit = { check_variable = { yc_pref > 4 }  } set_variable = { yc_pref = 0 }  }  }
+  yc_entry_open_click = { YAN_Collection_Open = yes }
 
-	# ---------------- 决议页入口 ----------------
-	YAN_Collection_Entry = {
-		context_type = decision_category
-		window_name = "YAN_Collection_Entry_GUI"
+}
+ triggers = {
+  yc_entry_w4_visible = { check_variable = { YAN_col_total > 5 }  }
+  yc_entry_w5_visible = { check_variable = { YAN_col_total > 11 }  }
+  yc_entry_w6_visible = { check_variable = { YAN_col_total > 17 }  }
+  yc_entry_w7_visible = { check_variable = { YAN_col_total > 23 }  }
+  yc_entry_w8_visible = { check_variable = { YAN_col_total > 29 }  }
+  yc_entry_w9_visible = { check_variable = { YAN_col_total > 35 }  }
+  yc_entry_w10_visible = { check_variable = { YAN_col_total > 41 }  }
+  yc_entry_w11_visible = { check_variable = { YAN_col_total > 47 }  }
+  yc_entry_w12_visible = { check_variable = { YAN_col_total > 52 }  }
+  yc_entry_w13_visible = { check_variable = { YAN_col_total > 58 }  }
+  yc_entry_w14_visible = { check_variable = { YAN_col_total > 64 }  }
+  yc_entry_w15_visible = { check_variable = { YAN_col_total > 70 }  }
+  yc_entry_w16_visible = { check_variable = { YAN_col_total > 76 }  }
+  yc_entry_w17_visible = { check_variable = { YAN_col_total > 82 }  }
+  yc_entry_w18_visible = { check_variable = { YAN_col_total > 88 }  }
+  yc_entry_w19_visible = { check_variable = { YAN_col_total > 94 }  }
+  yc_entry_w20_visible = { check_variable = { YAN_col_total > 99 }  }
+  yc_entry_w21_visible = { check_variable = { YAN_col_total > 105 }  }
+  yc_entry_w22_visible = { check_variable = { YAN_col_total > 111 }  }
+  yc_entry_w23_visible = { check_variable = { YAN_col_total > 117 }  }
+  yc_entry_w24_visible = { check_variable = { YAN_col_total > 123 }  }
+  yc_entry_w25_visible = { check_variable = { YAN_col_total > 129 }  }
+  yc_entry_w26_visible = { check_variable = { YAN_col_total > 135 }  }
+  yc_entry_w27_visible = { check_variable = { YAN_col_total > 141 }  }
+  yc_entry_w28_visible = { check_variable = { YAN_col_total > 146 }  }
+  yc_entry_w29_visible = { check_variable = { YAN_col_total > 152 }  }
+  yc_entry_w30_visible = { check_variable = { YAN_col_total > 158 }  }
+  yc_entry_w31_visible = { check_variable = { YAN_col_total > 164 }  }
+  yc_entry_w32_visible = { check_variable = { YAN_col_total > 170 }  }
+  yc_entry_w33_visible = { check_variable = { YAN_col_total > 176 }  }
+  yc_entry_w34_visible = { check_variable = { YAN_col_total > 182 }  }
+  yc_entry_w35_visible = { check_variable = { YAN_col_total > 188 }  }
+  yc_entry_w36_visible = { check_variable = { YAN_col_total > 194 }  }
+  yc_entry_w37_visible = { check_variable = { YAN_col_total > 199 }  }
+  yc_entry_w38_visible = { check_variable = { YAN_col_total > 205 }  }
+  yc_entry_w39_visible = { check_variable = { YAN_col_total > 211 }  }
+  yc_entry_w40_visible = { check_variable = { YAN_col_total > 217 }  }
+  yc_entry_w41_visible = { check_variable = { YAN_col_total > 223 }  }
+  yc_entry_w42_visible = { check_variable = { YAN_col_total > 229 }  }
+  yc_entry_w43_visible = { check_variable = { YAN_col_total > 235 }  }
+  yc_entry_w44_visible = { check_variable = { YAN_col_total > 241 }  }
+  yc_entry_w45_visible = { check_variable = { YAN_col_total > 246 }  }
+  yc_entry_w46_visible = { check_variable = { YAN_col_total > 252 }  }
+  yc_entry_w47_visible = { check_variable = { YAN_col_total > 258 }  }
+  yc_entry_w48_visible = { check_variable = { YAN_col_total > 264 }  }
+  yc_entry_w49_visible = { check_variable = { YAN_col_total > 270 }  }
+  yc_entry_w50_visible = { check_variable = { YAN_col_total > 276 }  }
+  yc_entry_w51_visible = { check_variable = { YAN_col_total > 282 }  }
+  yc_entry_w52_visible = { check_variable = { YAN_col_total > 288 }  }
+  yc_entry_w53_visible = { check_variable = { YAN_col_total > 293 }  }
+  yc_entry_w55_visible = { check_variable = { YAN_col_total > 29 }  }
+  yc_entry_w58_visible = { check_variable = { YAN_col_total > 59 }  }
+  yc_entry_w61_visible = { check_variable = { YAN_col_total > 99 }  }
+  yc_entry_w64_visible = { check_variable = { YAN_col_total > 149 }  }
+  yc_entry_w67_visible = { check_variable = { YAN_col_total > 199 }  }
+  yc_entry_w70_visible = { check_variable = { YAN_col_total > 249 }  }
+  yc_entry_w73_visible = { check_variable = { YAN_col_total > 293 }  }
+  yc_entry_w77_visible = { OR = { has_political_power < 10 check_variable = { yc_left < 1 }  } }
+  yc_entry_one_click_enabled = { NOT = { has_political_power < 10 } check_variable = { yc_left > 0 }  }
+  yc_entry_w114_visible = { check_variable = { yc_recent1 > 0 }  }
+  yc_entry_w115_visible = { check_variable = { yc_recent2 > 0 }  }
+  yc_entry_w116_visible = { check_variable = { yc_recent3 > 0 }  }
 
-		visible = {
-			always = yes
-		}
+}
+ properties = {
+  yc_entry_w114 = { image = "[yc_recent_pic1]" }
+  yc_entry_w115 = { image = "[yc_recent_pic2]" }
+  yc_entry_w116 = { image = "[yc_recent_pic3]" }
 
-		effects = {
-			YAN_Col_Entry_Btn_click = {
-				YAN_Collection_Open = yes
-			}
-			# 决议页直接看总加成：先开面板旗标，再切到总览视图
-			YAN_Col_Entry_Sum_Btn_click = {
-				YAN_Collection_Show_Summary = yes
-			}
-		}
+}
 
-		triggers = {
-			YAN_Col_Entry_Btn_click_enabled = {
-				NOT = { has_country_flag = YAN_col_open }
-			}
-			YAN_Col_Entry_Sum_Btn_click_enabled = {
-				NOT = { has_country_flag = YAN_col_open }
-			}
-			# 十段刻度：每段约 29.4 件，与图鉴主面板顶部的进度条同一口径
-			YAN_Col_Entry_Pip_1_visible = { check_variable = { YAN_col_total > 29 } }
-			YAN_Col_Entry_Pip_2_visible = { check_variable = { YAN_col_total > 58 } }
-			YAN_Col_Entry_Pip_3_visible = { check_variable = { YAN_col_total > 88 } }
-			YAN_Col_Entry_Pip_4_visible = { check_variable = { YAN_col_total > 117 } }
-			YAN_Col_Entry_Pip_5_visible = { check_variable = { YAN_col_total > 146 } }
-			YAN_Col_Entry_Pip_6_visible = { check_variable = { YAN_col_total > 176 } }
-			YAN_Col_Entry_Pip_7_visible = { check_variable = { YAN_col_total > 205 } }
-			YAN_Col_Entry_Pip_8_visible = { check_variable = { YAN_col_total > 235 } }
-			YAN_Col_Entry_Pip_9_visible = { check_variable = { YAN_col_total > 264 } }
-			YAN_Col_Entry_Pip_10_visible = { check_variable = { YAN_col_total > 293 } }
-		}
-	}
+}
+YAN_Collection_GUI = {
+ context_type = player_context
+ window_name = "YAN_Collection_Window"
+ visible = { is_ai = no has_country_flag = YAN_col_open }
+ effects = {
+  yc_book_auto_click = { if = { limit = { NOT = { has_country_flag = yc_ready } } yc_init = yes } if = { limit = { has_country_flag = yc_auto } clr_country_flag = yc_auto } else = { if = { limit = { check_variable = { yc_left > 0 }  } set_country_flag = yc_auto }  }  }
+  yc_book_one_click = { yc_order_1 = yes }
+  yc_book_pref_click = { add_to_variable = { yc_pref = 1 } if = { limit = { check_variable = { yc_pref > 4 }  } set_variable = { yc_pref = 0 }  }  }
+  yc_book_ten_click = { yc_order_10 = yes }
+  yc_book_close_click = { YAN_Collection_Close = yes }
+  yc_book_cat0_click = { set_variable = { yc_cat = 0 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat1_click = { set_variable = { yc_cat = 1 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat2_click = { set_variable = { yc_cat = 2 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat3_click = { set_variable = { yc_cat = 3 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat4_click = { set_variable = { yc_cat = 4 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat5_click = { set_variable = { yc_cat = 5 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat6_click = { set_variable = { yc_cat = 6 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat7_click = { set_variable = { yc_cat = 7 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat8_click = { set_variable = { yc_cat = 8 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_cat9_click = { set_variable = { yc_cat = 9 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_filter0_click = { set_variable = { yc_filter = 0 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_filter1_click = { set_variable = { yc_filter = 1 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_filter2_click = { set_variable = { yc_filter = 2 } set_variable = { yc_page = 1 } yc_rebuild = yes }
+  yc_book_prev_click = { add_to_variable = { yc_page = -1 } yc_show_page = yes }
+  yc_book_next_click = { add_to_variable = { yc_page = 1 } yc_show_page = yes }
+  yc_book_pick1_click = { set_variable = { yc_sel = 1 } set_variable = { YAN_col_index = yc_s1 } set_variable = { YAN_col_cur_tier = yc_t1 }  }
+  yc_book_pick2_click = { set_variable = { yc_sel = 2 } set_variable = { YAN_col_index = yc_s2 } set_variable = { YAN_col_cur_tier = yc_t2 }  }
+  yc_book_pick3_click = { set_variable = { yc_sel = 3 } set_variable = { YAN_col_index = yc_s3 } set_variable = { YAN_col_cur_tier = yc_t3 }  }
+  yc_book_pick4_click = { set_variable = { yc_sel = 4 } set_variable = { YAN_col_index = yc_s4 } set_variable = { YAN_col_cur_tier = yc_t4 }  }
+  yc_book_pick5_click = { set_variable = { yc_sel = 5 } set_variable = { YAN_col_index = yc_s5 } set_variable = { YAN_col_cur_tier = yc_t5 }  }
+  yc_book_pick6_click = { set_variable = { yc_sel = 6 } set_variable = { YAN_col_index = yc_s6 } set_variable = { YAN_col_cur_tier = yc_t6 }  }
+  yc_book_pick7_click = { set_variable = { yc_sel = 7 } set_variable = { YAN_col_index = yc_s7 } set_variable = { YAN_col_cur_tier = yc_t7 }  }
+  yc_book_pick8_click = { set_variable = { yc_sel = 8 } set_variable = { YAN_col_index = yc_s8 } set_variable = { YAN_col_cur_tier = yc_t8 }  }
+  yc_book_pick9_click = { set_variable = { yc_sel = 9 } set_variable = { YAN_col_index = yc_s9 } set_variable = { YAN_col_cur_tier = yc_t9 }  }
+  yc_book_pick10_click = { set_variable = { yc_sel = 10 } set_variable = { YAN_col_index = yc_s10 } set_variable = { YAN_col_cur_tier = yc_t10 }  }
+  yc_book_pick11_click = { set_variable = { yc_sel = 11 } set_variable = { YAN_col_index = yc_s11 } set_variable = { YAN_col_cur_tier = yc_t11 }  }
+  yc_book_pick12_click = { set_variable = { yc_sel = 12 } set_variable = { YAN_col_index = yc_s12 } set_variable = { YAN_col_cur_tier = yc_t12 }  }
+  yc_book_pick13_click = { set_variable = { yc_sel = 13 } set_variable = { YAN_col_index = yc_s13 } set_variable = { YAN_col_cur_tier = yc_t13 }  }
+  yc_book_pick14_click = { set_variable = { yc_sel = 14 } set_variable = { YAN_col_index = yc_s14 } set_variable = { YAN_col_cur_tier = yc_t14 }  }
+  yc_book_pick15_click = { set_variable = { yc_sel = 15 } set_variable = { YAN_col_index = yc_s15 } set_variable = { YAN_col_cur_tier = yc_t15 }  }
+  yc_book_pick16_click = { set_variable = { yc_sel = 16 } set_variable = { YAN_col_index = yc_s16 } set_variable = { YAN_col_cur_tier = yc_t16 }  }
+  yc_book_pick17_click = { set_variable = { yc_sel = 17 } set_variable = { YAN_col_index = yc_s17 } set_variable = { YAN_col_cur_tier = yc_t17 }  }
+  yc_book_pick18_click = { set_variable = { yc_sel = 18 } set_variable = { YAN_col_index = yc_s18 } set_variable = { YAN_col_cur_tier = yc_t18 }  }
+  yc_book_pick19_click = { set_variable = { yc_sel = 19 } set_variable = { YAN_col_index = yc_s19 } set_variable = { YAN_col_cur_tier = yc_t19 }  }
+  yc_book_pick20_click = { set_variable = { yc_sel = 20 } set_variable = { YAN_col_index = yc_s20 } set_variable = { YAN_col_cur_tier = yc_t20 }  }
+  yc_book_pick21_click = { set_variable = { yc_sel = 21 } set_variable = { YAN_col_index = yc_s21 } set_variable = { YAN_col_cur_tier = yc_t21 }  }
+  yc_book_pick22_click = { set_variable = { yc_sel = 22 } set_variable = { YAN_col_index = yc_s22 } set_variable = { YAN_col_cur_tier = yc_t22 }  }
+  yc_book_pick23_click = { set_variable = { yc_sel = 23 } set_variable = { YAN_col_index = yc_s23 } set_variable = { YAN_col_cur_tier = yc_t23 }  }
+  yc_book_pick24_click = { set_variable = { yc_sel = 24 } set_variable = { YAN_col_index = yc_s24 } set_variable = { YAN_col_cur_tier = yc_t24 }  }
+  yc_book_pick25_click = { set_variable = { yc_sel = 25 } set_variable = { YAN_col_index = yc_s25 } set_variable = { YAN_col_cur_tier = yc_t25 }  }
+  yc_book_pick26_click = { set_variable = { yc_sel = 26 } set_variable = { YAN_col_index = yc_s26 } set_variable = { YAN_col_cur_tier = yc_t26 }  }
+  yc_book_pick27_click = { set_variable = { yc_sel = 27 } set_variable = { YAN_col_index = yc_s27 } set_variable = { YAN_col_cur_tier = yc_t27 }  }
+  yc_book_pick28_click = { set_variable = { yc_sel = 28 } set_variable = { YAN_col_index = yc_s28 } set_variable = { YAN_col_cur_tier = yc_t28 }  }
+  yc_book_pick29_click = { set_variable = { yc_sel = 29 } set_variable = { YAN_col_index = yc_s29 } set_variable = { YAN_col_cur_tier = yc_t29 }  }
+  yc_book_pick30_click = { set_variable = { yc_sel = 30 } set_variable = { YAN_col_index = yc_s30 } set_variable = { YAN_col_cur_tier = yc_t30 }  }
 
+}
+ triggers = {
+  yc_book_w2_visible = { check_variable = { YAN_col_total > 5 }  }
+  yc_book_w3_visible = { check_variable = { YAN_col_total > 11 }  }
+  yc_book_w4_visible = { check_variable = { YAN_col_total > 17 }  }
+  yc_book_w5_visible = { check_variable = { YAN_col_total > 23 }  }
+  yc_book_w6_visible = { check_variable = { YAN_col_total > 29 }  }
+  yc_book_w7_visible = { check_variable = { YAN_col_total > 35 }  }
+  yc_book_w8_visible = { check_variable = { YAN_col_total > 41 }  }
+  yc_book_w9_visible = { check_variable = { YAN_col_total > 47 }  }
+  yc_book_w10_visible = { check_variable = { YAN_col_total > 52 }  }
+  yc_book_w11_visible = { check_variable = { YAN_col_total > 58 }  }
+  yc_book_w12_visible = { check_variable = { YAN_col_total > 64 }  }
+  yc_book_w13_visible = { check_variable = { YAN_col_total > 70 }  }
+  yc_book_w14_visible = { check_variable = { YAN_col_total > 76 }  }
+  yc_book_w15_visible = { check_variable = { YAN_col_total > 82 }  }
+  yc_book_w16_visible = { check_variable = { YAN_col_total > 88 }  }
+  yc_book_w17_visible = { check_variable = { YAN_col_total > 94 }  }
+  yc_book_w18_visible = { check_variable = { YAN_col_total > 99 }  }
+  yc_book_w19_visible = { check_variable = { YAN_col_total > 105 }  }
+  yc_book_w20_visible = { check_variable = { YAN_col_total > 111 }  }
+  yc_book_w21_visible = { check_variable = { YAN_col_total > 117 }  }
+  yc_book_w22_visible = { check_variable = { YAN_col_total > 123 }  }
+  yc_book_w23_visible = { check_variable = { YAN_col_total > 129 }  }
+  yc_book_w24_visible = { check_variable = { YAN_col_total > 135 }  }
+  yc_book_w25_visible = { check_variable = { YAN_col_total > 141 }  }
+  yc_book_w26_visible = { check_variable = { YAN_col_total > 146 }  }
+  yc_book_w27_visible = { check_variable = { YAN_col_total > 152 }  }
+  yc_book_w28_visible = { check_variable = { YAN_col_total > 158 }  }
+  yc_book_w29_visible = { check_variable = { YAN_col_total > 164 }  }
+  yc_book_w30_visible = { check_variable = { YAN_col_total > 170 }  }
+  yc_book_w31_visible = { check_variable = { YAN_col_total > 176 }  }
+  yc_book_w32_visible = { check_variable = { YAN_col_total > 182 }  }
+  yc_book_w33_visible = { check_variable = { YAN_col_total > 188 }  }
+  yc_book_w34_visible = { check_variable = { YAN_col_total > 194 }  }
+  yc_book_w35_visible = { check_variable = { YAN_col_total > 199 }  }
+  yc_book_w36_visible = { check_variable = { YAN_col_total > 205 }  }
+  yc_book_w37_visible = { check_variable = { YAN_col_total > 211 }  }
+  yc_book_w38_visible = { check_variable = { YAN_col_total > 217 }  }
+  yc_book_w39_visible = { check_variable = { YAN_col_total > 223 }  }
+  yc_book_w40_visible = { check_variable = { YAN_col_total > 229 }  }
+  yc_book_w41_visible = { check_variable = { YAN_col_total > 235 }  }
+  yc_book_w42_visible = { check_variable = { YAN_col_total > 241 }  }
+  yc_book_w43_visible = { check_variable = { YAN_col_total > 246 }  }
+  yc_book_w44_visible = { check_variable = { YAN_col_total > 252 }  }
+  yc_book_w45_visible = { check_variable = { YAN_col_total > 258 }  }
+  yc_book_w46_visible = { check_variable = { YAN_col_total > 264 }  }
+  yc_book_w47_visible = { check_variable = { YAN_col_total > 270 }  }
+  yc_book_w48_visible = { check_variable = { YAN_col_total > 276 }  }
+  yc_book_w49_visible = { check_variable = { YAN_col_total > 282 }  }
+  yc_book_w50_visible = { check_variable = { YAN_col_total > 288 }  }
+  yc_book_w51_visible = { check_variable = { YAN_col_total > 293 }  }
+  yc_book_w53_visible = { check_variable = { YAN_col_total > 29 }  }
+  yc_book_w57_visible = { check_variable = { YAN_col_total > 59 }  }
+  yc_book_w61_visible = { check_variable = { YAN_col_total > 99 }  }
+  yc_book_w65_visible = { check_variable = { YAN_col_total > 149 }  }
+  yc_book_w69_visible = { check_variable = { YAN_col_total > 199 }  }
+  yc_book_w73_visible = { check_variable = { YAN_col_total > 249 }  }
+  yc_book_w77_visible = { check_variable = { YAN_col_total > 293 }  }
+  yc_book_w82_visible = { OR = { has_political_power < 10 check_variable = { yc_left < 1 }  } }
+  yc_book_one_click_enabled = { NOT = { has_political_power < 10 } check_variable = { yc_left > 0 }  }
+  yc_book_w90_visible = { check_variable = { yc_recent1 > 0 }  }
+  yc_book_w91_visible = { check_variable = { yc_recent2 > 0 }  }
+  yc_book_w92_visible = { check_variable = { yc_recent3 > 0 }  }
+  yc_book_w94_visible = { OR = { has_political_power < 90 check_variable = { yc_left < 10 }  } }
+  yc_book_ten_click_enabled = { NOT = { has_political_power < 90 } check_variable = { yc_left > 9 }  }
+  yc_book_w97_visible = { check_variable = { yc_cat = 0 compare = equals }  }
+  yc_book_w100_visible = { check_variable = { yc_cat = 1 compare = equals }  }
+  yc_book_w103_visible = { check_variable = { yc_cat = 2 compare = equals }  }
+  yc_book_w106_visible = { check_variable = { yc_cat = 3 compare = equals }  }
+  yc_book_w109_visible = { check_variable = { yc_cat = 4 compare = equals }  }
+  yc_book_w112_visible = { check_variable = { yc_cat = 5 compare = equals }  }
+  yc_book_w115_visible = { check_variable = { yc_cat = 6 compare = equals }  }
+  yc_book_w118_visible = { check_variable = { yc_cat = 7 compare = equals }  }
+  yc_book_w121_visible = { check_variable = { yc_cat = 8 compare = equals }  }
+  yc_book_w124_visible = { check_variable = { yc_cat = 9 compare = equals }  }
+  yc_book_w127_visible = { check_variable = { yc_filter = 0 compare = equals }  }
+  yc_book_w129_visible = { check_variable = { yc_filter = 1 compare = equals }  }
+  yc_book_w131_visible = { check_variable = { yc_filter = 2 compare = equals }  }
+  yc_book_prev_click_enabled = { check_variable = { yc_page > 0 } check_variable = { yc_page > 1 }  }
+  yc_book_next_click_enabled = { check_variable = { yc_page < yc_pages }  }
+  yc_book_w137_visible = { check_variable = { yc_s1 > 0 }  }
+  yc_book_w138_visible = { check_variable = { yc_s1 > 0 }  }
+  yc_book_w139_visible = { check_variable = { yc_s1 > 0 } OR = { check_variable = { yc_s1 = yc_newid1 compare = equals } check_variable = { yc_s1 = yc_newid2 compare = equals } check_variable = { yc_s1 = yc_newid3 compare = equals } check_variable = { yc_s1 = yc_newid4 compare = equals } check_variable = { yc_s1 = yc_newid5 compare = equals } check_variable = { yc_s1 = yc_newid6 compare = equals } check_variable = { yc_s1 = yc_newid7 compare = equals } check_variable = { yc_s1 = yc_newid8 compare = equals } check_variable = { yc_s1 = yc_newid9 compare = equals } check_variable = { yc_s1 = yc_newid10 compare = equals } } }
+  yc_book_w140_visible = { check_variable = { yc_s1 > 0 } check_variable = { yc_sel = 1 compare = equals }  }
+  yc_book_w141_visible = { check_variable = { yc_s1 > 0 }  }
+  yc_book_pick1_visible = { check_variable = { yc_s1 > 0 }  }
+  yc_book_pick1_click_enabled = { check_variable = { yc_s1 > 0 }  }
+  yc_book_w143_visible = { check_variable = { yc_s2 > 0 }  }
+  yc_book_w144_visible = { check_variable = { yc_s2 > 0 }  }
+  yc_book_w145_visible = { check_variable = { yc_s2 > 0 } OR = { check_variable = { yc_s2 = yc_newid1 compare = equals } check_variable = { yc_s2 = yc_newid2 compare = equals } check_variable = { yc_s2 = yc_newid3 compare = equals } check_variable = { yc_s2 = yc_newid4 compare = equals } check_variable = { yc_s2 = yc_newid5 compare = equals } check_variable = { yc_s2 = yc_newid6 compare = equals } check_variable = { yc_s2 = yc_newid7 compare = equals } check_variable = { yc_s2 = yc_newid8 compare = equals } check_variable = { yc_s2 = yc_newid9 compare = equals } check_variable = { yc_s2 = yc_newid10 compare = equals } } }
+  yc_book_w146_visible = { check_variable = { yc_s2 > 0 } check_variable = { yc_sel = 2 compare = equals }  }
+  yc_book_w147_visible = { check_variable = { yc_s2 > 0 }  }
+  yc_book_pick2_visible = { check_variable = { yc_s2 > 0 }  }
+  yc_book_pick2_click_enabled = { check_variable = { yc_s2 > 0 }  }
+  yc_book_w149_visible = { check_variable = { yc_s3 > 0 }  }
+  yc_book_w150_visible = { check_variable = { yc_s3 > 0 }  }
+  yc_book_w151_visible = { check_variable = { yc_s3 > 0 } OR = { check_variable = { yc_s3 = yc_newid1 compare = equals } check_variable = { yc_s3 = yc_newid2 compare = equals } check_variable = { yc_s3 = yc_newid3 compare = equals } check_variable = { yc_s3 = yc_newid4 compare = equals } check_variable = { yc_s3 = yc_newid5 compare = equals } check_variable = { yc_s3 = yc_newid6 compare = equals } check_variable = { yc_s3 = yc_newid7 compare = equals } check_variable = { yc_s3 = yc_newid8 compare = equals } check_variable = { yc_s3 = yc_newid9 compare = equals } check_variable = { yc_s3 = yc_newid10 compare = equals } } }
+  yc_book_w152_visible = { check_variable = { yc_s3 > 0 } check_variable = { yc_sel = 3 compare = equals }  }
+  yc_book_w153_visible = { check_variable = { yc_s3 > 0 }  }
+  yc_book_pick3_visible = { check_variable = { yc_s3 > 0 }  }
+  yc_book_pick3_click_enabled = { check_variable = { yc_s3 > 0 }  }
+  yc_book_w155_visible = { check_variable = { yc_s4 > 0 }  }
+  yc_book_w156_visible = { check_variable = { yc_s4 > 0 }  }
+  yc_book_w157_visible = { check_variable = { yc_s4 > 0 } OR = { check_variable = { yc_s4 = yc_newid1 compare = equals } check_variable = { yc_s4 = yc_newid2 compare = equals } check_variable = { yc_s4 = yc_newid3 compare = equals } check_variable = { yc_s4 = yc_newid4 compare = equals } check_variable = { yc_s4 = yc_newid5 compare = equals } check_variable = { yc_s4 = yc_newid6 compare = equals } check_variable = { yc_s4 = yc_newid7 compare = equals } check_variable = { yc_s4 = yc_newid8 compare = equals } check_variable = { yc_s4 = yc_newid9 compare = equals } check_variable = { yc_s4 = yc_newid10 compare = equals } } }
+  yc_book_w158_visible = { check_variable = { yc_s4 > 0 } check_variable = { yc_sel = 4 compare = equals }  }
+  yc_book_w159_visible = { check_variable = { yc_s4 > 0 }  }
+  yc_book_pick4_visible = { check_variable = { yc_s4 > 0 }  }
+  yc_book_pick4_click_enabled = { check_variable = { yc_s4 > 0 }  }
+  yc_book_w161_visible = { check_variable = { yc_s5 > 0 }  }
+  yc_book_w162_visible = { check_variable = { yc_s5 > 0 }  }
+  yc_book_w163_visible = { check_variable = { yc_s5 > 0 } OR = { check_variable = { yc_s5 = yc_newid1 compare = equals } check_variable = { yc_s5 = yc_newid2 compare = equals } check_variable = { yc_s5 = yc_newid3 compare = equals } check_variable = { yc_s5 = yc_newid4 compare = equals } check_variable = { yc_s5 = yc_newid5 compare = equals } check_variable = { yc_s5 = yc_newid6 compare = equals } check_variable = { yc_s5 = yc_newid7 compare = equals } check_variable = { yc_s5 = yc_newid8 compare = equals } check_variable = { yc_s5 = yc_newid9 compare = equals } check_variable = { yc_s5 = yc_newid10 compare = equals } } }
+  yc_book_w164_visible = { check_variable = { yc_s5 > 0 } check_variable = { yc_sel = 5 compare = equals }  }
+  yc_book_w165_visible = { check_variable = { yc_s5 > 0 }  }
+  yc_book_pick5_visible = { check_variable = { yc_s5 > 0 }  }
+  yc_book_pick5_click_enabled = { check_variable = { yc_s5 > 0 }  }
+  yc_book_w167_visible = { check_variable = { yc_s6 > 0 }  }
+  yc_book_w168_visible = { check_variable = { yc_s6 > 0 }  }
+  yc_book_w169_visible = { check_variable = { yc_s6 > 0 } OR = { check_variable = { yc_s6 = yc_newid1 compare = equals } check_variable = { yc_s6 = yc_newid2 compare = equals } check_variable = { yc_s6 = yc_newid3 compare = equals } check_variable = { yc_s6 = yc_newid4 compare = equals } check_variable = { yc_s6 = yc_newid5 compare = equals } check_variable = { yc_s6 = yc_newid6 compare = equals } check_variable = { yc_s6 = yc_newid7 compare = equals } check_variable = { yc_s6 = yc_newid8 compare = equals } check_variable = { yc_s6 = yc_newid9 compare = equals } check_variable = { yc_s6 = yc_newid10 compare = equals } } }
+  yc_book_w170_visible = { check_variable = { yc_s6 > 0 } check_variable = { yc_sel = 6 compare = equals }  }
+  yc_book_w171_visible = { check_variable = { yc_s6 > 0 }  }
+  yc_book_pick6_visible = { check_variable = { yc_s6 > 0 }  }
+  yc_book_pick6_click_enabled = { check_variable = { yc_s6 > 0 }  }
+  yc_book_w173_visible = { check_variable = { yc_s7 > 0 }  }
+  yc_book_w174_visible = { check_variable = { yc_s7 > 0 }  }
+  yc_book_w175_visible = { check_variable = { yc_s7 > 0 } OR = { check_variable = { yc_s7 = yc_newid1 compare = equals } check_variable = { yc_s7 = yc_newid2 compare = equals } check_variable = { yc_s7 = yc_newid3 compare = equals } check_variable = { yc_s7 = yc_newid4 compare = equals } check_variable = { yc_s7 = yc_newid5 compare = equals } check_variable = { yc_s7 = yc_newid6 compare = equals } check_variable = { yc_s7 = yc_newid7 compare = equals } check_variable = { yc_s7 = yc_newid8 compare = equals } check_variable = { yc_s7 = yc_newid9 compare = equals } check_variable = { yc_s7 = yc_newid10 compare = equals } } }
+  yc_book_w176_visible = { check_variable = { yc_s7 > 0 } check_variable = { yc_sel = 7 compare = equals }  }
+  yc_book_w177_visible = { check_variable = { yc_s7 > 0 }  }
+  yc_book_pick7_visible = { check_variable = { yc_s7 > 0 }  }
+  yc_book_pick7_click_enabled = { check_variable = { yc_s7 > 0 }  }
+  yc_book_w179_visible = { check_variable = { yc_s8 > 0 }  }
+  yc_book_w180_visible = { check_variable = { yc_s8 > 0 }  }
+  yc_book_w181_visible = { check_variable = { yc_s8 > 0 } OR = { check_variable = { yc_s8 = yc_newid1 compare = equals } check_variable = { yc_s8 = yc_newid2 compare = equals } check_variable = { yc_s8 = yc_newid3 compare = equals } check_variable = { yc_s8 = yc_newid4 compare = equals } check_variable = { yc_s8 = yc_newid5 compare = equals } check_variable = { yc_s8 = yc_newid6 compare = equals } check_variable = { yc_s8 = yc_newid7 compare = equals } check_variable = { yc_s8 = yc_newid8 compare = equals } check_variable = { yc_s8 = yc_newid9 compare = equals } check_variable = { yc_s8 = yc_newid10 compare = equals } } }
+  yc_book_w182_visible = { check_variable = { yc_s8 > 0 } check_variable = { yc_sel = 8 compare = equals }  }
+  yc_book_w183_visible = { check_variable = { yc_s8 > 0 }  }
+  yc_book_pick8_visible = { check_variable = { yc_s8 > 0 }  }
+  yc_book_pick8_click_enabled = { check_variable = { yc_s8 > 0 }  }
+  yc_book_w185_visible = { check_variable = { yc_s9 > 0 }  }
+  yc_book_w186_visible = { check_variable = { yc_s9 > 0 }  }
+  yc_book_w187_visible = { check_variable = { yc_s9 > 0 } OR = { check_variable = { yc_s9 = yc_newid1 compare = equals } check_variable = { yc_s9 = yc_newid2 compare = equals } check_variable = { yc_s9 = yc_newid3 compare = equals } check_variable = { yc_s9 = yc_newid4 compare = equals } check_variable = { yc_s9 = yc_newid5 compare = equals } check_variable = { yc_s9 = yc_newid6 compare = equals } check_variable = { yc_s9 = yc_newid7 compare = equals } check_variable = { yc_s9 = yc_newid8 compare = equals } check_variable = { yc_s9 = yc_newid9 compare = equals } check_variable = { yc_s9 = yc_newid10 compare = equals } } }
+  yc_book_w188_visible = { check_variable = { yc_s9 > 0 } check_variable = { yc_sel = 9 compare = equals }  }
+  yc_book_w189_visible = { check_variable = { yc_s9 > 0 }  }
+  yc_book_pick9_visible = { check_variable = { yc_s9 > 0 }  }
+  yc_book_pick9_click_enabled = { check_variable = { yc_s9 > 0 }  }
+  yc_book_w191_visible = { check_variable = { yc_s10 > 0 }  }
+  yc_book_w192_visible = { check_variable = { yc_s10 > 0 }  }
+  yc_book_w193_visible = { check_variable = { yc_s10 > 0 } OR = { check_variable = { yc_s10 = yc_newid1 compare = equals } check_variable = { yc_s10 = yc_newid2 compare = equals } check_variable = { yc_s10 = yc_newid3 compare = equals } check_variable = { yc_s10 = yc_newid4 compare = equals } check_variable = { yc_s10 = yc_newid5 compare = equals } check_variable = { yc_s10 = yc_newid6 compare = equals } check_variable = { yc_s10 = yc_newid7 compare = equals } check_variable = { yc_s10 = yc_newid8 compare = equals } check_variable = { yc_s10 = yc_newid9 compare = equals } check_variable = { yc_s10 = yc_newid10 compare = equals } } }
+  yc_book_w194_visible = { check_variable = { yc_s10 > 0 } check_variable = { yc_sel = 10 compare = equals }  }
+  yc_book_w195_visible = { check_variable = { yc_s10 > 0 }  }
+  yc_book_pick10_visible = { check_variable = { yc_s10 > 0 }  }
+  yc_book_pick10_click_enabled = { check_variable = { yc_s10 > 0 }  }
+  yc_book_w197_visible = { check_variable = { yc_s11 > 0 }  }
+  yc_book_w198_visible = { check_variable = { yc_s11 > 0 }  }
+  yc_book_w199_visible = { check_variable = { yc_s11 > 0 } OR = { check_variable = { yc_s11 = yc_newid1 compare = equals } check_variable = { yc_s11 = yc_newid2 compare = equals } check_variable = { yc_s11 = yc_newid3 compare = equals } check_variable = { yc_s11 = yc_newid4 compare = equals } check_variable = { yc_s11 = yc_newid5 compare = equals } check_variable = { yc_s11 = yc_newid6 compare = equals } check_variable = { yc_s11 = yc_newid7 compare = equals } check_variable = { yc_s11 = yc_newid8 compare = equals } check_variable = { yc_s11 = yc_newid9 compare = equals } check_variable = { yc_s11 = yc_newid10 compare = equals } } }
+  yc_book_w200_visible = { check_variable = { yc_s11 > 0 } check_variable = { yc_sel = 11 compare = equals }  }
+  yc_book_w201_visible = { check_variable = { yc_s11 > 0 }  }
+  yc_book_pick11_visible = { check_variable = { yc_s11 > 0 }  }
+  yc_book_pick11_click_enabled = { check_variable = { yc_s11 > 0 }  }
+  yc_book_w203_visible = { check_variable = { yc_s12 > 0 }  }
+  yc_book_w204_visible = { check_variable = { yc_s12 > 0 }  }
+  yc_book_w205_visible = { check_variable = { yc_s12 > 0 } OR = { check_variable = { yc_s12 = yc_newid1 compare = equals } check_variable = { yc_s12 = yc_newid2 compare = equals } check_variable = { yc_s12 = yc_newid3 compare = equals } check_variable = { yc_s12 = yc_newid4 compare = equals } check_variable = { yc_s12 = yc_newid5 compare = equals } check_variable = { yc_s12 = yc_newid6 compare = equals } check_variable = { yc_s12 = yc_newid7 compare = equals } check_variable = { yc_s12 = yc_newid8 compare = equals } check_variable = { yc_s12 = yc_newid9 compare = equals } check_variable = { yc_s12 = yc_newid10 compare = equals } } }
+  yc_book_w206_visible = { check_variable = { yc_s12 > 0 } check_variable = { yc_sel = 12 compare = equals }  }
+  yc_book_w207_visible = { check_variable = { yc_s12 > 0 }  }
+  yc_book_pick12_visible = { check_variable = { yc_s12 > 0 }  }
+  yc_book_pick12_click_enabled = { check_variable = { yc_s12 > 0 }  }
+  yc_book_w209_visible = { check_variable = { yc_s13 > 0 }  }
+  yc_book_w210_visible = { check_variable = { yc_s13 > 0 }  }
+  yc_book_w211_visible = { check_variable = { yc_s13 > 0 } OR = { check_variable = { yc_s13 = yc_newid1 compare = equals } check_variable = { yc_s13 = yc_newid2 compare = equals } check_variable = { yc_s13 = yc_newid3 compare = equals } check_variable = { yc_s13 = yc_newid4 compare = equals } check_variable = { yc_s13 = yc_newid5 compare = equals } check_variable = { yc_s13 = yc_newid6 compare = equals } check_variable = { yc_s13 = yc_newid7 compare = equals } check_variable = { yc_s13 = yc_newid8 compare = equals } check_variable = { yc_s13 = yc_newid9 compare = equals } check_variable = { yc_s13 = yc_newid10 compare = equals } } }
+  yc_book_w212_visible = { check_variable = { yc_s13 > 0 } check_variable = { yc_sel = 13 compare = equals }  }
+  yc_book_w213_visible = { check_variable = { yc_s13 > 0 }  }
+  yc_book_pick13_visible = { check_variable = { yc_s13 > 0 }  }
+  yc_book_pick13_click_enabled = { check_variable = { yc_s13 > 0 }  }
+  yc_book_w215_visible = { check_variable = { yc_s14 > 0 }  }
+  yc_book_w216_visible = { check_variable = { yc_s14 > 0 }  }
+  yc_book_w217_visible = { check_variable = { yc_s14 > 0 } OR = { check_variable = { yc_s14 = yc_newid1 compare = equals } check_variable = { yc_s14 = yc_newid2 compare = equals } check_variable = { yc_s14 = yc_newid3 compare = equals } check_variable = { yc_s14 = yc_newid4 compare = equals } check_variable = { yc_s14 = yc_newid5 compare = equals } check_variable = { yc_s14 = yc_newid6 compare = equals } check_variable = { yc_s14 = yc_newid7 compare = equals } check_variable = { yc_s14 = yc_newid8 compare = equals } check_variable = { yc_s14 = yc_newid9 compare = equals } check_variable = { yc_s14 = yc_newid10 compare = equals } } }
+  yc_book_w218_visible = { check_variable = { yc_s14 > 0 } check_variable = { yc_sel = 14 compare = equals }  }
+  yc_book_w219_visible = { check_variable = { yc_s14 > 0 }  }
+  yc_book_pick14_visible = { check_variable = { yc_s14 > 0 }  }
+  yc_book_pick14_click_enabled = { check_variable = { yc_s14 > 0 }  }
+  yc_book_w221_visible = { check_variable = { yc_s15 > 0 }  }
+  yc_book_w222_visible = { check_variable = { yc_s15 > 0 }  }
+  yc_book_w223_visible = { check_variable = { yc_s15 > 0 } OR = { check_variable = { yc_s15 = yc_newid1 compare = equals } check_variable = { yc_s15 = yc_newid2 compare = equals } check_variable = { yc_s15 = yc_newid3 compare = equals } check_variable = { yc_s15 = yc_newid4 compare = equals } check_variable = { yc_s15 = yc_newid5 compare = equals } check_variable = { yc_s15 = yc_newid6 compare = equals } check_variable = { yc_s15 = yc_newid7 compare = equals } check_variable = { yc_s15 = yc_newid8 compare = equals } check_variable = { yc_s15 = yc_newid9 compare = equals } check_variable = { yc_s15 = yc_newid10 compare = equals } } }
+  yc_book_w224_visible = { check_variable = { yc_s15 > 0 } check_variable = { yc_sel = 15 compare = equals }  }
+  yc_book_w225_visible = { check_variable = { yc_s15 > 0 }  }
+  yc_book_pick15_visible = { check_variable = { yc_s15 > 0 }  }
+  yc_book_pick15_click_enabled = { check_variable = { yc_s15 > 0 }  }
+  yc_book_w227_visible = { check_variable = { yc_s16 > 0 }  }
+  yc_book_w228_visible = { check_variable = { yc_s16 > 0 }  }
+  yc_book_w229_visible = { check_variable = { yc_s16 > 0 } OR = { check_variable = { yc_s16 = yc_newid1 compare = equals } check_variable = { yc_s16 = yc_newid2 compare = equals } check_variable = { yc_s16 = yc_newid3 compare = equals } check_variable = { yc_s16 = yc_newid4 compare = equals } check_variable = { yc_s16 = yc_newid5 compare = equals } check_variable = { yc_s16 = yc_newid6 compare = equals } check_variable = { yc_s16 = yc_newid7 compare = equals } check_variable = { yc_s16 = yc_newid8 compare = equals } check_variable = { yc_s16 = yc_newid9 compare = equals } check_variable = { yc_s16 = yc_newid10 compare = equals } } }
+  yc_book_w230_visible = { check_variable = { yc_s16 > 0 } check_variable = { yc_sel = 16 compare = equals }  }
+  yc_book_w231_visible = { check_variable = { yc_s16 > 0 }  }
+  yc_book_pick16_visible = { check_variable = { yc_s16 > 0 }  }
+  yc_book_pick16_click_enabled = { check_variable = { yc_s16 > 0 }  }
+  yc_book_w233_visible = { check_variable = { yc_s17 > 0 }  }
+  yc_book_w234_visible = { check_variable = { yc_s17 > 0 }  }
+  yc_book_w235_visible = { check_variable = { yc_s17 > 0 } OR = { check_variable = { yc_s17 = yc_newid1 compare = equals } check_variable = { yc_s17 = yc_newid2 compare = equals } check_variable = { yc_s17 = yc_newid3 compare = equals } check_variable = { yc_s17 = yc_newid4 compare = equals } check_variable = { yc_s17 = yc_newid5 compare = equals } check_variable = { yc_s17 = yc_newid6 compare = equals } check_variable = { yc_s17 = yc_newid7 compare = equals } check_variable = { yc_s17 = yc_newid8 compare = equals } check_variable = { yc_s17 = yc_newid9 compare = equals } check_variable = { yc_s17 = yc_newid10 compare = equals } } }
+  yc_book_w236_visible = { check_variable = { yc_s17 > 0 } check_variable = { yc_sel = 17 compare = equals }  }
+  yc_book_w237_visible = { check_variable = { yc_s17 > 0 }  }
+  yc_book_pick17_visible = { check_variable = { yc_s17 > 0 }  }
+  yc_book_pick17_click_enabled = { check_variable = { yc_s17 > 0 }  }
+  yc_book_w239_visible = { check_variable = { yc_s18 > 0 }  }
+  yc_book_w240_visible = { check_variable = { yc_s18 > 0 }  }
+  yc_book_w241_visible = { check_variable = { yc_s18 > 0 } OR = { check_variable = { yc_s18 = yc_newid1 compare = equals } check_variable = { yc_s18 = yc_newid2 compare = equals } check_variable = { yc_s18 = yc_newid3 compare = equals } check_variable = { yc_s18 = yc_newid4 compare = equals } check_variable = { yc_s18 = yc_newid5 compare = equals } check_variable = { yc_s18 = yc_newid6 compare = equals } check_variable = { yc_s18 = yc_newid7 compare = equals } check_variable = { yc_s18 = yc_newid8 compare = equals } check_variable = { yc_s18 = yc_newid9 compare = equals } check_variable = { yc_s18 = yc_newid10 compare = equals } } }
+  yc_book_w242_visible = { check_variable = { yc_s18 > 0 } check_variable = { yc_sel = 18 compare = equals }  }
+  yc_book_w243_visible = { check_variable = { yc_s18 > 0 }  }
+  yc_book_pick18_visible = { check_variable = { yc_s18 > 0 }  }
+  yc_book_pick18_click_enabled = { check_variable = { yc_s18 > 0 }  }
+  yc_book_w245_visible = { check_variable = { yc_s19 > 0 }  }
+  yc_book_w246_visible = { check_variable = { yc_s19 > 0 }  }
+  yc_book_w247_visible = { check_variable = { yc_s19 > 0 } OR = { check_variable = { yc_s19 = yc_newid1 compare = equals } check_variable = { yc_s19 = yc_newid2 compare = equals } check_variable = { yc_s19 = yc_newid3 compare = equals } check_variable = { yc_s19 = yc_newid4 compare = equals } check_variable = { yc_s19 = yc_newid5 compare = equals } check_variable = { yc_s19 = yc_newid6 compare = equals } check_variable = { yc_s19 = yc_newid7 compare = equals } check_variable = { yc_s19 = yc_newid8 compare = equals } check_variable = { yc_s19 = yc_newid9 compare = equals } check_variable = { yc_s19 = yc_newid10 compare = equals } } }
+  yc_book_w248_visible = { check_variable = { yc_s19 > 0 } check_variable = { yc_sel = 19 compare = equals }  }
+  yc_book_w249_visible = { check_variable = { yc_s19 > 0 }  }
+  yc_book_pick19_visible = { check_variable = { yc_s19 > 0 }  }
+  yc_book_pick19_click_enabled = { check_variable = { yc_s19 > 0 }  }
+  yc_book_w251_visible = { check_variable = { yc_s20 > 0 }  }
+  yc_book_w252_visible = { check_variable = { yc_s20 > 0 }  }
+  yc_book_w253_visible = { check_variable = { yc_s20 > 0 } OR = { check_variable = { yc_s20 = yc_newid1 compare = equals } check_variable = { yc_s20 = yc_newid2 compare = equals } check_variable = { yc_s20 = yc_newid3 compare = equals } check_variable = { yc_s20 = yc_newid4 compare = equals } check_variable = { yc_s20 = yc_newid5 compare = equals } check_variable = { yc_s20 = yc_newid6 compare = equals } check_variable = { yc_s20 = yc_newid7 compare = equals } check_variable = { yc_s20 = yc_newid8 compare = equals } check_variable = { yc_s20 = yc_newid9 compare = equals } check_variable = { yc_s20 = yc_newid10 compare = equals } } }
+  yc_book_w254_visible = { check_variable = { yc_s20 > 0 } check_variable = { yc_sel = 20 compare = equals }  }
+  yc_book_w255_visible = { check_variable = { yc_s20 > 0 }  }
+  yc_book_pick20_visible = { check_variable = { yc_s20 > 0 }  }
+  yc_book_pick20_click_enabled = { check_variable = { yc_s20 > 0 }  }
+  yc_book_w257_visible = { check_variable = { yc_s21 > 0 }  }
+  yc_book_w258_visible = { check_variable = { yc_s21 > 0 }  }
+  yc_book_w259_visible = { check_variable = { yc_s21 > 0 } OR = { check_variable = { yc_s21 = yc_newid1 compare = equals } check_variable = { yc_s21 = yc_newid2 compare = equals } check_variable = { yc_s21 = yc_newid3 compare = equals } check_variable = { yc_s21 = yc_newid4 compare = equals } check_variable = { yc_s21 = yc_newid5 compare = equals } check_variable = { yc_s21 = yc_newid6 compare = equals } check_variable = { yc_s21 = yc_newid7 compare = equals } check_variable = { yc_s21 = yc_newid8 compare = equals } check_variable = { yc_s21 = yc_newid9 compare = equals } check_variable = { yc_s21 = yc_newid10 compare = equals } } }
+  yc_book_w260_visible = { check_variable = { yc_s21 > 0 } check_variable = { yc_sel = 21 compare = equals }  }
+  yc_book_w261_visible = { check_variable = { yc_s21 > 0 }  }
+  yc_book_pick21_visible = { check_variable = { yc_s21 > 0 }  }
+  yc_book_pick21_click_enabled = { check_variable = { yc_s21 > 0 }  }
+  yc_book_w263_visible = { check_variable = { yc_s22 > 0 }  }
+  yc_book_w264_visible = { check_variable = { yc_s22 > 0 }  }
+  yc_book_w265_visible = { check_variable = { yc_s22 > 0 } OR = { check_variable = { yc_s22 = yc_newid1 compare = equals } check_variable = { yc_s22 = yc_newid2 compare = equals } check_variable = { yc_s22 = yc_newid3 compare = equals } check_variable = { yc_s22 = yc_newid4 compare = equals } check_variable = { yc_s22 = yc_newid5 compare = equals } check_variable = { yc_s22 = yc_newid6 compare = equals } check_variable = { yc_s22 = yc_newid7 compare = equals } check_variable = { yc_s22 = yc_newid8 compare = equals } check_variable = { yc_s22 = yc_newid9 compare = equals } check_variable = { yc_s22 = yc_newid10 compare = equals } } }
+  yc_book_w266_visible = { check_variable = { yc_s22 > 0 } check_variable = { yc_sel = 22 compare = equals }  }
+  yc_book_w267_visible = { check_variable = { yc_s22 > 0 }  }
+  yc_book_pick22_visible = { check_variable = { yc_s22 > 0 }  }
+  yc_book_pick22_click_enabled = { check_variable = { yc_s22 > 0 }  }
+  yc_book_w269_visible = { check_variable = { yc_s23 > 0 }  }
+  yc_book_w270_visible = { check_variable = { yc_s23 > 0 }  }
+  yc_book_w271_visible = { check_variable = { yc_s23 > 0 } OR = { check_variable = { yc_s23 = yc_newid1 compare = equals } check_variable = { yc_s23 = yc_newid2 compare = equals } check_variable = { yc_s23 = yc_newid3 compare = equals } check_variable = { yc_s23 = yc_newid4 compare = equals } check_variable = { yc_s23 = yc_newid5 compare = equals } check_variable = { yc_s23 = yc_newid6 compare = equals } check_variable = { yc_s23 = yc_newid7 compare = equals } check_variable = { yc_s23 = yc_newid8 compare = equals } check_variable = { yc_s23 = yc_newid9 compare = equals } check_variable = { yc_s23 = yc_newid10 compare = equals } } }
+  yc_book_w272_visible = { check_variable = { yc_s23 > 0 } check_variable = { yc_sel = 23 compare = equals }  }
+  yc_book_w273_visible = { check_variable = { yc_s23 > 0 }  }
+  yc_book_pick23_visible = { check_variable = { yc_s23 > 0 }  }
+  yc_book_pick23_click_enabled = { check_variable = { yc_s23 > 0 }  }
+  yc_book_w275_visible = { check_variable = { yc_s24 > 0 }  }
+  yc_book_w276_visible = { check_variable = { yc_s24 > 0 }  }
+  yc_book_w277_visible = { check_variable = { yc_s24 > 0 } OR = { check_variable = { yc_s24 = yc_newid1 compare = equals } check_variable = { yc_s24 = yc_newid2 compare = equals } check_variable = { yc_s24 = yc_newid3 compare = equals } check_variable = { yc_s24 = yc_newid4 compare = equals } check_variable = { yc_s24 = yc_newid5 compare = equals } check_variable = { yc_s24 = yc_newid6 compare = equals } check_variable = { yc_s24 = yc_newid7 compare = equals } check_variable = { yc_s24 = yc_newid8 compare = equals } check_variable = { yc_s24 = yc_newid9 compare = equals } check_variable = { yc_s24 = yc_newid10 compare = equals } } }
+  yc_book_w278_visible = { check_variable = { yc_s24 > 0 } check_variable = { yc_sel = 24 compare = equals }  }
+  yc_book_w279_visible = { check_variable = { yc_s24 > 0 }  }
+  yc_book_pick24_visible = { check_variable = { yc_s24 > 0 }  }
+  yc_book_pick24_click_enabled = { check_variable = { yc_s24 > 0 }  }
+  yc_book_w281_visible = { check_variable = { yc_s25 > 0 }  }
+  yc_book_w282_visible = { check_variable = { yc_s25 > 0 }  }
+  yc_book_w283_visible = { check_variable = { yc_s25 > 0 } OR = { check_variable = { yc_s25 = yc_newid1 compare = equals } check_variable = { yc_s25 = yc_newid2 compare = equals } check_variable = { yc_s25 = yc_newid3 compare = equals } check_variable = { yc_s25 = yc_newid4 compare = equals } check_variable = { yc_s25 = yc_newid5 compare = equals } check_variable = { yc_s25 = yc_newid6 compare = equals } check_variable = { yc_s25 = yc_newid7 compare = equals } check_variable = { yc_s25 = yc_newid8 compare = equals } check_variable = { yc_s25 = yc_newid9 compare = equals } check_variable = { yc_s25 = yc_newid10 compare = equals } } }
+  yc_book_w284_visible = { check_variable = { yc_s25 > 0 } check_variable = { yc_sel = 25 compare = equals }  }
+  yc_book_w285_visible = { check_variable = { yc_s25 > 0 }  }
+  yc_book_pick25_visible = { check_variable = { yc_s25 > 0 }  }
+  yc_book_pick25_click_enabled = { check_variable = { yc_s25 > 0 }  }
+  yc_book_w287_visible = { check_variable = { yc_s26 > 0 }  }
+  yc_book_w288_visible = { check_variable = { yc_s26 > 0 }  }
+  yc_book_w289_visible = { check_variable = { yc_s26 > 0 } OR = { check_variable = { yc_s26 = yc_newid1 compare = equals } check_variable = { yc_s26 = yc_newid2 compare = equals } check_variable = { yc_s26 = yc_newid3 compare = equals } check_variable = { yc_s26 = yc_newid4 compare = equals } check_variable = { yc_s26 = yc_newid5 compare = equals } check_variable = { yc_s26 = yc_newid6 compare = equals } check_variable = { yc_s26 = yc_newid7 compare = equals } check_variable = { yc_s26 = yc_newid8 compare = equals } check_variable = { yc_s26 = yc_newid9 compare = equals } check_variable = { yc_s26 = yc_newid10 compare = equals } } }
+  yc_book_w290_visible = { check_variable = { yc_s26 > 0 } check_variable = { yc_sel = 26 compare = equals }  }
+  yc_book_w291_visible = { check_variable = { yc_s26 > 0 }  }
+  yc_book_pick26_visible = { check_variable = { yc_s26 > 0 }  }
+  yc_book_pick26_click_enabled = { check_variable = { yc_s26 > 0 }  }
+  yc_book_w293_visible = { check_variable = { yc_s27 > 0 }  }
+  yc_book_w294_visible = { check_variable = { yc_s27 > 0 }  }
+  yc_book_w295_visible = { check_variable = { yc_s27 > 0 } OR = { check_variable = { yc_s27 = yc_newid1 compare = equals } check_variable = { yc_s27 = yc_newid2 compare = equals } check_variable = { yc_s27 = yc_newid3 compare = equals } check_variable = { yc_s27 = yc_newid4 compare = equals } check_variable = { yc_s27 = yc_newid5 compare = equals } check_variable = { yc_s27 = yc_newid6 compare = equals } check_variable = { yc_s27 = yc_newid7 compare = equals } check_variable = { yc_s27 = yc_newid8 compare = equals } check_variable = { yc_s27 = yc_newid9 compare = equals } check_variable = { yc_s27 = yc_newid10 compare = equals } } }
+  yc_book_w296_visible = { check_variable = { yc_s27 > 0 } check_variable = { yc_sel = 27 compare = equals }  }
+  yc_book_w297_visible = { check_variable = { yc_s27 > 0 }  }
+  yc_book_pick27_visible = { check_variable = { yc_s27 > 0 }  }
+  yc_book_pick27_click_enabled = { check_variable = { yc_s27 > 0 }  }
+  yc_book_w299_visible = { check_variable = { yc_s28 > 0 }  }
+  yc_book_w300_visible = { check_variable = { yc_s28 > 0 }  }
+  yc_book_w301_visible = { check_variable = { yc_s28 > 0 } OR = { check_variable = { yc_s28 = yc_newid1 compare = equals } check_variable = { yc_s28 = yc_newid2 compare = equals } check_variable = { yc_s28 = yc_newid3 compare = equals } check_variable = { yc_s28 = yc_newid4 compare = equals } check_variable = { yc_s28 = yc_newid5 compare = equals } check_variable = { yc_s28 = yc_newid6 compare = equals } check_variable = { yc_s28 = yc_newid7 compare = equals } check_variable = { yc_s28 = yc_newid8 compare = equals } check_variable = { yc_s28 = yc_newid9 compare = equals } check_variable = { yc_s28 = yc_newid10 compare = equals } } }
+  yc_book_w302_visible = { check_variable = { yc_s28 > 0 } check_variable = { yc_sel = 28 compare = equals }  }
+  yc_book_w303_visible = { check_variable = { yc_s28 > 0 }  }
+  yc_book_pick28_visible = { check_variable = { yc_s28 > 0 }  }
+  yc_book_pick28_click_enabled = { check_variable = { yc_s28 > 0 }  }
+  yc_book_w305_visible = { check_variable = { yc_s29 > 0 }  }
+  yc_book_w306_visible = { check_variable = { yc_s29 > 0 }  }
+  yc_book_w307_visible = { check_variable = { yc_s29 > 0 } OR = { check_variable = { yc_s29 = yc_newid1 compare = equals } check_variable = { yc_s29 = yc_newid2 compare = equals } check_variable = { yc_s29 = yc_newid3 compare = equals } check_variable = { yc_s29 = yc_newid4 compare = equals } check_variable = { yc_s29 = yc_newid5 compare = equals } check_variable = { yc_s29 = yc_newid6 compare = equals } check_variable = { yc_s29 = yc_newid7 compare = equals } check_variable = { yc_s29 = yc_newid8 compare = equals } check_variable = { yc_s29 = yc_newid9 compare = equals } check_variable = { yc_s29 = yc_newid10 compare = equals } } }
+  yc_book_w308_visible = { check_variable = { yc_s29 > 0 } check_variable = { yc_sel = 29 compare = equals }  }
+  yc_book_w309_visible = { check_variable = { yc_s29 > 0 }  }
+  yc_book_pick29_visible = { check_variable = { yc_s29 > 0 }  }
+  yc_book_pick29_click_enabled = { check_variable = { yc_s29 > 0 }  }
+  yc_book_w311_visible = { check_variable = { yc_s30 > 0 }  }
+  yc_book_w312_visible = { check_variable = { yc_s30 > 0 }  }
+  yc_book_w313_visible = { check_variable = { yc_s30 > 0 } OR = { check_variable = { yc_s30 = yc_newid1 compare = equals } check_variable = { yc_s30 = yc_newid2 compare = equals } check_variable = { yc_s30 = yc_newid3 compare = equals } check_variable = { yc_s30 = yc_newid4 compare = equals } check_variable = { yc_s30 = yc_newid5 compare = equals } check_variable = { yc_s30 = yc_newid6 compare = equals } check_variable = { yc_s30 = yc_newid7 compare = equals } check_variable = { yc_s30 = yc_newid8 compare = equals } check_variable = { yc_s30 = yc_newid9 compare = equals } check_variable = { yc_s30 = yc_newid10 compare = equals } } }
+  yc_book_w314_visible = { check_variable = { yc_s30 > 0 } check_variable = { yc_sel = 30 compare = equals }  }
+  yc_book_w315_visible = { check_variable = { yc_s30 > 0 }  }
+  yc_book_pick30_visible = { check_variable = { yc_s30 > 0 }  }
+  yc_book_pick30_click_enabled = { check_variable = { yc_s30 > 0 }  }
+  yc_book_w317_visible = { check_variable = { yc_size = 0 compare = equals }  }
+  yc_book_w318_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w319_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w320_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w321_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w322_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w323_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w324_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w325_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w326_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w327_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w328_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w329_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w330_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w331_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w332_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w333_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w334_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w335_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w336_visible = { check_variable = { YAN_col_index > 0 }  }
+  yc_book_w337_visible = { check_variable = { YAN_col_index > 0 }  }
 
-	# ---------------- 图鉴面板 ----------------
-	YAN_Collection_GUI = {
-		context_type = player_context
-		window_name = "YAN_Collection_Window"
+}
+ properties = {
+  yc_book_w90 = { image = "[yc_recent_pic1]" }
+  yc_book_w91 = { image = "[yc_recent_pic2]" }
+  yc_book_w92 = { image = "[yc_recent_pic3]" }
+  yc_book_w137 = { image = "[yc_img1]" }
+  yc_book_w138 = { image = "[yc_rank1]" }
+  yc_book_w143 = { image = "[yc_img2]" }
+  yc_book_w144 = { image = "[yc_rank2]" }
+  yc_book_w149 = { image = "[yc_img3]" }
+  yc_book_w150 = { image = "[yc_rank3]" }
+  yc_book_w155 = { image = "[yc_img4]" }
+  yc_book_w156 = { image = "[yc_rank4]" }
+  yc_book_w161 = { image = "[yc_img5]" }
+  yc_book_w162 = { image = "[yc_rank5]" }
+  yc_book_w167 = { image = "[yc_img6]" }
+  yc_book_w168 = { image = "[yc_rank6]" }
+  yc_book_w173 = { image = "[yc_img7]" }
+  yc_book_w174 = { image = "[yc_rank7]" }
+  yc_book_w179 = { image = "[yc_img8]" }
+  yc_book_w180 = { image = "[yc_rank8]" }
+  yc_book_w185 = { image = "[yc_img9]" }
+  yc_book_w186 = { image = "[yc_rank9]" }
+  yc_book_w191 = { image = "[yc_img10]" }
+  yc_book_w192 = { image = "[yc_rank10]" }
+  yc_book_w197 = { image = "[yc_img11]" }
+  yc_book_w198 = { image = "[yc_rank11]" }
+  yc_book_w203 = { image = "[yc_img12]" }
+  yc_book_w204 = { image = "[yc_rank12]" }
+  yc_book_w209 = { image = "[yc_img13]" }
+  yc_book_w210 = { image = "[yc_rank13]" }
+  yc_book_w215 = { image = "[yc_img14]" }
+  yc_book_w216 = { image = "[yc_rank14]" }
+  yc_book_w221 = { image = "[yc_img15]" }
+  yc_book_w222 = { image = "[yc_rank15]" }
+  yc_book_w227 = { image = "[yc_img16]" }
+  yc_book_w228 = { image = "[yc_rank16]" }
+  yc_book_w233 = { image = "[yc_img17]" }
+  yc_book_w234 = { image = "[yc_rank17]" }
+  yc_book_w239 = { image = "[yc_img18]" }
+  yc_book_w240 = { image = "[yc_rank18]" }
+  yc_book_w245 = { image = "[yc_img19]" }
+  yc_book_w246 = { image = "[yc_rank19]" }
+  yc_book_w251 = { image = "[yc_img20]" }
+  yc_book_w252 = { image = "[yc_rank20]" }
+  yc_book_w257 = { image = "[yc_img21]" }
+  yc_book_w258 = { image = "[yc_rank21]" }
+  yc_book_w263 = { image = "[yc_img22]" }
+  yc_book_w264 = { image = "[yc_rank22]" }
+  yc_book_w269 = { image = "[yc_img23]" }
+  yc_book_w270 = { image = "[yc_rank23]" }
+  yc_book_w275 = { image = "[yc_img24]" }
+  yc_book_w276 = { image = "[yc_rank24]" }
+  yc_book_w281 = { image = "[yc_img25]" }
+  yc_book_w282 = { image = "[yc_rank25]" }
+  yc_book_w287 = { image = "[yc_img26]" }
+  yc_book_w288 = { image = "[yc_rank26]" }
+  yc_book_w293 = { image = "[yc_img27]" }
+  yc_book_w294 = { image = "[yc_rank27]" }
+  yc_book_w299 = { image = "[yc_img28]" }
+  yc_book_w300 = { image = "[yc_rank28]" }
+  yc_book_w305 = { image = "[yc_img29]" }
+  yc_book_w306 = { image = "[yc_rank29]" }
+  yc_book_w311 = { image = "[yc_img30]" }
+  yc_book_w312 = { image = "[yc_rank30]" }
+  yc_book_w320 = { image = "[YAN_GetColIcon]" }
 
-		visible = {
-			is_ai = no
-			has_country_flag = YAN_col_open
-			NOT = { check_variable = { YAN_col_view = 1 compare = equals } }
-		}
+}
 
-		effects = {
+}
 
-			YAN_Col_Close_click = {
-				YAN_Collection_Close = yes
-			}
-
-			YAN_Col_Prev_click = {
-				YAN_Collection_Prev = yes
-			}
-			YAN_Col_Next_click = {
-				YAN_Collection_Next = yes
-			}
-
-			# ---- 左侧分类页签：跳转到该类的第一件，并把寻珍目标切到该类 ----
-			YAN_Col_Tab_1_click = { YAN_Collection_Goto_1 = yes }
-			YAN_Col_Tab_2_click = { YAN_Collection_Goto_2 = yes }
-			YAN_Col_Tab_3_click = { YAN_Collection_Goto_3 = yes }
-			YAN_Col_Tab_4_click = { YAN_Collection_Goto_4 = yes }
-			YAN_Col_Tab_5_click = { YAN_Collection_Goto_5 = yes }
-			YAN_Col_Tab_6_click = { YAN_Collection_Goto_6 = yes }
-			YAN_Col_Tab_7_click = { YAN_Collection_Goto_7 = yes }
-			YAN_Col_Tab_8_click = { YAN_Collection_Goto_8 = yes }
-			YAN_Col_Tab_9_click = { YAN_Collection_Goto_9 = yes }
-
-			# ---- 左下列筛选：全部 / 只看未收藏 / 只看可升阶 ----
-			YAN_Col_F_All_click = { YAN_Collection_Filter_All = yes }
-			YAN_Col_F_Own_click = { YAN_Collection_Filter_Unowned = yes }
-			YAN_Col_F_Up_click = { YAN_Collection_Filter_Upgradable = yes }
-
-			# ---- 面板内寻珍：花 25 PP，从当前分类里抽一件 ----
-			YAN_Col_Draw_click = {
-				if = {
-					limit = { has_political_power > 24 }
-					add_political_power = -25
-					YAN_Collection_Draw = yes
-				}
-			}
-
-			# ---- 切到「集册总加成」窗口 ----
-			YAN_Col_Summary_click = {
-				YAN_Collection_Show_Summary = yes
-			}
-
-			YAN_Col_Result_Ok_click = {
-				YAN_Collection_Close_Result = yes
-			}
-
-			# 点结果卡外的压暗层也能收起
-			YAN_Col_Result_click = {
-				YAN_Collection_Close_Result = yes
-			}
-		}
-
-		triggers = {
-
-			# ---- 页签高亮：当前件所属分类 ----
-			YAN_Col_Tab_1_Sel_visible = { check_variable = { YAN_col_cur_cat = 1 compare = equals } }
-			YAN_Col_Tab_2_Sel_visible = { check_variable = { YAN_col_cur_cat = 2 compare = equals } }
-			YAN_Col_Tab_3_Sel_visible = { check_variable = { YAN_col_cur_cat = 3 compare = equals } }
-			YAN_Col_Tab_4_Sel_visible = { check_variable = { YAN_col_cur_cat = 4 compare = equals } }
-			YAN_Col_Tab_5_Sel_visible = { check_variable = { YAN_col_cur_cat = 5 compare = equals } }
-			YAN_Col_Tab_6_Sel_visible = { check_variable = { YAN_col_cur_cat = 6 compare = equals } }
-			YAN_Col_Tab_7_Sel_visible = { check_variable = { YAN_col_cur_cat = 7 compare = equals } }
-			YAN_Col_Tab_8_Sel_visible = { check_variable = { YAN_col_cur_cat = 8 compare = equals } }
-			YAN_Col_Tab_9_Sel_visible = { check_variable = { YAN_col_cur_cat = 9 compare = equals } }
-
-			# ---- 未收藏：压一层磨砂锁罩 ----
-			YAN_Col_Lock_visible = { check_variable = { YAN_col_cur_owned = 0 compare = equals } }
-
-			# ---- 进度刻度：10 段，每段在收藏数越过 1/10 处出现 ----
-			YAN_Col_Pip_1_visible = { check_variable = { YAN_col_total > 29 } }
-			YAN_Col_Pip_2_visible = { check_variable = { YAN_col_total > 58 } }
-			YAN_Col_Pip_3_visible = { check_variable = { YAN_col_total > 88 } }
-			YAN_Col_Pip_4_visible = { check_variable = { YAN_col_total > 117 } }
-			YAN_Col_Pip_5_visible = { check_variable = { YAN_col_total > 146 } }
-			YAN_Col_Pip_6_visible = { check_variable = { YAN_col_total > 176 } }
-			YAN_Col_Pip_7_visible = { check_variable = { YAN_col_total > 205 } }
-			YAN_Col_Pip_8_visible = { check_variable = { YAN_col_total > 235 } }
-			YAN_Col_Pip_9_visible = { check_variable = { YAN_col_total > 264 } }
-			YAN_Col_Pip_10_visible = { check_variable = { YAN_col_total > 293 } }
-
-			# ---- 筛选高亮 / 可用性 ----
-			YAN_Col_F_All_Sel_visible = { NOT = { check_variable = { YAN_col_filter_mode > 0 } } }
-			YAN_Col_F_Own_Sel_visible = { check_variable = { YAN_col_filter_mode = 1 compare = equals } }
-			YAN_Col_F_Up_Sel_visible = { check_variable = { YAN_col_filter_mode = 2 compare = equals } }
-			YAN_Col_F_Own_click_enabled = { YAN_col_any_unowned = yes }
-			YAN_Col_F_Up_click_enabled = { YAN_col_any_upgradable = yes }
-
-			# 当前筛选下没有可跳的目标 → 灰掉上/下一件
-			YAN_Col_Prev_click_enabled = { YAN_col_filter_has_matches = yes }
-			YAN_Col_Next_click_enabled = { YAN_col_filter_has_matches = yes }
-
-			# ---- 寻珍按钮 ----
-			YAN_Col_Draw_click_enabled = {
-				has_political_power > 24
-				YAN_col_draw_cat_has_candidates = yes
-			}
-
-			# ---- 结果卡 ----
-			YAN_Col_Result_visible = { check_variable = { YAN_col_result_open = 1 compare = equals } }
-			YAN_Col_Result_Card_visible = { check_variable = { YAN_col_result_open = 1 compare = equals } }
-			YAN_Col_Result_Title_visible = { check_variable = { YAN_col_result_open = 1 compare = equals } }
-			YAN_Col_Result_Ok_visible = { check_variable = { YAN_col_result_open = 1 compare = equals } }
-			YAN_Col_Result_Ok_Text_visible = { check_variable = { YAN_col_result_open = 1 compare = equals } }
-
-			# 抽到东西才显示图标/名字；空手只显示提示
-			YAN_Col_Result_Icon_visible = {
-				check_variable = { YAN_col_result_open = 1 compare = equals }
-				NOT = { check_variable = { YAN_col_result_kind = 2 compare = equals } }
-			}
-			YAN_Col_Result_Frame_visible = {
-				check_variable = { YAN_col_result_open = 1 compare = equals }
-				NOT = { check_variable = { YAN_col_result_kind = 2 compare = equals } }
-			}
-			YAN_Col_Result_Kind_visible = {
-				check_variable = { YAN_col_result_open = 1 compare = equals }
-				NOT = { check_variable = { YAN_col_result_kind = 2 compare = equals } }
-			}
-			YAN_Col_Result_Name_visible = {
-				check_variable = { YAN_col_result_open = 1 compare = equals }
-				NOT = { check_variable = { YAN_col_result_kind = 2 compare = equals } }
-			}
-			YAN_Col_Result_Empty_visible = {
-				check_variable = { YAN_col_result_open = 1 compare = equals }
-				check_variable = { YAN_col_result_kind = 2 compare = equals }
-			}
-		}
-
-		properties = {
-			# 当前件的原画 / 稀有度外框（结果卡复用同一套链，因为抽中后 index 已挪过去）
-			YAN_Col_Icon = { image = "[YAN_GetColIcon]" }
-			YAN_Col_Frame = { image = "[YAN_GetColFrame]" }
-			YAN_Col_Result_Icon = { image = "[YAN_GetColIcon]" }
-			YAN_Col_Result_Frame = { image = "[YAN_GetColFrame]" }
-		}
-	}
-
-
-	# ---------------- 集册总加成窗口 ----------------
-	# 与图鉴窗口靠 YAN_col_view 互斥，所以这里的控件不需要逐个加显隐触发器。
-	# 数值不走链：本地化里用 [?变量] 直接打印 Recalc 拆出的整数位/十分位。
-	YAN_Collection_Summary_GUI = {
-		context_type = player_context
-		window_name = "YAN_Collection_Summary_Window"
-
-		visible = {
-			is_ai = no
-			has_country_flag = YAN_col_open
-			check_variable = { YAN_col_view = 1 compare = equals }
-		}
-
-		effects = {
-			# 每次打开都重算一遍：不维护累计量，就不会和旗标/精神失步
-			YAN_Col_Sum_Back_click = {
-				YAN_Collection_Show_Item = yes
-			}
-			YAN_Col_Sum_Close_click = {
-				YAN_Collection_Show_Item = yes
-			}
-		}
-	}
 }
