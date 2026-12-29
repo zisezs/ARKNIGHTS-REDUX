@@ -1,0 +1,32 @@
+# 默认作用域为选中的州。ROOT 是操作面板的国家。
+ard_own_state = {
+	is_owned_by = ROOT
+	is_controlled_by = ROOT
+	ROOT = { is_ai = no }
+}
+
+ard_hunt_funded = {
+	ROOT = {
+		has_equipment = { infantry_equipment > 99 }
+		has_manpower > 249
+	}
+}
+
+ard_dust_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_dust_count > 9 } }
+	NOT = { has_state_flag = ard_dust_cd }
+}
+
+ard_hunt_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_hunt_count > 9 } }
+	NOT = { has_state_flag = ard_hunt_cd }
+	ard_hunt_funded = yes
+}
+
+ard_relay_ready = {
+	ard_own_state = yes
+	NOT = { check_variable = { ard_relay_count > 9 } }
+	NOT = { has_state_flag = ard_relay_cd }
+}
