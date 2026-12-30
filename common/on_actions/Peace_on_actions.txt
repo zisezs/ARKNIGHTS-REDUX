@@ -403,6 +403,41 @@ on_actions = {
 					set_global_flag = skip_default_capitulation
 				}
 
+				# 东陆演武：只结算本次受演国，普通战争仍走原有规则。
+				else_if = {
+					limit = {
+						FROM = {
+							tag = YAN
+							has_country_flag = YAN_donglu_parade_started
+						}
+						ROOT = {
+							has_idea = YAN_exercise_no_casualties
+							OR = {
+								tag = DKK
+								tag = HAP
+								tag = HGS
+								tag = NHS
+								tag = TNT
+								tag = VIE
+								tag = ANA
+							}
+						}
+					}
+					ROOT = {
+						white_peace = YAN
+						remove_ideas = YAN_exercise_no_casualties
+					}
+					YAN = {
+						set_autonomy = {
+							target = ROOT
+							autonomy_state = autonomy_yan_tributary_state
+							end_wars = no
+							end_civil_wars = no
+						}
+					}
+					set_global_flag = skip_default_capitulation
+				}
+
 				#DEFAULT CAPITULATION
 				#默认吞并
 				if = {
